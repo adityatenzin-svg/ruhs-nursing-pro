@@ -109,12 +109,12 @@
     <!-- Main Scrollable Viewport -->
     <main class="flex-1 pb-24 overflow-y-auto">
 
-      <!-- ==================== TAB 1: HOME & TOP TOPIC SEARCH ==================== -->
+      <!-- ==================== TAB 1: HOME (TOP TOPIC SEARCH + BOTTOM USER SEARCH) ==================== -->
       <section id="tab-home" class="tab-view space-y-3.5">
-        <!-- TOP STICKY TOPIC SEARCH BAR -->
+        <!-- 1. UPPER SEARCH BAR: QUICK TOPIC SEARCH -->
         <div class="bg-white border-b border-slate-200 px-3.5 pt-3 pb-3 shadow-xs space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">🔍 Quick Topic Search (RUHS Sem 1)</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">🔍 1. Topic Search (RUHS Sem 1)</span>
             <span id="planPillHome" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Free Plan</span>
           </div>
           <div class="flex gap-2">
@@ -126,7 +126,6 @@
               Search
             </button>
           </div>
-          <!-- Quick Topic Chips -->
           <div id="quickTopicChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
         </div>
 
@@ -148,7 +147,6 @@
               </select>
             </div>
 
-            <!-- Question Type Tabs (MCQ / Short 5M / Long 15M) -->
             <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
               <button data-qtype="mcq" class="qtype-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition">MCQ (1M)</button>
               <button data-qtype="short" class="qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Short (5M)</button>
@@ -158,6 +156,24 @@
 
           <!-- Generated Questions Container -->
           <div id="questionsContainer" class="space-y-3"></div>
+
+          <!-- 2. DOWN SIDE SEARCH BAR: @USERNAME / STUDENT DIRECTORY + 1-ON-1 DM -->
+          <div id="homeStudentDirectoryCard" class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">👥 2. Student Profile Search</span>
+                <h3 class="font-extrabold text-sm text-slate-900">Find by @username &amp; Direct Message</h3>
+              </div>
+              <span id="homeDirectoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">6 Online</span>
+            </div>
+
+            <div class="relative">
+              <input id="homeUserSearchInput" type="search" placeholder="Search @username or name (e.g. @anjali, Rohit, @adityatenzin)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
+              <button id="clearHomeUserSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
+            </div>
+
+            <div id="homeStudentDirectoryList" class="space-y-2"></div>
+          </div>
         </div>
       </section>
 
@@ -225,7 +241,6 @@
 
       <!-- ==================== TAB 4: PROFILE + USERNAME SEARCH + 1-ON-1 DM + ADMIN ==================== -->
       <section id="tab-profile" class="tab-view hidden px-3.5 pt-3.5 space-y-4">
-        <!-- Instagram-Style Profile Header Card -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center gap-4">
             <div class="insta-ring rounded-full shrink-0">
@@ -247,7 +262,6 @@
             </div>
           </div>
 
-          <!-- Bio & Verified Account Info -->
           <div class="mt-3 space-y-1">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h2 id="profileDisplayName" class="font-extrabold text-sm text-slate-900">RUHS Nursing Pro</h2>
@@ -262,7 +276,6 @@
             </p>
           </div>
 
-          <!-- Action Buttons -->
           <div class="grid grid-cols-2 gap-2 mt-3.5">
             <button id="followToggleBtn" class="py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm active:scale-95 transition">
               + Follow
@@ -272,7 +285,6 @@
             </button>
           </div>
 
-          <!-- Story Highlights Row -->
           <div class="mt-4 pt-3 border-t border-slate-100">
             <p class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2">Study Highlights</p>
             <div id="highlightsRow" class="flex items-center gap-3 overflow-x-auto no-scrollbar"></div>
@@ -295,7 +307,6 @@
             Locked strictly to <strong>adityatenzin@gmail.com</strong>. Approve student UTRs below to unlock their Pro subscription instantly.
           </p>
 
-          <!-- Admin Quick Broadcast Story -->
           <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-2">
             <p class="text-xs font-extrabold text-slate-800">📢 Post Official Story / Notice to All Students</p>
             <input id="adminStoryTitle" type="text" placeholder="Story Title (e.g., Anatomy 15M Imp)" class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs" />
@@ -305,7 +316,6 @@
             </button>
           </div>
 
-          <!-- Live Payment Approval Queue -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Live Payment Requests (UTR)</h4>
@@ -370,7 +380,7 @@
           <div id="studentUtrHistory" class="space-y-2"></div>
         </div>
 
-        <!-- DOWN SIDE: STUDENT DIRECTORY & @USERNAME SEARCH + INDIVIDUAL DM -->
+        <!-- Student Directory in Profile Tab -->
         <div id="studentDirectorySection" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -380,13 +390,11 @@
             <span id="directoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">6 Online</span>
           </div>
 
-          <!-- Username Search Bar (Down Side) -->
           <div class="relative">
             <input id="userSearchInput" type="search" placeholder="Search @username or student name (e.g. @anjali, Rohit)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
             <button id="clearUserSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
           </div>
 
-          <!-- Filtered Students List -->
           <div id="studentDirectoryList" class="space-y-2"></div>
         </div>
       </section>
@@ -477,7 +485,6 @@
         <button id="closeHelpBotBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
       </div>
 
-      <!-- Quick Help Chips -->
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
         <button data-botq="How to unlock Pro?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 text-[10px] font-bold">👑 How to unlock Pro?</button>
         <button data-botq="Heart 15M important points" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">❤️ Heart 15M Notes</button>
@@ -762,9 +769,7 @@
         return [
           {
             q: `Write a Short Note on "${t}" (5 Marks — RUHS Exam Pattern):`,
-            body: `• Definition & Location: Define ${t} clearly in 2 lines with exact anatomical/physiological position.
-• Structure / Classification: Mention 3–4 key parts or types with a neat labeled pencil diagram.
-• Applied Nursing Implication: Write 2 clinical nursing points related to ${t}.`,
+            body: "• Definition & Location: Define " + t + " clearly in 2 lines with exact anatomical/physiological position.\n• Structure / Classification: Mention 3–4 key parts or types with a neat labeled pencil diagram.\n• Applied Nursing Implication: Write 2 clinical nursing points related to " + t + ".",
             locked: false
           }
         ];
@@ -772,12 +777,7 @@
       return [
         {
           q: `Describe "${t}" in detail. Explain its structure, mechanism/functions, and nursing management. (15 Marks — RUHS Long Essay):`,
-          body: `1. Introduction & Definition (2M)
-2. Gross Structure & Labeled Diagram (4M)
-3. Physiological Mechanism / Types / Stages (5M)
-4. Clinical Correlation & Nursing Care Plan (4M)
-
-[Pro Blueprint includes full Hindi + English step-by-step solved answer for ${t}.]`,
+          body: "1. Introduction & Definition (2M)\n2. Gross Structure & Labeled Diagram (4M)\n3. Physiological Mechanism / Types / Stages (5M)\n4. Clinical Correlation & Nursing Care Plan (4M)\n\n[Pro Blueprint includes full Hindi + English step-by-step solved answer for " + t + ".]",
           locked: !state.isPro
         }
       ];
@@ -1030,7 +1030,6 @@
       });
     }
 
-    /* --- Student Directory (@username Search) & Individual 1-on-1 DM --- */
     function getAllStudentsList() {
       const list = [...defaultStudents];
       if (state.user && state.user.email) {
@@ -1049,31 +1048,11 @@
       return list;
     }
 
-    function renderStudentDirectory() {
-      const query = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
-      const clearBtn = document.getElementById("clearUserSearchBtn");
-      if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !query);
-      }
-
-      const all = getAllStudentsList();
-      const filtered = query
-        ? all.filter((s) =>
-            s.name.toLowerCase().includes(query) ||
-            s.handle.toLowerCase().includes(query) ||
-            (s.college && s.college.toLowerCase().includes(query))
-          )
-        : all;
-
-      document.getElementById("directoryCountBadge").textContent = `${filtered.length} Found`;
-
-      const mount = document.getElementById("studentDirectoryList");
+    function buildStudentCardsHtml(filtered, query) {
       if (filtered.length === 0) {
-        mount.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">No student found matching "${query}". Try searching @anjali, @rohit, or @adityatenzin.</p>`;
-        return;
+        return `<p class="text-xs text-slate-500 text-center py-3">No student found matching "${query}". Try searching @anjali, @rohit, or @adityatenzin.</p>`;
       }
-
-      mount.innerHTML = filtered.map((stu) => {
+      return filtered.map((stu) => {
         const initials = (stu.name || "S").slice(0, 1).toUpperCase();
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
@@ -1094,13 +1073,56 @@
           </div>
         `;
       }).join("");
+    }
 
-      mount.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
-        btn.onclick = () => {
-          const peer = all.find((s) => s.id === btn.dataset.stuid);
-          if (peer) openPeerDmModal(peer);
-        };
-      });
+    function renderStudentDirectory() {
+      const all = getAllStudentsList();
+
+      // 1. Render Home Tab Down-Side Search
+      const homeQ = (document.getElementById("homeUserSearchInput")?.value || "").trim().toLowerCase();
+      const homeClear = document.getElementById("clearHomeUserSearchBtn");
+      if (homeClear) homeClear.classList.toggle("hidden", !homeQ);
+
+      const homeFiltered = homeQ
+        ? all.filter((s) => s.name.toLowerCase().includes(homeQ) || s.handle.toLowerCase().includes(homeQ) || (s.college && s.college.toLowerCase().includes(homeQ)))
+        : all;
+
+      const homeBadge = document.getElementById("homeDirectoryCountBadge");
+      if (homeBadge) homeBadge.textContent = `${homeFiltered.length} Found`;
+
+      const homeMount = document.getElementById("homeStudentDirectoryList");
+      if (homeMount) {
+        homeMount.innerHTML = buildStudentCardsHtml(homeFiltered, homeQ);
+        homeMount.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const peer = all.find((s) => s.id === btn.dataset.stuid);
+            if (peer) openPeerDmModal(peer);
+          };
+        });
+      }
+
+      // 2. Render Profile Tab Search
+      const profQ = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
+      const profClear = document.getElementById("clearUserSearchBtn");
+      if (profClear) profClear.classList.toggle("hidden", !profQ);
+
+      const profFiltered = profQ
+        ? all.filter((s) => s.name.toLowerCase().includes(profQ) || s.handle.toLowerCase().includes(profQ) || (s.college && s.college.toLowerCase().includes(profQ)))
+        : all;
+
+      const profBadge = document.getElementById("directoryCountBadge");
+      if (profBadge) profBadge.textContent = `${profFiltered.length} Found`;
+
+      const profMount = document.getElementById("studentDirectoryList");
+      if (profMount) {
+        profMount.innerHTML = buildStudentCardsHtml(profFiltered, profQ);
+        profMount.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const peer = all.find((s) => s.id === btn.dataset.stuid);
+            if (peer) openPeerDmModal(peer);
+          };
+        });
+      }
     }
 
     function openPeerDmModal(peer) {
@@ -1153,33 +1175,19 @@
     function getBotReply(rawQ) {
       const q = rawQ.toLowerCase();
       if (q.includes("pro") || q.includes("unlock") || q.includes("qr") || q.includes("utr") || q.includes("pay") || q.includes("199")) {
-        return "👑 Pro Unlock Guide:
-1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.
-2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.
-3. Payment ke baad apna 12-digit UTR number submit karein—Admin (adityatenzin@gmail.com) approve karte hi aapka Pro unlock ho jayega!";
+        return "👑 Pro Unlock Guide:\n1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.\n2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.\n3. Payment ke baad apna 12-digit UTR number submit karein—Admin (adityatenzin@gmail.com) approve karte hi aapka Pro unlock ho jayega!";
       }
       if (q.includes("message") || q.includes("dm") || q.includes("student") || q.includes("username")) {
-        return "💬 Alag-Alag Student ko Message kaise karein:
-1. Neeche Profile tab kholein aur sabse neeche 'Find Students & Message' section mein jayein.
-2. Search bar mein @username ya naam (jaise @anjali, Rohit) search karein.
-3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
+        return "💬 Alag-Alag Student ko Message kaise karein:\n1. Home screen par neeche (ya Profile tab mein) 'Find by @username & Direct Message' box mein jayein.\n2. @username ya naam (jaise @anjali, Rohit) search karein.\n3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
       }
       if (q.includes("heart") || q.includes("cardiac")) {
-        return "❤️ Heart (15M Important Points):
-• Location: Middle mediastinum, tilted to left (250–300g).
-• 4 Chambers: RA, RV, LA, LV + 4 Valves (Tricuspid, Bicuspid/Mitral, Pulmonary, Aortic).
-• Conducting System: SA Node → AV Node → Bundle of His → Purkinje fibers.
-• Cardiac Cycle = 0.8 sec.";
+        return "❤️ Heart (15M Important Points):\n• Location: Middle mediastinum, tilted to left (250–300g).\n• 4 Chambers: RA, RV, LA, LV + 4 Valves (Tricuspid, Bicuspid/Mitral, Pulmonary, Aortic).\n• Conducting System: SA Node → AV Node → Bundle of His → Purkinje fibers.\n• Cardiac Cycle = 0.8 sec.";
       }
       if (q.includes("pattern") || q.includes("exam") || q.includes("ruhs")) {
-        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:
-• Applied Anatomy & Physiology (75 Marks combined)
-• Applied Sociology & Psychology (75 Marks combined)
-• Long Essay = 15 Marks, Short Notes = 5 Marks, Very Short / MCQ = 1–2 Marks.";
+        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:\n• Applied Anatomy & Physiology (75 Marks combined)\n• Applied Sociology & Psychology (75 Marks combined)\n• Long Essay = 15 Marks, Short Notes = 5 Marks, Very Short / MCQ = 1–2 Marks.";
       }
       if (q.includes("admin") || q.includes("login")) {
-        return "🔐 Login & Admin Access:
-Upar 'Google Login' par tap karke apna Gmail aur naam dalein. Owner Admin access sirf adityatenzin@gmail.com ke liye reserved hai.";
+        return "🔐 Login & Admin Access:\nUpar 'Google Login' par tap karke apna Gmail aur naam dalein. Owner Admin access sirf adityatenzin@gmail.com ke liye reserved hai.";
       }
       return `✅ "${rawQ}" ke liye Home tab ke upar wale Topic Search Bar mein "${rawQ}" type karke 'Search' dabayein—aapko turant MCQ, 5M Short Note aur 15M Long Essay blueprint mil jayega!`;
     }
@@ -1339,13 +1347,11 @@ Upar 'Google Login' par tap karke apna Gmail aur naam dalein. Owner Admin access
       setTimeout(() => document.getElementById("adminPanelCard").scrollIntoView({ behavior: "smooth" }), 80);
     };
 
-    // Language toggle
     document.getElementById("langToggleBtn").onclick = () => {
       state.lang = state.lang === "en" ? "hi" : "en";
       showToast(state.lang === "hi" ? "🌐 हिंदी मोड सक्रिय" : "🌐 English Mode Active");
     };
 
-    // Top Topic Search Bar
     const topSearchInp = document.getElementById("topTopicSearchInput");
     const clearTopBtn = document.getElementById("clearTopSearchBtn");
 
@@ -1398,7 +1404,12 @@ Upar 'Google Login' par tap karke apna Gmail aur naam dalein. Owner Admin access
       };
     });
 
-    // Down Side User Search Bar
+    // Both Home & Profile Down-Side User Search Bars
+    document.getElementById("homeUserSearchInput").oninput = renderStudentDirectory;
+    document.getElementById("clearHomeUserSearchBtn").onclick = () => {
+      document.getElementById("homeUserSearchInput").value = "";
+      renderStudentDirectory();
+    };
     document.getElementById("userSearchInput").oninput = renderStudentDirectory;
     document.getElementById("clearUserSearchBtn").onclick = () => {
       document.getElementById("userSearchInput").value = "";
