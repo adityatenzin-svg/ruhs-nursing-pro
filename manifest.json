@@ -1,0 +1,17 @@
+{
+  "name": "RUHS Nursing Pro",
+  "short_name": "RUHS Pro",
+  "start_url": "/ruhs-nursing-pro/",
+  "scope": "/ruhs-nursing-pro/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e1306c",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
