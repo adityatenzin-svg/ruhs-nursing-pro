@@ -3,48 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NurseGram • B.Sc. Nursing Sem-1 INC App</title>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#E1306C">
-<meta name="apple-mobile-web-app-capable" content="yes">
+  <title>NurseGram • RUHS Nursing Pro (Sem-1)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <style>
     /* =========================================================================
-       1. ZERO-DEPENDENCY INSTAGRAM-STYLE DESIGN TOKENS (DARK & LIGHT MODE)
+       1. ZERO-DEPENDENCY RUHS NURSING PRO BLUE DESIGN TOKENS (DARK & LIGHT)
        ========================================================================= */
     :root {
-      --bg-page: #f4f4f5;
+      --bg-page: #eef4fb;
       --bg-app: #ffffff;
       --bg-card: #ffffff;
-      --bg-muted: #f4f4f5;
-      --bg-elevated: #fafafa;
-      --text-main: #09090b;
-      --text-sub: #52525b;
-      --text-muted: #71717a;
-      --border-color: #e4e4e7;
-      --ig-grad: linear-gradient(45deg, #FCAF45 0%, #F77737 28%, #E1306C 62%, #833AB4 100%);
-      --pink: #e1306c;
+      --bg-muted: #f1f5f9;
+      --bg-elevated: #f8fafc;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border-color: #dbeafe;
+      --brand-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #06b6d4 100%);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --cyan: #0284c7;
       --amber: #d97706;
       --emerald: #059669;
       --rose: #e11d48;
-      --sky: #0284c7;
-      --purple: #7e22ce;
+      --purple: #7c3aed;
     }
 
     html.dark {
-      --bg-page: #000000;
-      --bg-app: #000000;
-      --bg-card: #09090b;
-      --bg-muted: #18181b;
-      --bg-elevated: #121215;
-      --text-main: #fafafa;
-      --text-sub: #d4d4d8;
-      --text-muted: #a1a1aa;
-      --border-color: #27272a;
-      --pink: #f43f5e;
+      --bg-page: #050a14;
+      --bg-app: #08101f;
+      --bg-card: #0d172a;
+      --bg-muted: #13213c;
+      --bg-elevated: #0b1426;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e3256;
+      --brand-grad: linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #06b6d4 100%);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --cyan: #38bdf8;
       --amber: #fbbf24;
       --emerald: #34d399;
       --rose: #fb7185;
-      --sky: #38bdf8;
       --purple: #c084fc;
     }
 
@@ -83,11 +88,11 @@
       z-index: 40;
       background-color: var(--bg-app);
       border-bottom: 1px solid var(--border-color);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .brand-wrap {
@@ -96,45 +101,69 @@
       gap: 8px;
       cursor: pointer;
       min-width: 0;
+      flex: 1;
     }
 
-    .ig-badge-box {
+    .brand-badge-box {
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      background: var(--ig-grad);
+      background: var(--brand-grad);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
     }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .brand-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
 
-    .ig-text {
-      background: var(--ig-grad);
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-grad-text {
+      background: var(--brand-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .status-pill-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
     }
 
     .brand-sub {
       font-size: 10px;
       color: var(--text-muted);
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -146,24 +175,25 @@
       border-radius: 999px;
       padding: 2px;
       cursor: pointer;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .lang-opt {
-      padding: 3px 7px;
+      padding: 3px 6px;
       border-radius: 999px;
       color: var(--text-muted);
     }
 
     .lang-opt.active {
-      background: var(--ig-grad);
+      background: var(--brand-grad);
       color: #ffffff;
     }
 
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--bg-muted);
@@ -178,7 +208,7 @@
 
     .icon-btn.crown {
       background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.35);
+      border-color: rgba(245, 158, 11, 0.38);
       color: var(--amber);
     }
 
@@ -186,11 +216,11 @@
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 16px;
-      height: 16px;
+      min-width: 15px;
+      height: 15px;
       border-radius: 999px;
-      background: #e1306c;
-      color: #fff;
+      background: #2563eb;
+      color: #ffffff;
       font-size: 9px;
       font-weight: 800;
       display: flex;
@@ -206,7 +236,7 @@
       overflow-y: auto;
     }
 
-    /* Bottom Navigation */
+    /* Bottom 6-Tab Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -235,23 +265,24 @@
       font-weight: 700;
       cursor: pointer;
       padding: 2px 6px;
+      white-space: nowrap;
     }
 
     .nav-item.active {
-      color: var(--pink);
+      color: var(--accent);
     }
 
     .nav-diag-pill {
       width: 28px;
       height: 28px;
       border-radius: 10px;
-      background: var(--ig-grad);
-      color: #fff;
+      background: var(--brand-grad);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-top: -8px;
-      box-shadow: 0 4px 12px rgba(225, 48, 108, 0.4);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.42);
     }
 
     /* Common Layout & Cards */
@@ -271,6 +302,7 @@
       color: var(--text-muted);
       pointer-events: none;
       display: flex;
+      font-size: 13px;
     }
 
     .input-field {
@@ -285,7 +317,7 @@
     }
 
     .input-field:focus {
-      border-color: var(--pink);
+      border-color: var(--accent);
     }
 
     .input-field.with-icon {
@@ -328,7 +360,7 @@
     .story-ring {
       padding: 2.5px;
       border-radius: 999px;
-      background: var(--ig-grad);
+      background: var(--brand-grad);
     }
 
     .story-ring.inactive {
@@ -337,8 +369,8 @@
     }
 
     .story-inner {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 999px;
       background: var(--bg-app);
       display: flex;
@@ -371,7 +403,7 @@
     }
 
     .btn-primary {
-      background: var(--ig-grad);
+      background: var(--brand-grad);
       color: #ffffff;
       border: none;
       border-radius: 13px;
@@ -415,7 +447,7 @@
     }
 
     .chip.active {
-      background: var(--ig-grad);
+      background: var(--brand-grad);
       color: #ffffff;
       border-color: transparent;
     }
@@ -426,6 +458,7 @@
       border-radius: 999px;
       font-size: 9px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     /* Modals */
@@ -433,7 +466,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(2, 6, 23, 0.84);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -473,9 +506,9 @@
       bottom: 72px;
       right: max(14px, calc(50% - 246px));
       z-index: 45;
-      background: var(--ig-grad);
+      background: var(--brand-grad);
       color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       border-radius: 999px;
       padding: 9px 14px;
       font-size: 12px;
@@ -483,11 +516,11 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
       cursor: pointer;
     }
 
-    /* Instagram DM Chat Bubbles & Layout */
+    /* Instagram-Style DM Chat Layout */
     .dm-thread-row {
       display: flex;
       align-items: center;
@@ -495,7 +528,6 @@
       padding: 11px 14px;
       border-bottom: 1px solid var(--border-color);
       cursor: pointer;
-      transition: background 0.15s;
     }
     .dm-thread-row:hover {
       background: var(--bg-muted);
@@ -520,7 +552,7 @@
       display: block;
     }
     .dm-bubble-sent {
-      background: linear-gradient(135deg, #E1306C 0%, #833AB4 100%);
+      background: var(--brand-grad);
       color: #ffffff;
       border-radius: 18px 18px 4px 18px;
       padding: 9px 13px;
@@ -543,7 +575,7 @@
       padding: 8px 10px;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       cursor: pointer;
       text-align: left;
     }
@@ -555,13 +587,13 @@
     /* Toast Banner */
     .toast-box {
       position: fixed;
-      top: 62px;
+      top: 60px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 90;
-      background: #18181b;
+      background: #0f172a;
       color: #ffffff;
-      border: 1px solid #3f3f46;
+      border: 1px solid #38bdf8;
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 12px;
@@ -570,7 +602,7 @@
       align-items: center;
       gap: 8px;
       max-width: 92vw;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
     }
 
     .toast-box.show { display: flex; }
@@ -587,19 +619,20 @@
     <!-- Top Sticky Header -->
     <header class="top-header">
       <div class="brand-wrap" onclick="switchTab('home')">
-        <div class="ig-badge-box">
+        <div class="brand-badge-box" title="RUHS Nursing Pro">
+          <!-- Stethoscope Clinical SVG Logo -->
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
             <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
             <circle cx="20" cy="10" r="2"/>
           </svg>
         </div>
-        <div style="min-width:0;">
-          <div class="brand-title">
-            <span>Nurse<span class="ig-text">Gram</span></span>
-            <span id="headerStatusPill" class="tag-pill" style="background:rgba(245,158,11,0.2);color:var(--amber);">DEMO</span>
+        <div style="min-width:0;flex:1;">
+          <div class="brand-title-row">
+            <span class="brand-name">Nurse<span class="brand-grad-text">Gram</span></span>
+            <span id="headerStatusPill" class="status-pill-inline" style="background:rgba(37,99,235,0.18);color:var(--accent);">LOGIN FOR DEMO</span>
           </div>
-          <div class="brand-sub">B.Sc. Nursing • Sem 1 (52 Units)</div>
+          <div class="brand-sub">RUHS Nursing Pro • Sem 1 (52 Units)</div>
         </div>
       </div>
 
@@ -610,31 +643,31 @@
           <span id="pillHI" class="lang-opt">हिंदी</span>
         </button>
 
-        <!-- Visible Light & Dark Theme Toggle -->
+        <!-- Light & Dark Theme Toggle -->
         <button class="icon-btn" onclick="toggleTheme()" id="themeToggleBtn" title="Switch Light / Dark Mode">
-          <svg id="themeSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="themeSvg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
         </button>
 
         <!-- Subscription Crown -->
         <button class="icon-btn crown" onclick="openSubscriptionModal()" title="Subscription & Payment QR">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
           </svg>
         </button>
 
         <!-- Saved Study Deck -->
         <button class="icon-btn" onclick="openBookmarksModal()" title="Saved Study Deck">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
           </svg>
           <span id="bookmarkBadge" class="badge-dot">0</span>
         </button>
 
-        <!-- Subtle Owner Lock Icon -->
-        <button class="icon-btn" onclick="openOwnerLockModal()" title="Verification" style="width:28px;height:28px;opacity:0.65;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Secret Owner Lock Icon -->
+        <button class="icon-btn" onclick="openOwnerLockModal()" title="Verification" style="width:27px;height:27px;opacity:0.7;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
         </button>
@@ -646,13 +679,13 @@
 
     <!-- Floating App Help & Problem Fix Bot Button -->
     <button id="fabHelpBtn" class="fab-help" onclick="openSupportModal()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
       </svg>
       <span id="fabHelpLabel">App Help</span>
     </button>
 
-    <!-- Bottom 6-Tab Navigation (Includes Instagram-Style Chats / DM Tab) -->
+    <!-- Bottom 6-Tab Navigation -->
     <nav class="bottom-nav">
       <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -666,7 +699,7 @@
         <div class="nav-diag-pill">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
-        <span class="ig-text">Diagrams</span>
+        <span class="brand-grad-text">Diagrams</span>
       </button>
       <button class="nav-item" data-tab="quiz" onclick="switchTab('quiz')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -689,8 +722,8 @@
       <div style="padding:13px 14px;border-bottom:1px solid var(--border-color);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
         <div style="min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span id="umSubjectTag" class="tag-pill" style="background:var(--ig-grad);color:#fff;">Subject</span>
-            <span id="umUnitCode" style="font-size:11px;font-weight:800;color:var(--pink);">Unit</span>
+            <span id="umSubjectTag" class="tag-pill" style="background:var(--brand-grad);color:#fff;">Subject</span>
+            <span id="umUnitCode" style="font-size:11px;font-weight:800;color:var(--accent);">Unit</span>
           </div>
           <h3 id="umTitle" style="font-size:14px;font-weight:800;margin-top:3px;">Unit Title</h3>
         </div>
@@ -725,19 +758,19 @@
   <div id="editProfileModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div style="padding:13px 14px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;">
-        <h3 style="font-size:14px;font-weight:800;">✏️ Edit Instagram Profile</h3>
+        <h3 style="font-size:14px;font-weight:800;">✏️ Edit Student Profile</h3>
         <button class="icon-btn" onclick="closeEditProfileModal()">✕</button>
       </div>
       <div id="editProfileModalBody" class="modal-body stack-12"></div>
     </div>
   </div>
 
-  <!-- Subscription Modal (Dynamic Admin-Uploadable QR Slot + UTR Form) -->
+  <!-- Subscription Modal (Dynamic Admin-Uploadable QR Slot + ./qr.jpg Fallback + UTR Form) -->
   <div id="subModal" class="modal-backdrop">
     <div class="modal-sheet">
-      <div style="padding:14px;background:var(--ig-grad);color:#fff;display:flex;align-items:center;justify-content:space-between;">
+      <div style="padding:14px;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:space-between;">
         <div>
-          <h3 style="font-size:15px;font-weight:800;">👑 NurseGram Pro • Payment QR &amp; UTR</h3>
+          <h3 style="font-size:15px;font-weight:800;">👑 RUHS Nursing Pro • Payment QR &amp; UTR</h3>
           <p style="font-size:11px;opacity:0.92;">48-Hour Free Demo • Scan QR &amp; submit UTR for approval</p>
         </div>
         <button onclick="closeSubscriptionModal()" style="background:rgba(0,0,0,0.28);border:none;color:#fff;width:30px;height:30px;border-radius:999px;cursor:pointer;font-weight:800;">✕</button>
@@ -746,10 +779,10 @@
     </div>
   </div>
 
-  <!-- App Support & Problem Fix Bot Modal (Non-AI Built-in Troubleshooter + Ticket Desk) -->
+  <!-- App Support & Problem Fix Desk Modal -->
   <div id="supportModal" class="modal-backdrop">
     <div class="modal-sheet">
-      <div style="padding:13px 14px;background:var(--ig-grad);color:#fff;display:flex;align-items:center;justify-content:space-between;">
+      <div style="padding:13px 14px;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:space-between;">
         <div>
           <h3 style="font-size:14px;font-weight:800;">🛠️ App Help &amp; Problem Fix Desk</h3>
           <p style="font-size:10px;opacity:0.92;">Instant troubleshooting &amp; direct issue report to Admin</p>
@@ -762,7 +795,7 @@
         <button class="chip" onclick="triggerQuickSupport('utr')">⏳ UTR Approval</button>
         <button class="chip" onclick="triggerQuickSupport('pin')">🔑 @username / PIN</button>
         <button class="chip" onclick="triggerQuickSupport('audio')">🔊 Diagram Audio</button>
-        <button class="chip" onclick="triggerQuickSupport('reset')">🧹 Blank Screen Reset</button>
+        <button class="chip" onclick="triggerQuickSupport('reset')">🧹 Cache Reset</button>
       </div>
 
       <div id="supportChatBody" class="modal-body stack-12" style="background:var(--bg-elevated);"></div>
@@ -807,19 +840,26 @@
 
   <!-- Visual Audio / Status Toast Banner -->
   <div id="toastBanner" class="toast-box">
-    <span style="width:8px;height:8px;border-radius:999px;background:#e1306c;flex-shrink:0;"></span>
+    <span style="width:8px;height:8px;border-radius:999px;background:#38bdf8;flex-shrink:0;"></span>
     <span id="toastText">Ready</span>
   </div>
 
   <script>
-    /* Global Fallback Guard so Android WebView Never Renders a Silent Black Screen */
+    /* Global Anti-Black-Screen Recovery Guard */
     window.onerror = function (msg, url, line) {
       var vp = document.getElementById("mainViewport");
       if (vp && !vp.innerHTML.trim()) {
-        vp.innerHTML = '<div style="padding:20px;color:#e11d48;font-size:13px;font-weight:700;">NurseGram Safe Recovery: ' + String(msg) + ' (Line ' + line + ')</div>';
+        vp.innerHTML = '<div style="padding:20px;color:#fb7185;font-size:13px;font-weight:700;">Safe Recovery: ' + String(msg) + ' (Line ' + line + ')</div>';
       }
       return false;
     };
+
+    window.addEventListener("unhandledrejection", function (ev) {
+      var vp = document.getElementById("mainViewport");
+      if (vp && !vp.innerHTML.trim()) {
+        vp.innerHTML = '<div style="padding:20px;color:#fb7185;font-size:13px;font-weight:700;">Recovered Promise: ' + String(ev.reason || "Error") + '</div>';
+      }
+    });
 
     (function () {
       "use strict";
@@ -828,12 +868,12 @@
          1. CORE CONSTANTS & SAFE LOCAL STORAGE PERSISTENCE
          ======================================================================= */
       var OWNER_KEY = "adityatenzin@gmail.com";
-      var STORAGE_KEY = "nursegram_v6_state";
+      var STORAGE_KEY = "ruhs_nursing_pro_v1";
       var DEMO_MS = 48 * 60 * 60 * 1000; // 48 hours (2 days)
 
       function safeGetStorage() {
         try {
-          var raw = window.localStorage.getItem(STORAGE_KEY);
+          var raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem("nursegram_v6_state");
           return raw ? JSON.parse(raw) : null;
         } catch (e) {
           return null;
@@ -903,9 +943,9 @@
           {
             id: "msg-welcome-1",
             threadId: "batch-sem1",
-            senderUsername: "nursegram_official",
-            senderName: "NurseGram Study Desk",
-            text: "Welcome to the B.Sc. Nursing Sem-1 Batch Study Room! Discuss Anatomy, Physiology, Nursing Foundation, Sociology & Psychology or share any of the 52 unit notes here.",
+            senderUsername: "ruhs_nursing_pro",
+            senderName: "RUHS Nursing Study Desk",
+            text: "Welcome to the B.Sc. Nursing Sem-1 Batch Study Room! Discuss Anatomy, Physiology, Nursing Foundation, Sociology & Psychology or share any of the 52 INC unit notes here.",
             sharedUnit: { subjId: "anatomy", unitId: "anat-4", code: "Anatomy Unit 4", title: "Heart Chambers, Valves & Blood Circulation" },
             ts: "10:00 AM"
           }
@@ -924,8 +964,8 @@
         supportMessages: [
           {
             sender: "bot",
-            en: "Hi! I am the NurseGram App Support Desk. Tap a quick fix chip above or describe any app issue (QR scan, UTR approval, PIN login, audio, or screen bug) to report it directly to the Admin.",
-            hi: "नमस्ते! मैं NurseGram ऐप सपोर्ट डेस्क हूँ। ऊपर दिए गए क्विक फिक्स चुनें या अपनी ऐप समस्या लिखकर सीधे एडमिन को भेजें।"
+            en: "Hi! Welcome to RUHS Nursing Pro App Help Desk. Tap a quick fix chip above or describe any issue (QR scan, UTR approval, PIN login, audio, or cache) to report it directly to the Admin.",
+            hi: "नमस्ते! RUHS Nursing Pro ऐप सपोर्ट डेस्क में स्वागत है। ऊपर दिए गए क्विक फिक्स चुनें या अपनी समस्या लिखकर सीधे एडमिन को भेजें।"
           }
         ],
         modalSubjectId: "anatomy",
@@ -950,7 +990,7 @@
 
       function getAvatarHtml(accObj, sizePx) {
         var sz = sizePx || 44;
-        var initials = accObj && accObj.name ? escapeHtml(accObj.name.slice(0, 2).toUpperCase()) : "NG";
+        var initials = accObj && accObj.name ? escapeHtml(accObj.name.slice(0, 2).toUpperCase()) : "RN";
         if (accObj && accObj.dpDataUrl) {
           return '<div class="dm-avatar" style="width:' + sz + 'px;height:' + sz + 'px;"><img src="' + escapeHtml(accObj.dpDataUrl) + '" alt="DP" /></div>';
         }
@@ -974,7 +1014,7 @@
           return { allowed: false, mode: "guest", label: "LOGIN FOR DEMO" };
         }
         if (acc.plan === "monthly" || acc.plan === "semester" || acc.plan === "annual") {
-          return { allowed: true, mode: "pro", label: "PRO" };
+          return { allowed: true, mode: "pro", label: "PRO VERIFIED" };
         }
         if (state.simulateExpired) {
           return { allowed: false, mode: "expired", label: "DEMO EXPIRED" };
@@ -1098,14 +1138,14 @@
       };
 
       /* =======================================================================
-         4. COMPLETE 52-UNIT B.SC. NURSING SEM-1 SYLLABUS (ALL 4 TEXTBOOKS)
+         4. COMPLETE 52-UNIT B.SC. NURSING SEM-1 SYLLABUS (INC)
          ======================================================================= */
       var SUBJECTS = [
         {
           id: "anatomy",
           short: { en: "Anatomy (10U)", hi: "एनाटॉमी (10)" },
           full: { en: "Applied Anatomy (Units 1–10)", hi: "एप्लाइड एनाटॉमी (यूनिट 1–10)" },
-          author: "M. Vireshwar • JBD Publications",
+          author: "INC Sem-1 Curriculum • RUHS Nursing Pro",
           badge: "ANAT",
           units: [
             { id: "anat-1", code: "Anatomy Unit 1", imp: true, diag: "neuron", title: { en: "Introduction to Anatomy, Cell & 4 Tissues", hi: "एनाटॉमी का परिचय, कोशिका और 4 ऊतक" }, topics: "Anatomical positions, Sagittal/Coronal/Transverse planes, body cavities, cell organelles, 4 primary tissues.", notesEn: "• Anatomical Position: Standing erect, eyes forward, palms facing anteriorly (supinated).\n• 3 Planes: Sagittal (left/right), Coronal (anterior/posterior), Transverse (superior/inferior).\n• Cavities: Dorsal (Cranial + Vertebral) & Ventral (Thoracic + Abdominopelvic).\n• Organelles: Nucleus (DNA), Mitochondria (ATP powerhouse), Ribosomes (protein), Lysosomes (suicide bags).\n• 4 Primary Tissues: Epithelial, Connective (blood, bone, cartilage), Muscular (skeletal, cardiac, smooth), Nervous.", notesHi: "• एनाटॉमिकल पोजीशन: सीधा खड़ा शरीर, हथेलियां आगे की ओर।\n• 3 तल: सैजिटल (बायां-दायां), कोरोनल (आगे-पीछे), ट्रांसवर्स (ऊपरी-निचला)।\n• कोशिकांग: केंद्रक (DNA), माइटोकॉन्ड्रिया (ATP ऊर्जा गृह), राइबोसोम, लाइसोसोम।\n• 4 मुख्य ऊतक: एपिथीलियल, कनेक्टिव, मस्कुलर और नर्वस ऊतक।", pearlEn: "Transitional epithelium lines the urinary bladder (stretches without tearing); ciliated pseudostratified columnar epithelium lines the trachea.", pearlHi: "मूत्राशय में ट्रांजिशनल एपिथीलियम और श्वासनली में सिलिएटेड कॉलमनर एपिथीलियम पाया जाता है।" },
@@ -1124,7 +1164,7 @@
           id: "physiology",
           short: { en: "Physiology (11U)", hi: "फिजियोलॉजी (11)" },
           full: { en: "Applied Physiology (Units 1–11)", hi: "एप्लाइड फिजियोलॉजी (यूनिट 1–11)" },
-          author: "M. Vireshwar • JBD Publications",
+          author: "INC Sem-1 Curriculum • RUHS Nursing Pro",
           badge: "PHYS",
           units: [
             { id: "phys-1", code: "Physiology Unit 1", diag: "neuron", title: { en: "General Physiology: Transport, Cell Cycle & Fluids", hi: "सामान्य फिजियोलॉजी: परिवहन और शारीरिक द्रव" }, topics: "Passive/active transport, Na+/K+ pump, mitosis, ICF (28L) & ECF (14L), negative feedback homeostasis.", notesEn: "• Transport: Diffusion & Osmosis (passive) vs Na+/K+-ATPase pump (3 Na+ out, 2 K+ in).\n• Body Water (42L in 70kg): ICF = 28L (K+ rich), ECF = 14L (Interstitial 10.5L + Plasma 3.5L, Na+ rich).\n• Homeostasis: Negative feedback controls BP, temperature, glucose.", notesHi: "• झिल्ली परिवहन: निष्क्रिय विस्तार बनाम सक्रिय Na+/K+ पंप।\n• शारीरिक द्रव (42L): ICF (28L) और ECF (14L)।\n• होमियोस्टेसिस: नकारात्मक फीडबैक द्वारा संतुलन।", pearlEn: "0.9% Normal Saline (NaCl) is isotonic and prevents RBC lysis or crenation.", pearlHi: "0.9% नॉर्मल सेलाइन एक आइसोटोनिक द्रव है जो RBC को सुरक्षित रखता है।" },
@@ -1144,7 +1184,7 @@
           id: "foundation",
           short: { en: "Found-I (14U)", hi: "फाउंडेशन-I (14)" },
           full: { en: "Nursing Foundation - I incl. First Aid (Units 1–14)", hi: "नर्सिंग फाउंडेशन - I और प्राथमिक चिकित्सा (यूनिट 1–14)" },
-          author: "S.K. Mohanasundaram • JBD Publications",
+          author: "INC Sem-1 Curriculum • RUHS Nursing Pro",
           badge: "NF-I",
           units: [
             { id: "nf-1", code: "Foundation Unit 1", diag: "maslow", title: { en: "Introduction to Health, Illness & Maslow’s Needs", hi: "स्वास्थ्य, बीमारी और मास्लो की आवश्यकताएं" }, topics: "WHO definition (1948), 6 dimensions of health, Maslow’s 5-tier hierarchy, acute vs chronic illness.", notesEn: "• WHO Health (1948): Complete physical, mental, and social well-being, not merely absence of disease.\n• Maslow’s Hierarchy: Physiological (highest priority) → Safety → Love/Belonging → Esteem → Self-Actualization.", notesHi: "• WHO परिभाषा: पूर्ण शारीरिक, मानसिक और सामाजिक कल्याण।\n• मास्लो क्रम: शारीरिक आवश्यकताएं → सुरक्षा → अपनापन → आत्म-सम्मान → आत्म-सिद्धि।", pearlEn: "Physiological needs (Airway, Breathing, Circulation) always take top clinical priority.", pearlHi: "मास्लो के अनुसार शारीरिक आवश्यकताएं (ABC) सर्वोच्च प्राथमिकता होती हैं।" },
@@ -1167,7 +1207,7 @@
           id: "sociology",
           short: { en: "Sociology (7U)", hi: "समाजशास्त्र (7)" },
           full: { en: "Applied Sociology (Units 1–7)", hi: "एप्लाइड समाजशास्त्र (यूनिट 1–7)" },
-          author: "Nima Bhaskar • JBD Publications",
+          author: "INC Sem-1 Curriculum • RUHS Nursing Pro",
           badge: "SOC",
           units: [
             { id: "soc-1", code: "Sociology Unit 1", diag: "maslow", title: { en: "Introduction to Applied Sociology in Nursing", hi: "नर्सिंग में समाजशास्त्र का परिचय" }, topics: "Auguste Comte (1838), definition, nature, scope, importance of sociology in nursing.", notesEn: "• Auguste Comte (Father of Sociology, 1838): Scientific study of society and social relationships.\n• Nursing Importance: Understands cultural beliefs, family structure, and socioeconomic barriers.", notesHi: "• ऑगस्ट कॉम्टे (1838): समाजशास्त्र समाज और सामाजिक संबंधों का वैज्ञानिक अध्ययन है।", pearlEn: "Auguste Comte coined 'Sociology' in 1838; G.S. Ghurye is Father of Indian Sociology.", pearlHi: "ऑगस्ट कॉम्टे ने 1838 में सोशियोलॉजी शब्द दिया; जी.एस. घुर्ये भारतीय समाजशास्त्र के जनक हैं।" },
@@ -1183,7 +1223,7 @@
           id: "psychology",
           short: { en: "Psychology (10C)", hi: "मनोविज्ञान (10)" },
           full: { en: "Applied Psychology (Chapters 1–10)", hi: "एप्लाइड मनोविज्ञान (अध्याय 1–10)" },
-          author: "Umesh Parashar • JBD Publications",
+          author: "INC Sem-1 Curriculum • RUHS Nursing Pro",
           badge: "PSYC",
           units: [
             { id: "psy-1", code: "Psychology Ch 1", diag: "neuron", title: { en: "Introduction to Applied Psychology & Methods", hi: "एप्लाइड मनोविज्ञान का परिचय और विधियां" }, topics: "Wilhelm Wundt (1879), science of behavior & mental processes, introspection, observation, experimental method.", notesEn: "• Psychology: Scientific study of behavior & mental processes (Wilhelm Wundt, Leipzig lab 1879).\n• Methods: Introspection, Observation, Experimental method, Case study.", notesHi: "• मनोविज्ञान: व्यवहार और मानसिक प्रक्रियाओं का विज्ञान (विल्हेम वुंड्ट, 1879)।", pearlEn: "Wilhelm Wundt is the Father of Experimental Psychology; Sigmund Freud founded Psychoanalysis.", pearlHi: "विल्हेम वुंड्ट प्रयोगात्मक मनोविज्ञान के जनक हैं।" },
@@ -1285,7 +1325,7 @@
           diagId: "heart",
           subjId: "anatomy",
           unitId: "anat-4",
-          handle: "anatomy.inc_sem1",
+          handle: "anatomy.ruhs_sem1",
           sub: "Anatomy Unit 4 • Circulatory System & Heart",
           likes: 428,
           titleEn: "Interactive Heart Diagram — Tap Any Pin to Listen!",
@@ -1381,12 +1421,12 @@
             '<text x="22" y="303" font-size="10" font-weight="700" fill="#334155">Blue: Deoxygenated • Red: Oxygenated</text>';
         } else if (d.id === "respiratory") {
           base = '<rect x="10" y="10" width="340" height="310" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-            '<rect x="165" y="78" width="20" height="24" rx="5" fill="#ec4899"/>' +
+            '<rect x="165" y="78" width="20" height="24" rx="5" fill="#2563eb"/>' +
             '<rect x="167" y="105" width="16" height="62" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>' +
             '<path d="M152 152 C102 152, 74 205, 84 256 L154 256 Z" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>' +
             '<path d="M198 152 C248 152, 276 205, 266 256 L196 256 Z" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>' +
             '<circle cx="258" cy="220" r="15" fill="#fef08a" stroke="#eab308" stroke-width="2"/>' +
-            '<path d="M80 272 Q175 245 270 272" fill="none" stroke="#be123c" stroke-width="8" stroke-linecap="round"/>' +
+            '<path d="M80 272 Q175 245 270 272" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>' +
             '<text x="22" y="303" font-size="10" font-weight="700" fill="#334155">Inspiration: Diaphragm Contracts &amp; Flattens</text>';
         } else if (d.id === "digestive") {
           base = '<rect x="10" y="10" width="340" height="310" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
@@ -1405,14 +1445,14 @@
             '<text x="24" y="302" font-size="10" font-weight="700" fill="#475569">GFR = 125 mL/min • Urine Output = 1.5 L/day</text>';
         } else if (d.id === "neuron") {
           base = '<rect x="10" y="10" width="340" height="310" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-            '<path d="M98 135 L65 95 M78 110 L55 112 M105 128 L92 82 M92 155 L52 155 M100 175 L68 212" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>' +
-            '<circle cx="115" cy="155" r="32" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/>' +
-            '<circle cx="115" cy="155" r="12" fill="#4c1d95"/>' +
-            '<line x1="147" y1="155" x2="305" y2="155" stroke="#6d28d9" stroke-width="6"/>' +
+            '<path d="M98 135 L65 95 M78 110 L55 112 M105 128 L92 82 M92 155 L52 155 M100 175 L68 212" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="115" cy="155" r="32" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>' +
+            '<circle cx="115" cy="155" r="12" fill="#1e3a8a"/>' +
+            '<line x1="147" y1="155" x2="305" y2="155" stroke="#1d4ed8" stroke-width="6"/>' +
             '<rect x="162" y="141" width="34" height="28" rx="12" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>' +
             '<rect x="204" y="141" width="34" height="28" rx="12" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>' +
             '<rect x="248" y="141" width="34" height="28" rx="12" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>' +
-            '<path d="M302 155 L332 122 M302 155 L336 155 M302 155 L332 188" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M302 155 L332 122 M302 155 L336 155 M302 155 L332 188" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>' +
             '<text x="24" y="302" font-size="10" font-weight="700" fill="#475569">Impulse: Dendrites → Soma → Axon → Synapse</text>';
         } else if (d.id === "bmw") {
           base = '<rect x="10" y="10" width="340" height="310" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
@@ -1427,18 +1467,18 @@
             '<text x="24" y="302" font-size="10" font-weight="700" fill="#475569">Biomedical Waste Management • Segregate at Source</text>';
         } else if (d.id === "maslow") {
           base = '<rect x="10" y="10" width="340" height="310" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-            '<polygon points="180,36 142,88 218,88" fill="#8b5cf6"/>' +
-            '<polygon points="142,91 112,134 248,134 218,91" fill="#ec4899"/>' +
-            '<polygon points="112,137 82,180 278,180 248,137" fill="#f97316"/>' +
-            '<polygon points="82,183 52,226 308,226 278,183" fill="#eab308"/>' +
+            '<polygon points="180,36 142,88 218,88" fill="#1d4ed8"/>' +
+            '<polygon points="142,91 112,134 248,134 218,91" fill="#0284c7"/>' +
+            '<polygon points="112,137 82,180 278,180 248,137" fill="#0891b2"/>' +
+            '<polygon points="82,183 52,226 308,226 278,183" fill="#0d9488"/>' +
             '<polygon points="52,229 24,274 336,274 308,229" fill="#10b981"/>' +
             '<text x="24" y="302" font-size="10" font-weight="700" fill="#475569">Base Priority: Physiological &amp; Safety Needs First</text>';
         } else {
           base = '<rect x="10" y="10" width="340" height="310" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-            '<circle cx="180" cy="160" r="96" fill="none" stroke="#e1306c" stroke-width="8" stroke-dasharray="14 8"/>' +
-            '<circle cx="180" cy="160" r="46" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>' +
-            '<text x="180" y="157" text-anchor="middle" font-size="11" font-weight="800" fill="#be185d">ADPIE</text>' +
-            '<text x="180" y="171" text-anchor="middle" font-size="9" font-weight="700" fill="#831843">Care Cycle</text>' +
+            '<circle cx="180" cy="160" r="96" fill="none" stroke="#2563eb" stroke-width="8" stroke-dasharray="14 8"/>' +
+            '<circle cx="180" cy="160" r="46" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
+            '<text x="180" y="157" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">ADPIE</text>' +
+            '<text x="180" y="171" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">Care Cycle</text>' +
             '<text x="24" y="302" font-size="10" font-weight="700" fill="#475569">Systematic Patient-Centered Nursing Care Process</text>';
         }
 
@@ -1452,9 +1492,9 @@
           var anchor = right ? "end" : "start";
           var pw = Math.min(136, lbl.length * 5.2 + 14);
           pinsSvg += '<g style="cursor:pointer;" onclick="tapDiagramPin(\'' + d.id + '\',\'' + p.id + '\')">' +
-            '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (isAct ? 9 : 7) + '" fill="' + (isAct ? "#E1306C" : "#18181b") + '" stroke="#ffffff" stroke-width="2"/>' +
+            '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (isAct ? 9 : 7) + '" fill="' + (isAct ? "#2563eb" : "#0f172a") + '" stroke="#ffffff" stroke-width="2"/>' +
             '<text x="' + p.x + '" y="' + (p.y + 3) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">' + (i + 1) + '</text>' +
-            '<rect x="' + (right ? bx - pw : bx) + '" y="' + (p.y - 10) + '" width="' + pw + '" height="19" rx="9.5" fill="' + (isAct ? "#E1306C" : "rgba(24,24,27,0.88)") + '" stroke="#ffffff" stroke-width="1"/>' +
+            '<rect x="' + (right ? bx - pw : bx) + '" y="' + (p.y - 10) + '" width="' + pw + '" height="19" rx="9.5" fill="' + (isAct ? "#2563eb" : "rgba(15,23,42,0.88)") + '" stroke="#ffffff" stroke-width="1"/>' +
             '<text x="' + (right ? bx - 6 : bx + 6) + '" y="' + (p.y + 3) + '" text-anchor="' + anchor + '" font-size="8.5" font-weight="700" fill="#ffffff">' + escapeHtml(lbl.slice(0, 22)) + '</text>' +
             '</g>';
         }
@@ -1498,7 +1538,6 @@
         }
 
         var html = '<div class="stack-12">';
-        // Home Search Bar
         html += '<div class="pad-box" style="padding-bottom:0;">' +
           '<div class="search-wrap">' +
             '<span class="search-icon">🔍</span>' +
@@ -1507,11 +1546,11 @@
           '</div>' +
         '</div>';
 
-        // Instagram Stories Bar
+        // Subject Stories Bar
         html += '<div>' +
           '<div style="padding:0 14px;display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--text-muted);margin-bottom:4px;">' +
-            '<span>' + (state.lang === "hi" ? "सेमेस्टर-1 किताबें (52 यूनिट्स)" : "SEMESTER-1 TEXTBOOKS (52 UNITS)") + '</span>' +
-            '<span style="color:var(--pink);">' + (state.lang === "hi" ? "ऑडियो: हिंदी / मेडिकल" : "Audio: English / Hindi") + '</span>' +
+            '<span>' + (state.lang === "hi" ? "सेमेस्टर-1 विषय (52 यूनिट्स)" : "SEMESTER-1 SUBJECTS (52 UNITS)") + '</span>' +
+            '<span style="color:var(--accent);">' + (state.lang === "hi" ? "ऑडियो: हिंदी / English" : "Audio: English / Hindi") + '</span>' +
           '</div>' +
           '<div class="stories-row">' +
             '<button class="story-btn" onclick="setSubjectFilter(\'all\')">' +
@@ -1527,10 +1566,9 @@
         }
         html += '</div></div>';
 
-        // Search Results if typing
         if (q.length >= 2) {
           html += '<div class="pad-box" style="padding-top:0;">' +
-            '<div style="font-size:11px;font-weight:800;color:var(--pink);margin-bottom:8px;">Matching Units (' + unitHits.length + ')</div>';
+            '<div style="font-size:11px;font-weight:800;color:var(--accent);margin-bottom:8px;">Matching Units (' + unitHits.length + ')</div>';
           if (unitHits.length === 0) {
             html += '<div class="card" style="padding:16px;text-align:center;font-size:12px;color:var(--text-muted);">No matching topics found.</div>';
           } else {
@@ -1539,7 +1577,7 @@
               var locked = !access.allowed && !isFreeSampleUnit(hit.unit.id);
               html += '<div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer;" onclick="openUnitModal(\'' + hit.subj.id + '\',\'' + hit.unit.id + '\',\'notes\')">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-                  '<span style="font-size:10px;font-weight:800;color:var(--pink);">' + hit.subj.short[state.lang] + ' • ' + hit.unit.code + '</span>' +
+                  '<span style="font-size:10px;font-weight:800;color:var(--accent);">' + hit.subj.short[state.lang] + ' • ' + hit.unit.code + '</span>' +
                   (locked ? '<span class="tag-pill" style="background:rgba(225,29,72,0.16);color:var(--rose);">🔒 PRO</span>' : '<span class="tag-pill" style="background:rgba(16,185,129,0.16);color:var(--emerald);">OPEN →</span>') +
                 '</div>' +
                 '<div style="font-size:13px;font-weight:800;margin-top:3px;">' + hit.unit.title[state.lang] + '</div>' +
@@ -1550,7 +1588,7 @@
           html += '</div>';
         }
 
-        // Curated Instagram Feed Cards
+        // Feed Cards
         for (var p = 0; p < FEED_POSTS.length; p++) {
           var post = FEED_POSTS[p];
           if (state.subjectFilter !== "all" && post.subjId !== state.subjectFilter) continue;
@@ -1566,7 +1604,7 @@
                   '<div style="font-size:10px;color:var(--text-muted);">' + post.sub + '</div>' +
                 '</div>' +
               '</div>' +
-              '<button onclick="openUnitModal(\'' + post.subjId + '\',\'' + post.unitId + '\',\'notes\')" style="background:none;border:none;color:var(--pink);font-size:11px;font-weight:800;cursor:pointer;">Notes + Q&amp;A →</button>' +
+              '<button onclick="openUnitModal(\'' + post.subjId + '\',\'' + post.unitId + '\',\'notes\')" style="background:none;border:none;color:var(--accent);font-size:11px;font-weight:800;cursor:pointer;">Notes + Q&amp;A →</button>' +
             '</div>';
 
           if (post.type === "diagram") {
@@ -1576,31 +1614,31 @@
               if (diagObj.pins[x].id === state.activePinId) selPin = diagObj.pins[x];
             }
             html += '<div style="background:var(--bg-muted);padding:8px;">' + buildDiagramSvg(post.diagId, selPin.id) + '</div>' +
-              '<div style="margin:8px 14px 0;padding:10px 12px;border-radius:14px;background:rgba(225,48,108,0.1);border:1px solid rgba(225,48,108,0.25);display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<div style="margin:8px 14px 0;padding:10px 12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
                 '<div>' +
-                  '<div style="font-size:10px;font-weight:800;color:var(--pink);">TAP ANY PIN TO SPEAK</div>' +
+                  '<div style="font-size:10px;font-weight:800;color:var(--accent);">TAP ANY PIN TO SPEAK</div>' +
                   '<div style="font-size:12px;font-weight:800;">' + (state.lang === "hi" ? selPin.hi : selPin.en) + '</div>' +
                   '<div style="font-size:11px;color:var(--text-sub);">' + (state.lang === "hi" ? selPin.descHi : selPin.descEn) + '</div>' +
                 '</div>' +
-                '<button class="icon-btn" style="background:var(--ig-grad);color:#fff;border:none;" onclick="speakPhrase(\'' + selPin.en.replace(/'/g, "\\'") + '\',\'' + selPin.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
+                '<button class="icon-btn" style="background:var(--brand-grad);color:#fff;border:none;" onclick="speakPhrase(\'' + selPin.en.replace(/'/g, "\\'") + '\',\'' + selPin.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
               '</div>';
           } else {
             var pts = state.lang === "hi" ? post.pointsHi : post.pointsEn;
-            html += '<div style="margin:0 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#18181b,#09090b);color:#fff;border:1px solid #27272a;">' +
+            html += '<div style="margin:0 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border:1px solid #2563eb;">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-                '<span class="tag-pill" style="background:var(--ig-grad);color:#fff;">INC Exam Flashcard</span>' +
-                '<button class="icon-btn" style="background:rgba(255,255,255,0.1);color:#fff;border:none;" onclick="speakPhrase(\'' + post.titleEn.replace(/'/g, "\\'") + '\',\'' + post.titleHi.replace(/'/g, "\\'") + '\')">🔊</button>' +
+                '<span class="tag-pill" style="background:var(--brand-grad);color:#fff;">INC Exam Flashcard</span>' +
+                '<button class="icon-btn" style="background:rgba(255,255,255,0.12);color:#fff;border:none;" onclick="speakPhrase(\'' + post.titleEn.replace(/'/g, "\\'") + '\',\'' + post.titleHi.replace(/'/g, "\\'") + '\')">🔊</button>' +
               '</div>' +
               '<div style="font-size:14px;font-weight:800;margin-bottom:8px;">' + (state.lang === "hi" ? post.titleHi : post.titleEn) + '</div>';
             for (var pt = 0; pt < pts.length; pt++) {
-              html += '<div style="font-size:12px;background:rgba(255,255,255,0.06);padding:8px 10px;border-radius:10px;margin-bottom:6px;">• ' + escapeHtml(pts[pt]) + '</div>';
+              html += '<div style="font-size:12px;background:rgba(255,255,255,0.08);padding:8px 10px;border-radius:10px;margin-bottom:6px;">• ' + escapeHtml(pts[pt]) + '</div>';
             }
             html += '</div>';
           }
 
           html += '<div style="padding:10px 14px 2px;display:flex;justify-content:space-between;align-items:center;">' +
             '<div style="display:flex;gap:14px;font-size:16px;">' +
-              '<button onclick="toggleLikePost(\'' + post.id + '\')" style="background:none;border:none;cursor:pointer;color:' + (liked ? "#e1306c" : "var(--text-main)") + ';font-weight:800;">' + (liked ? "❤️" : "🤍") + '</button>' +
+              '<button onclick="toggleLikePost(\'' + post.id + '\')" style="background:none;border:none;cursor:pointer;color:' + (liked ? "#38bdf8" : "var(--text-main)") + ';font-weight:800;">' + (liked ? "💙" : "🤍") + '</button>' +
               '<button onclick="openUnitModal(\'' + post.subjId + '\',\'' + post.unitId + '\',\'questions\')" style="background:none;border:none;cursor:pointer;color:var(--text-main);">✍️</button>' +
               '<button onclick="speakPhrase(\'' + post.titleEn.replace(/'/g, "\\'") + '\',\'' + post.titleHi.replace(/'/g, "\\'") + '\')" style="background:none;border:none;cursor:pointer;color:var(--text-main);">🔊</button>' +
             '</div>' +
@@ -1618,7 +1656,7 @@
       function renderSyllabus() {
         var access = getAccessStatus();
         var html = '<div class="pad-box stack-16">' +
-          '<div style="padding:14px;border-radius:18px;background:var(--ig-grad);color:#fff;">' +
+          '<div style="padding:14px;border-radius:18px;background:var(--brand-grad);color:#fff;">' +
             '<h2 style="font-size:15px;font-weight:800;">' + (state.lang === "hi" ? "पूरा B.Sc. नर्सिंग सेम-1 सिलेबस (52 यूनिट्स)" : "Complete B.Sc. Nursing Sem-1 Syllabus (52 Units)") + '</h2>' +
             '<p style="font-size:11px;opacity:0.92;margin-top:3px;">Detailed Bilingual Notes • Tap-to-Speak Diagrams • MCQ, 2M, 5M &amp; 15M Q&amp;A</p>' +
           '</div>';
@@ -1631,7 +1669,7 @@
                 '<div style="font-size:13px;font-weight:800;">' + subj.full[state.lang] + '</div>' +
                 '<div style="font-size:10px;color:var(--text-muted);">' + subj.author + '</div>' +
               '</div>' +
-              '<span class="tag-pill" style="background:rgba(225,48,108,0.16);color:var(--pink);">' + subj.units.length + ' Units</span>' +
+              '<span class="tag-pill" style="background:var(--accent-soft);color:var(--accent);">' + subj.units.length + ' Units</span>' +
             '</div>';
 
           for (var j = 0; j < subj.units.length; j++) {
@@ -1643,7 +1681,7 @@
               '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;cursor:pointer;" onclick="openUnitModal(\'' + subj.id + '\',\'' + u.id + '\',\'notes\')">' +
                 '<div>' +
                   '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-                    '<span style="font-size:10px;font-weight:800;color:var(--pink);">' + u.code + '</span>' +
+                    '<span style="font-size:10px;font-weight:800;color:var(--accent);">' + u.code + '</span>' +
                     (u.imp ? '<span class="tag-pill" style="background:rgba(245,158,11,0.2);color:var(--amber);">★ VERY IMPORTANT</span>' : '') +
                     (isFreeSampleUnit(u.id) ? '<span class="tag-pill" style="background:rgba(16,185,129,0.16);color:var(--emerald);">FREE SAMPLE</span>' : '') +
                     (locked ? '<span class="tag-pill" style="background:rgba(225,29,72,0.16);color:var(--rose);">🔒 PRO</span>' : '') +
@@ -1655,8 +1693,8 @@
               '</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
                 '<button class="btn-secondary" onclick="openUnitModal(\'' + subj.id + '\',\'' + u.id + '\',\'notes\')">' + (locked ? "🔒" : "📖") + ' Detailed Notes</button>' +
-                '<button class="btn-secondary" style="color:var(--pink);" onclick="openUnitModal(\'' + subj.id + '\',\'' + u.id + '\',\'diagram\')">' + (locked ? "🔒" : "🔊") + ' Audio Diagram</button>' +
-                '<button class="btn-secondary" style="color:var(--sky);" onclick="openUnitModal(\'' + subj.id + '\',\'' + u.id + '\',\'questions\')">' + (locked ? "🔒" : "✍️") + ' MCQ • 2M • 5M • 15M</button>' +
+                '<button class="btn-secondary" style="color:var(--accent);" onclick="openUnitModal(\'' + subj.id + '\',\'' + u.id + '\',\'diagram\')">' + (locked ? "🔒" : "🔊") + ' Audio Diagram</button>' +
+                '<button class="btn-secondary" style="color:var(--cyan);" onclick="openUnitModal(\'' + subj.id + '\',\'' + u.id + '\',\'questions\')">' + (locked ? "🔒" : "✍️") + ' MCQ • 2M • 5M • 15M</button>' +
               '</div>' +
             '</div>';
           }
@@ -1688,19 +1726,19 @@
           '<div class="card">' +
             '<div style="padding:12px 14px;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">' +
               '<div>' +
-                '<div style="font-size:10px;font-weight:800;color:var(--pink);">' + d.badge + '</div>' +
+                '<div style="font-size:10px;font-weight:800;color:var(--accent);">' + d.badge + '</div>' +
                 '<div style="font-size:13px;font-weight:800;">' + d.title[state.lang] + '</div>' +
               '</div>' +
               '<button class="icon-btn" onclick="speakPhrase(\'' + d.title.en.replace(/'/g, "\\'") + '\',\'' + d.title.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
             '</div>' +
             '<div style="padding:8px;background:var(--bg-muted);">' + buildDiagramSvg(d.id, selPin.id) + '</div>' +
-            '<div style="padding:12px 14px;background:rgba(225,48,108,0.1);border-top:1px solid rgba(225,48,108,0.25);display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '<div style="padding:12px 14px;background:var(--accent-soft);border-top:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
               '<div>' +
-                '<div style="font-size:10px;font-weight:800;color:var(--pink);">SELECTED STRUCTURE</div>' +
+                '<div style="font-size:10px;font-weight:800;color:var(--accent);">SELECTED STRUCTURE</div>' +
                 '<div style="font-size:14px;font-weight:800;">' + (state.lang === "hi" ? selPin.hi : selPin.en) + '</div>' +
                 '<div style="font-size:12px;color:var(--text-sub);margin-top:2px;">' + (state.lang === "hi" ? selPin.descHi : selPin.descEn) + '</div>' +
               '</div>' +
-              '<button class="icon-btn" style="width:40px;height:40px;background:var(--ig-grad);color:#fff;border:none;" onclick="speakPhrase(\'' + selPin.en.replace(/'/g, "\\'") + '\',\'' + selPin.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
+              '<button class="icon-btn" style="width:40px;height:40px;background:var(--brand-grad);color:#fff;border:none;" onclick="speakPhrase(\'' + selPin.en.replace(/'/g, "\\'") + '\',\'' + selPin.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
             '</div>' +
             '<div style="padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px;">';
         for (var p = 0; p < d.pins.length; p++) {
@@ -1713,7 +1751,7 @@
 
       function renderQuizBank() {
         var html = '<div class="pad-box stack-12">' +
-          '<div style="padding:14px;border-radius:18px;background:var(--ig-grad);color:#fff;">' +
+          '<div style="padding:14px;border-radius:18px;background:var(--brand-grad);color:#fff;">' +
             '<h2 style="font-size:15px;font-weight:800;">' + (state.lang === "hi" ? "सभी 52 यूनिट्स का एग्जाम प्रश्न बैंक" : "All-Unit Exam Question Bank (52 Units)") + '</h2>' +
             '<p style="font-size:11px;opacity:0.92;margin-top:2px;">MCQs • Very Short (2M) • Short (5M) • Long Essay Blueprints (15M)</p>' +
           '</div>' +
@@ -1733,13 +1771,13 @@
             html += '<div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;" onclick="openUnitModal(\'' + sb.id + '\',\'' + u.id + '\',\'questions\')">' +
               '<div style="min-width:0;">' +
                 '<div style="display:flex;align-items:center;gap:6px;">' +
-                  '<span class="tag-pill" style="background:var(--ig-grad);color:#fff;">' + sb.badge + '</span>' +
-                  '<span style="font-size:10px;font-weight:800;color:var(--pink);">' + u.code + '</span>' +
+                  '<span class="tag-pill" style="background:var(--brand-grad);color:#fff;">' + sb.badge + '</span>' +
+                  '<span style="font-size:10px;font-weight:800;color:var(--accent);">' + u.code + '</span>' +
                 '</div>' +
                 '<div style="font-size:12px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + u.title[state.lang] + '</div>' +
                 '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">2 MCQs • 2 Very Short (2M) • Short (5M) • Essay (15M)</div>' +
               '</div>' +
-              '<span style="font-size:11px;font-weight:800;color:var(--pink);flex-shrink:0;">Practice →</span>' +
+              '<span style="font-size:11px;font-weight:800;color:var(--accent);flex-shrink:0;">Practice →</span>' +
             '</div>';
           }
         }
@@ -1753,7 +1791,6 @@
       function renderChats() {
         var acc = getCurrentAccount();
 
-        // Active 1-on-1 or Batch Study Room Chat Thread View
         if (state.activeChatThreadId) {
           var isBatch = state.activeChatThreadId === "batch-sem1";
           var peerAcc = null;
@@ -1789,7 +1826,7 @@
                   '<div style="font-size:10px;color:var(--emerald);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">● ' + escapeHtml(threadSub) + '</div>' +
                 '</div>' +
               '</div>' +
-              '<button class="btn-secondary" style="padding:6px 10px;font-size:10.5px;color:var(--pink);" onclick="openShareUnitModal()">+ Unit Note</button>' +
+              '<button class="btn-secondary" style="padding:6px 10px;font-size:10.5px;color:var(--accent);" onclick="openShareUnitModal()">+ Unit Note</button>' +
             '</div>' +
 
             '<div id="dmScrollBox" style="flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:var(--bg-elevated);">';
@@ -1832,7 +1869,7 @@
           return cHtml;
         }
 
-        // Inbox / Conversations List View (Instagram Direct Style)
+        // Inbox / Conversations List View
         var cq = state.chatSearchQuery.trim().toLowerCase();
         var otherUsers = [];
         for (var uIdx = 0; uIdx < state.accounts.length; uIdx++) {
@@ -1849,7 +1886,7 @@
         var html = '<div class="stack-12">' +
           '<div class="pad-box" style="padding-bottom:0;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-              '<h2 style="font-size:15px;font-weight:800;">' + (acc ? "@" + escapeHtml(acc.username) : "NurseGram Direct") + ' <span style="color:var(--pink);">• Chats</span></h2>' +
+              '<h2 style="font-size:15px;font-weight:800;">' + (acc ? "@" + escapeHtml(acc.username) : "NurseGram Direct") + ' <span style="color:var(--accent);">• Chats</span></h2>' +
               '<span class="tag-pill" style="background:rgba(16,185,129,0.16);color:var(--emerald);">● ' + state.accounts.length + ' Real Students</span>' +
             '</div>' +
             '<div class="search-wrap">' +
@@ -1868,7 +1905,7 @@
           for (var sIdx = 0; sIdx < otherUsers.length; sIdx++) {
             var bu = otherUsers[sIdx];
             html += '<button class="story-btn" onclick="openDirectChatWith(\'' + bu.username + '\')">' +
-              '<div class="story-ring">' + getAvatarHtml(bu, 54) + '</div>' +
+              '<div class="story-ring">' + getAvatarHtml(bu, 52) + '</div>' +
               '<span class="story-label">@' + escapeHtml(bu.username) + '</span>' +
             '</button>';
           }
@@ -1892,7 +1929,7 @@
 
         if (!acc) {
           html += '<div style="padding:18px 14px;">' +
-            '<div class="card" style="padding:16px;text-align:center;border-color:rgba(225,48,108,0.35);">' +
+            '<div class="card" style="padding:16px;text-align:center;border-color:var(--border-color);">' +
               '<div style="font-size:13px;font-weight:800;">Sign in to send Direct Messages</div>' +
               '<div style="font-size:11px;color:var(--text-muted);margin:4px 0 10px;">Create your @username in Profile to message classmates 1-on-1 and share study notes.</div>' +
               '<button class="btn-primary" onclick="switchTab(\'profile\')">Create @username Now</button>' +
@@ -1912,7 +1949,7 @@
               '<div class="story-ring" style="padding:2px;flex-shrink:0;">' + getAvatarHtml(peer, 46) + '</div>' +
               '<div style="flex:1;min-width:0;">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-                  '<span style="font-size:13px;font-weight:800;">' + escapeHtml(peer.name) + ' <span style="font-size:11px;color:var(--pink);font-weight:700;">@' + escapeHtml(peer.username) + '</span></span>' +
+                  '<span style="font-size:13px;font-weight:800;">' + escapeHtml(peer.name) + ' <span style="font-size:11px;color:var(--accent);font-weight:700;">@' + escapeHtml(peer.username) + '</span></span>' +
                   '<span style="font-size:10px;color:var(--text-muted);">' + (lastM ? escapeHtml(lastM.ts) : "New") + '</span>' +
                 '</div>' +
                 '<div style="font-size:11.5px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' +
@@ -1946,9 +1983,9 @@
         var html = '<div class="pad-box stack-16">';
 
         if (!acc) {
-          html += '<div class="card" style="padding:16px;border-color:rgba(225,48,108,0.4);">' +
+          html += '<div class="card" style="padding:16px;border-color:var(--border-color);">' +
             '<h2 style="font-size:14px;font-weight:800;">Student Account (@username + 4-Digit PIN)</h2>' +
-            '<p style="font-size:11px;color:var(--text-muted);margin-top:2px;">Create a unique @username to start your 48-hour (2-day) free demo, customize your Instagram DP &amp; Bio, and chat with batchmates.</p>' +
+            '<p style="font-size:11px;color:var(--text-muted);margin-top:2px;">Create a unique @username to start your 48-hour (2-day) free demo, customize your DP &amp; Bio, and chat with batchmates.</p>' +
             '<div class="grid-2" style="margin:12px 0;">' +
               '<button type="button" class="chip ' + (state.authMode === "signup" ? "active" : "") + '" style="text-align:center;" onclick="setAuthMode(\'signup\')">New Student Signup</button>' +
               '<button type="button" class="chip ' + (state.authMode === "login" ? "active" : "") + '" style="text-align:center;" onclick="setAuthMode(\'login\')">Existing @username Login</button>' +
@@ -1961,7 +1998,7 @@
                 '<input type="text" id="suName" class="input-field" placeholder="Full Name (Required)" required />' +
                 '<input type="password" inputmode="numeric" maxlength="4" id="suPin" class="input-field" placeholder="4-Digit PIN (e.g. 1234)" required />' +
               '</div>' +
-              '<input type="text" id="suCollege" class="input-field" placeholder="Nursing College / City" />' +
+              '<input type="text" id="suCollege" class="input-field" placeholder="Nursing College / City (e.g. RUHS Jaipur)" />' +
               '<input type="text" id="suBio" class="input-field" placeholder="Short Bio (e.g. B.Sc. Nursing Sem-1 • Future RN)" />' +
               '<button type="submit" class="btn-primary">Create @username &amp; Start 2-Day Free Demo</button>' +
             '</form>';
@@ -1979,14 +2016,14 @@
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
               '<div style="display:flex;align-items:center;gap:6px;">' +
                 '<span style="font-size:15px;font-weight:800;">@' + escapeHtml(acc.username) + '</span>' +
-                (access.mode === "pro" ? '<span class="tag-pill" style="background:var(--ig-grad);color:#fff;">✓ PRO</span>' : '') +
+                (access.mode === "pro" ? '<span class="tag-pill" style="background:var(--brand-grad);color:#fff;">✓ PRO</span>' : '') +
               '</div>' +
-              '<span style="font-size:10px;font-weight:800;color:var(--pink);">' + escapeHtml(acc.studentId) + '</span>' +
+              '<span style="font-size:10px;font-weight:800;color:var(--accent);">' + escapeHtml(acc.studentId) + '</span>' +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:16px;">' +
               '<div style="position:relative;cursor:pointer;flex-shrink:0;" onclick="openEditProfileModal()">' +
                 '<div class="story-ring" style="padding:3px;">' + getAvatarHtml(acc, 72) + '</div>' +
-                '<span style="position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:999px;background:var(--ig-grad);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg-card);">+</span>' +
+                '<span style="position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:999px;background:var(--brand-grad);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg-card);">+</span>' +
               '</div>' +
               '<div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px;">' +
                 '<div><div style="font-size:15px;font-weight:800;">' + state.bookmarks.length + '</div><div style="font-size:10px;color:var(--text-muted);font-weight:700;">Saved Notes</div></div>' +
@@ -1996,31 +2033,31 @@
             '</div>' +
             '<div style="margin-top:10px;">' +
               '<div style="font-size:13.5px;font-weight:800;">' + escapeHtml(acc.name) + '</div>' +
-              '<div style="font-size:11px;font-weight:700;color:var(--pink);">🩺 ' + escapeHtml(acc.college || "B.Sc. Nursing Semester-1") + '</div>' +
+              '<div style="font-size:11px;font-weight:700;color:var(--accent);">🩺 ' + escapeHtml(acc.college || "B.Sc. Nursing Semester-1") + '</div>' +
               '<div style="font-size:12px;color:var(--text-sub);white-space:pre-line;margin-top:4px;">' + escapeHtml(bioText) + '</div>' +
             '</div>' +
             '<div style="display:flex;gap:8px;margin-top:12px;">' +
               '<button class="btn-secondary" style="flex:1;font-weight:800;" onclick="openEditProfileModal()">Edit Profile</button>' +
-              '<button class="btn-secondary" style="flex:1;font-weight:800;color:var(--pink);" onclick="switchTab(\'chats\')">Messages (DM)</button>' +
+              '<button class="btn-secondary" style="flex:1;font-weight:800;color:var(--accent);" onclick="switchTab(\'chats\')">Messages (DM)</button>' +
               '<button class="btn-secondary" style="color:var(--rose);" onclick="handleLogout()">Sign Out</button>' +
             '</div>' +
           '</div>';
         }
 
         // 2-Day Free Demo & Payment QR Card
-        html += '<div style="padding:16px;border-radius:18px;background:linear-gradient(135deg,#18181b,#09090b);color:#fff;border:1px solid rgba(225,48,108,0.35);">' +
+        html += '<div style="padding:16px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border:1px solid #2563eb;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
-            '<span style="font-size:13px;font-weight:800;">👑 2-Day Free Demo &amp; NurseGram Pro</span>' +
-            '<span class="tag-pill" style="background:rgba(251,191,36,0.2);color:#fbbf24;">' + access.label + '</span>' +
+            '<span style="font-size:13px;font-weight:800;">👑 2-Day Free Demo &amp; RUHS Nursing Pro</span>' +
+            '<span class="tag-pill" style="background:rgba(251,191,36,0.22);color:#fbbf24;">' + access.label + '</span>' +
           '</div>' +
-          '<p style="font-size:11px;color:#d4d4d8;margin-bottom:10px;">' +
+          '<p style="font-size:11px;color:#e2e8f0;margin-bottom:10px;">' +
             (access.mode === "pro"
               ? "Pro access is active! All 52 units, detailed notes, diagrams, and exam banks are unlocked."
               : "Every @username gets 48 hours (2 days) of free demo access. Scan the Payment QR and submit your UTR number to unlock all 52 units.") +
           '</p>' +
           '<div style="display:flex;gap:8px;">' +
             '<button class="btn-primary" style="flex:1;" onclick="openSubscriptionModal()">Open Payment QR &amp; Submit UTR</button>' +
-            (acc ? '<button class="btn-secondary" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="toggleDemoLockPreview()">' + (state.simulateExpired ? "Reset Demo" : "Test Lock") + '</button>' : '') +
+            (acc ? '<button class="btn-secondary" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);" onclick="toggleDemoLockPreview()">' + (state.simulateExpired ? "Reset Demo" : "Test Lock") + '</button>' : '') +
           '</div>' +
         '</div>';
 
@@ -2039,10 +2076,10 @@
               '<div style="font-size:11px;font-weight:800;margin-bottom:6px;">Payment QR Code Management (Gallery Upload):</div>' +
               (state.customQrDataUrl
                 ? '<div style="margin-bottom:8px;text-align:center;"><img src="' + escapeHtml(state.customQrDataUrl) + '" alt="Active QR" style="width:130px;height:auto;border-radius:12px;border:1px solid var(--border-color);display:inline-block;" /></div>'
-                : '<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">No QR uploaded yet. Upload your PhonePe/UPI QR image below:</div>') +
+                : '<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Using repo ./qr.jpg if present, or upload a new PhonePe/UPI QR from gallery below:</div>') +
               '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
                 '<label class="btn-primary" style="width:auto;padding:7px 12px;cursor:pointer;">📷 Upload / Change QR Image<input type="file" accept="image/*" onchange="uploadOwnerQr(event)" style="display:none;" /></label>' +
-                (state.customQrDataUrl ? '<button type="button" class="btn-secondary" style="color:var(--rose);" onclick="removeOwnerQr()">Remove QR</button>' : '') +
+                (state.customQrDataUrl ? '<button type="button" class="btn-secondary" style="color:var(--rose);" onclick="removeOwnerQr()">Remove Custom QR</button>' : '') +
               '</div>' +
             '</div>' +
             '<div style="font-size:11px;font-weight:800;color:var(--amber);margin-bottom:6px;">UTR Payment Submissions (' + state.paymentRequests.length + ')</div>';
@@ -2068,7 +2105,7 @@
             }
           }
 
-          html += '<div style="font-size:11px;font-weight:800;color:var(--sky);margin:10px 0 6px;">App Support Tickets (' + state.supportTickets.length + ')</div>';
+          html += '<div style="font-size:11px;font-weight:800;color:var(--cyan);margin:10px 0 6px;">App Support Tickets (' + state.supportTickets.length + ')</div>';
           if (state.supportTickets.length === 0) {
             html += '<div style="font-size:11px;color:var(--text-muted);padding:10px;text-align:center;background:var(--bg-muted);border-radius:10px;">No student app tickets reported yet.</div>';
           } else {
@@ -2076,7 +2113,7 @@
               var tk = state.supportTickets[tIdx];
               html += '<div style="padding:10px;border-radius:12px;background:var(--bg-muted);margin-bottom:8px;">' +
                 '<div style="display:flex;justify-content:space-between;">' +
-                  '<span style="font-size:11px;font-weight:800;color:var(--sky);">' + escapeHtml(tk.category) + ' (@' + escapeHtml(tk.username) + ')</span>' +
+                  '<span style="font-size:11px;font-weight:800;color:var(--cyan);">' + escapeHtml(tk.category) + ' (@' + escapeHtml(tk.username) + ')</span>' +
                   '<span class="tag-pill" style="background:rgba(16,185,129,0.2);color:var(--emerald);">' + tk.status.toUpperCase() + '</span>' +
                 '</div>' +
                 '<div style="font-size:12px;margin:4px 0;">' + escapeHtml(tk.message) + '</div>' +
@@ -2092,7 +2129,7 @@
           html += '</div>';
         }
 
-        // Real Classmates Directory Search Bar (Zero Fake Users)
+        // Real Classmates Directory Search Bar
         html += '<div class="stack-12">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;">' +
             '<span style="font-size:11px;font-weight:800;color:var(--text-muted);">REAL REGISTERED CLASSMATES (' + otherStudents.length + ')</span>' +
@@ -2119,13 +2156,13 @@
                 '<div style="min-width:0;">' +
                   '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
                     '<span style="font-size:13px;font-weight:800;">' + escapeHtml(cls.name) + '</span>' +
-                    '<span class="tag-pill" style="background:var(--ig-grad);color:#fff;">@' + escapeHtml(cls.username) + '</span>' +
+                    '<span class="tag-pill" style="background:var(--brand-grad);color:#fff;">@' + escapeHtml(cls.username) + '</span>' +
                   '</div>' +
                   '<div style="font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(cls.bio || cls.college || "B.Sc. Nursing Sem-1") + '</div>' +
                 '</div>' +
               '</div>' +
               '<div style="display:flex;gap:6px;flex-shrink:0;">' +
-                '<button class="btn-secondary" style="padding:6px 10px;font-size:11px;color:var(--pink);" onclick="openDirectChatWith(\'' + cls.username + '\')">Message</button>' +
+                '<button class="btn-secondary" style="padding:6px 10px;font-size:11px;color:var(--accent);" onclick="openDirectChatWith(\'' + cls.username + '\')">Message</button>' +
                 '<button class="chip ' + (isFoll ? "" : "active") + '" onclick="toggleFollowClassmate(\'' + cls.username + '\')">' + (isFoll ? "Following" : "Follow") + '</button>' +
               '</div>' +
             '</div>';
@@ -2202,8 +2239,8 @@
 
         if (state.modalSubTab === "notes") {
           var lines = (state.lang === "hi" ? u.notesHi : u.notesEn).split("\n");
-          var out = '<div style="padding:10px 12px;border-radius:14px;background:rgba(225,48,108,0.1);border:1px solid rgba(225,48,108,0.25);">' +
-            '<div style="font-size:10px;font-weight:800;color:var(--pink);">INC SYLLABUS TOPICS</div>' +
+          var out = '<div style="padding:10px 12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border-color);">' +
+            '<div style="font-size:10px;font-weight:800;color:var(--accent);">INC SYLLABUS TOPICS</div>' +
             '<div style="font-size:12px;font-weight:700;margin-top:2px;">' + escapeHtml(u.topics) + '</div>' +
           '</div>';
           for (var i = 0; i < lines.length; i++) {
@@ -2222,12 +2259,12 @@
           }
           var dOut = '<div style="font-size:13px;font-weight:800;">' + d.title[state.lang] + '</div>' +
             '<div style="padding:6px;border-radius:16px;background:var(--bg-muted);">' + buildDiagramSvg(d.id, selPin.id) + '</div>' +
-            '<div style="padding:12px;border-radius:14px;background:rgba(225,48,108,0.1);border:1px solid rgba(225,48,108,0.25);display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<div style="padding:12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
               '<div>' +
-                '<div style="font-size:13px;font-weight:800;color:var(--pink);">' + (state.lang === "hi" ? selPin.hi : selPin.en) + '</div>' +
+                '<div style="font-size:13px;font-weight:800;color:var(--accent);">' + (state.lang === "hi" ? selPin.hi : selPin.en) + '</div>' +
                 '<div style="font-size:12px;margin-top:2px;">' + (state.lang === "hi" ? selPin.descHi : selPin.descEn) + '</div>' +
               '</div>' +
-              '<button class="icon-btn" style="background:var(--ig-grad);color:#fff;border:none;" onclick="speakPhrase(\'' + selPin.en.replace(/'/g, "\\'") + '\',\'' + selPin.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
+              '<button class="icon-btn" style="background:var(--brand-grad);color:#fff;border:none;" onclick="speakPhrase(\'' + selPin.en.replace(/'/g, "\\'") + '\',\'' + selPin.hi.replace(/'/g, "\\'") + '\')">🔊</button>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;">';
           for (var k = 0; k < d.pins.length; k++) {
@@ -2238,7 +2275,7 @@
           body.innerHTML = dOut;
         } else {
           var qBank = buildUnitQuestions(u);
-          var qOut = '<div style="font-size:11px;font-weight:800;color:var(--pink);">1. MULTIPLE CHOICE QUESTIONS (MCQs)</div>';
+          var qOut = '<div style="font-size:11px;font-weight:800;color:var(--accent);">1. MULTIPLE CHOICE QUESTIONS (MCQs)</div>';
           for (var m = 0; m < qBank.mcq.length; m++) {
             var mq = qBank.mcq[m];
             var chosen = state.quizAnswers[mq.id];
@@ -2255,7 +2292,7 @@
               qOut += '<button style="' + stStyle + '" onclick="pickMcqAnswer(\'' + mq.id + '\',' + o + ')">' + String.fromCharCode(65 + o) + '. ' + escapeHtml(opts[o]) + '</button>';
             }
             if (done) {
-              qOut += '<div style="font-size:11px;color:var(--sky);font-weight:700;">' + escapeHtml(state.lang === "hi" ? mq.expHi : mq.expEn) + '</div>';
+              qOut += '<div style="font-size:11px;color:var(--cyan);font-weight:700;">' + escapeHtml(state.lang === "hi" ? mq.expHi : mq.expEn) + '</div>';
             }
             qOut += '</div>';
           }
@@ -2267,7 +2304,7 @@
             var vOpen = !!state.revealedKeys[vKey];
             qOut += '<div class="card" style="padding:12px;">' +
               '<div style="font-size:12px;font-weight:800;">Q' + (vs + 1) + '. ' + escapeHtml(state.lang === "hi" ? vItem.qHi : vItem.qEn) + '</div>' +
-              '<button onclick="toggleRevealKey(\'' + vKey + '\')" style="background:none;border:none;color:var(--pink);font-size:11px;font-weight:800;margin-top:6px;cursor:pointer;">' + (vOpen ? "Hide Answer ▲" : "Show 2-Mark Answer ▼") + '</button>' +
+              '<button onclick="toggleRevealKey(\'' + vKey + '\')" style="background:none;border:none;color:var(--accent);font-size:11px;font-weight:800;margin-top:6px;cursor:pointer;">' + (vOpen ? "Hide Answer ▲" : "Show 2-Mark Answer ▼") + '</button>' +
               (vOpen ? '<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg-muted);font-size:12px;">' + escapeHtml(state.lang === "hi" ? vItem.ansHi : vItem.ansEn) + '</div>' : '') +
             '</div>';
           }
@@ -2279,7 +2316,7 @@
             var sOpen = !!state.revealedKeys[sKey];
             qOut += '<div class="card" style="padding:12px;">' +
               '<div style="font-size:12px;font-weight:800;">Q' + (sh + 1) + '. ' + escapeHtml(state.lang === "hi" ? sItem.qHi : sItem.qEn) + '</div>' +
-              '<button onclick="toggleRevealKey(\'' + sKey + '\')" style="background:none;border:none;color:var(--pink);font-size:11px;font-weight:800;margin-top:6px;cursor:pointer;">' + (sOpen ? "Hide 5-Mark Answer ▲" : "Show 5-Mark Model Answer ▼") + '</button>' +
+              '<button onclick="toggleRevealKey(\'' + sKey + '\')" style="background:none;border:none;color:var(--accent);font-size:11px;font-weight:800;margin-top:6px;cursor:pointer;">' + (sOpen ? "Hide 5-Mark Answer ▲" : "Show 5-Mark Model Answer ▼") + '</button>' +
               (sOpen ? '<pre style="white-space:pre-wrap;font-family:inherit;margin-top:6px;padding:10px;border-radius:10px;background:var(--bg-muted);font-size:12px;">' + escapeHtml(state.lang === "hi" ? sItem.ansHi : sItem.ansEn) + '</pre>' : '') +
             '</div>';
           }
@@ -2291,7 +2328,7 @@
             var lOpen = !!state.revealedKeys[lKey];
             qOut += '<div class="card" style="padding:12px;">' +
               '<div style="font-size:12px;font-weight:800;">Q' + (lg + 1) + '. ' + escapeHtml(state.lang === "hi" ? lItem.qHi : lItem.qEn) + '</div>' +
-              '<button onclick="toggleRevealKey(\'' + lKey + '\')" style="background:none;border:none;color:var(--pink);font-size:11px;font-weight:800;margin-top:6px;cursor:pointer;">' + (lOpen ? "Hide Essay Blueprint ▲" : "Show 15-Mark Essay Blueprint ▼") + '</button>' +
+              '<button onclick="toggleRevealKey(\'' + lKey + '\')" style="background:none;border:none;color:var(--accent);font-size:11px;font-weight:800;margin-top:6px;cursor:pointer;">' + (lOpen ? "Hide Essay Blueprint ▲" : "Show 15-Mark Essay Blueprint ▼") + '</button>' +
               (lOpen ? '<pre style="white-space:pre-wrap;font-family:inherit;margin-top:6px;padding:10px;border-radius:10px;background:var(--bg-muted);font-size:12px;">' + escapeHtml(state.lang === "hi" ? lItem.ansHi : lItem.ansEn) + '</pre>' : '') +
             '</div>';
           }
@@ -2311,7 +2348,7 @@
       };
 
       /* =======================================================================
-         9. SUBSCRIPTION MODAL (DYNAMIC ADMIN-UPLOADABLE QR SLOT + UTR FORM)
+         9. SUBSCRIPTION MODAL (DYNAMIC ADMIN-UPLOADABLE QR + ./qr.jpg + UTR)
          ======================================================================= */
       window.openSubscriptionModal = function () {
         renderSubscriptionBody();
@@ -2323,14 +2360,11 @@
       };
 
       window.downloadUploadedQr = function () {
-        if (!state.customQrDataUrl) {
-          showToast("QR image not uploaded by Admin yet");
-          return;
-        }
+        var qrSrc = state.customQrDataUrl || "./qr.jpg";
         try {
           var link = document.createElement("a");
-          link.href = state.customQrDataUrl;
-          link.download = "NurseGram_Payment_QR.jpg";
+          link.href = qrSrc;
+          link.download = "RUHS_Nursing_Pro_Payment_QR.jpg";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -2343,14 +2377,16 @@
       function renderSubscriptionBody() {
         var acc = getCurrentAccount();
         var access = getAccessStatus();
-        var qrSlotHtml = state.customQrDataUrl
-          ? '<img src="' + escapeHtml(state.customQrDataUrl) + '" alt="Payment QR" style="width:225px;max-width:100%;height:auto;border-radius:16px;border:1px solid #e4e4e7;display:block;margin:0 auto;" />' +
-            '<button type="button" onclick="downloadUploadedQr()" style="margin-top:10px;padding:8px 14px;border-radius:999px;background:#6b21a8;color:#ffffff;border:none;font-size:11px;font-weight:800;cursor:pointer;">📥 Save QR to Scan in UPI App</button>'
-          : '<div style="width:210px;height:210px;margin:0 auto;border-radius:18px;border:2px dashed #a855f7;background:#faf5ff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;">' +
-              '<div style="font-size:28px;margin-bottom:6px;">📷</div>' +
-              '<div style="font-size:12px;font-weight:800;color:#6b21a8;">Payment QR Slot</div>' +
-              '<div style="font-size:10.5px;color:#52525b;margin-top:4px;">Payment QR will appear here once uploaded by Admin.</div>' +
-            '</div>';
+        var activeQrSrc = state.customQrDataUrl || "./qr.jpg";
+        var qrSlotHtml = '<div id="qrVisualWrap">' +
+          '<img src="' + escapeHtml(activeQrSrc) + '" alt="Payment QR" onerror="this.style.display=\'none\';document.getElementById(\'qrEmptyFallback\').style.display=\'flex\';" style="width:225px;max-width:100%;height:auto;border-radius:16px;border:1px solid #cbd5e1;display:block;margin:0 auto;" />' +
+          '<div id="qrEmptyFallback" style="display:none;width:210px;height:210px;margin:0 auto;border-radius:18px;border:2px dashed #2563eb;background:#eff6ff;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;">' +
+            '<div style="font-size:28px;margin-bottom:6px;">📷</div>' +
+            '<div style="font-size:12px;font-weight:800;color:#1d4ed8;">Payment QR Slot</div>' +
+            '<div style="font-size:10.5px;color:#475569;margin-top:4px;">Payment QR will appear here once uploaded by Admin.</div>' +
+          '</div>' +
+          '<button type="button" onclick="downloadUploadedQr()" style="margin-top:10px;padding:8px 14px;border-radius:999px;background:#1d4ed8;color:#ffffff;border:none;font-size:11px;font-weight:800;cursor:pointer;">📥 Save QR to Scan in UPI App</button>' +
+        '</div>';
 
         var myReqs = [];
         for (var i = 0; i < state.paymentRequests.length; i++) {
@@ -2359,18 +2395,18 @@
 
         var html = '<div style="padding:10px 12px;border-radius:14px;background:var(--bg-muted);border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">' +
           '<div>' +
-            '<div style="font-size:11px;font-weight:800;">Account: <span style="color:var(--pink);">' + (acc ? "@" + escapeHtml(acc.username) : "Not Logged In") + '</span></div>' +
+            '<div style="font-size:11px;font-weight:800;">Account: <span style="color:var(--accent);">' + (acc ? "@" + escapeHtml(acc.username) : "Not Logged In") + '</span></div>' +
             '<div style="font-size:11px;color:var(--text-muted);">Status: <b>' + access.label + '</b></div>' +
           '</div>' +
-          (!acc ? '<button class="chip active" onclick="closeSubscriptionModal();switchTab(\'profile\');">Create @username</button>' : '<span class="tag-pill" style="background:var(--ig-grad);color:#fff;">48h Free Demo</span>') +
+          (!acc ? '<button class="chip active" onclick="closeSubscriptionModal();switchTab(\'profile\');">Create @username</button>' : '<span class="tag-pill" style="background:var(--brand-grad);color:#fff;">48h Free Demo</span>') +
         '</div>' +
-        '<div style="padding:14px;border-radius:18px;background:#ffffff;color:#111827;border:2px solid #7e22ce;text-align:center;">' +
-          '<div style="display:inline-block;padding:3px 12px;border-radius:999px;background:#f3e8ff;color:#6b21a8;font-size:11px;font-weight:800;margin-bottom:4px;">UPI SCAN &amp; PAY</div>' +
-          '<div style="font-size:11px;color:#52525b;margin-bottom:8px;">Scan &amp; Pay Using PhonePe / GPay / Paytm App</div>' +
+        '<div style="padding:14px;border-radius:18px;background:#ffffff;color:#0f172a;border:2px solid #2563eb;text-align:center;">' +
+          '<div style="display:inline-block;padding:3px 12px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:800;margin-bottom:4px;">UPI SCAN &amp; PAY</div>' +
+          '<div style="font-size:11px;color:#475569;margin-bottom:8px;">Scan &amp; Pay Using PhonePe / GPay / Paytm App</div>' +
           qrSlotHtml +
         '</div>' +
         '<form onsubmit="submitUtrForm(event)" class="card" style="padding:14px;">' +
-          '<div style="font-size:12px;font-weight:800;color:var(--pink);margin-bottom:8px;">Submit UTR &amp; Sender UPI Name for Personal Approval</div>' +
+          '<div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;">Submit UTR &amp; Sender UPI Name for Personal Approval</div>' +
           '<div class="stack-12">' +
             '<select id="utrPlan" class="input-field" style="font-weight:700;">' +
               '<option value="semester" selected>Semester-1 Exam Pass — ₹399 (6 Months)</option>' +
@@ -2433,7 +2469,7 @@
       };
 
       /* =======================================================================
-         10. APP SUPPORT & PROBLEM FIX BOT (NON-AI BUILT-IN DESK)
+         10. APP SUPPORT & PROBLEM FIX DESK
          ======================================================================= */
       window.openSupportModal = function () {
         document.getElementById("supportModal").classList.add("open");
@@ -2467,9 +2503,9 @@
             hi: "🔊 ऑडियो समाधान: फोन का Media Volume बढ़ाएं, साइलेंट मोड बंद करें और डायग्राम के नंबर पिन पर टैप करें।"
           },
           reset: {
-            q: "Screen looks stuck or blank",
-            en: "🧹 Screen Reset: Reload the page in Chrome/Safari. All your @username accounts, bookmarks, and Pro status are saved locally.",
-            hi: "🧹 स्क्रीन रीसेट: पेज को रिफ्रेश करें। आपका @username और डेटा सुरक्षित है।"
+            q: "How to clear old browser cache if needed?",
+            en: "🧹 Cache Reset: Open the site URL with ?clear=1 at the end or reload the page. All your @username accounts, bookmarks, and Pro status remain safely stored.",
+            hi: "🧹 कैश रीसेट: पेज को रिफ्रेश करें। आपका @username और डेटा सुरक्षित है।"
           }
         };
         var g = guides[topic];
@@ -2514,7 +2550,7 @@
           var isUser = m.sender === "user";
           html += '<div style="display:flex;justify-content:' + (isUser ? "flex-end" : "flex-start") + ';">' +
             '<div style="max-width:85%;padding:10px 12px;border-radius:16px;font-size:12px;' +
-              (isUser ? "background:var(--ig-grad);color:#fff;font-weight:700;" : "background:var(--bg-card);border:1px solid var(--border-color);") + '">' +
+              (isUser ? "background:var(--brand-grad);color:#fff;font-weight:700;" : "background:var(--bg-card);border:1px solid var(--border-color);") + '">' +
               escapeHtml(state.lang === "hi" ? m.hi : m.en) +
             '</div>' +
           '</div>';
@@ -2525,7 +2561,7 @@
             var tk = state.supportTickets[j];
             html += '<div class="card" style="padding:10px 12px;font-size:11px;">' +
               '<div style="display:flex;justify-content:space-between;">' +
-                '<span style="font-weight:800;color:var(--pink);">' + escapeHtml(tk.category) + '</span>' +
+                '<span style="font-weight:800;color:var(--accent);">' + escapeHtml(tk.category) + '</span>' +
                 '<span class="tag-pill" style="background:rgba(16,185,129,0.16);color:var(--emerald);">' + (tk.status === "fixed" ? "✓ FIXED" : "OPEN") + '</span>' +
               '</div>' +
               '<div style="margin-top:3px;">' + escapeHtml(tk.message) + '</div>' +
@@ -2717,7 +2753,7 @@
         state.customQrDataUrl = "";
         persist();
         renderApp();
-        showToast("🗑️ Payment QR Removed");
+        showToast("🗑️ Custom QR Removed");
       };
 
       window.onHomeSearch = function (val) {
@@ -2805,7 +2841,7 @@
             if (found) {
               out += '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">' +
                 '<div style="cursor:pointer;" onclick="closeBookmarksModal();openUnitModal(\'' + found.subj.id + '\',\'' + uid + '\',\'notes\')">' +
-                  '<div style="font-size:10px;font-weight:800;color:var(--pink);">' + found.unit.code + '</div>' +
+                  '<div style="font-size:10px;font-weight:800;color:var(--accent);">' + found.unit.code + '</div>' +
                   '<div style="font-size:12px;font-weight:800;">' + found.unit.title[state.lang] + '</div>' +
                 '</div>' +
                 '<button class="btn-secondary" style="color:var(--rose);" onclick="toggleBookmarkUnit(\'' + uid + '\');openBookmarksModal();">Remove</button>' +
@@ -2909,7 +2945,7 @@
             var u = s.units[j];
             out += '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;" onclick="sendSharedUnitToChat(\'' + s.id + '\',\'' + u.id + '\')">' +
               '<div>' +
-                '<div style="font-size:10px;font-weight:800;color:var(--pink);">' + escapeHtml(u.code) + '</div>' +
+                '<div style="font-size:10px;font-weight:800;color:var(--accent);">' + escapeHtml(u.code) + '</div>' +
                 '<div style="font-size:12px;font-weight:800;">' + escapeHtml(u.title[state.lang]) + '</div>' +
               '</div>' +
               '<span class="chip active">Share</span>' +
@@ -2960,7 +2996,7 @@
           '</div>' +
           '<div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">Full Name</div><input type="text" id="epName" class="input-field" value="' + escapeHtml(acc.name) + '" required /></div>' +
           '<div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">College / Batch</div><input type="text" id="epCollege" class="input-field" value="' + escapeHtml(acc.college || "") + '" /></div>' +
-          '<div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">Instagram Bio</div><textarea id="epBio" rows="3" class="input-field" style="resize:none;">' + escapeHtml(acc.bio || "") + '</textarea></div>' +
+          '<div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">Student Bio</div><textarea id="epBio" rows="3" class="input-field" style="resize:none;">' + escapeHtml(acc.bio || "") + '</textarea></div>' +
           '<button type="submit" class="btn-primary">Save Profile Changes</button>' +
         '</form>';
         document.getElementById("editProfileModal").classList.add("open");
@@ -3024,7 +3060,7 @@
         state.theme = state.theme === "dark" ? "light" : "dark";
         applyTheme();
         persist();
-        showToast(state.theme === "dark" ? "🌙 Dark Theme Active" : "☀️ Light Theme Active");
+        showToast(state.theme === "dark" ? "🌙 RUHS Dark Blue Active" : "☀️ RUHS Light Blue Active");
       };
 
       function applyTheme() {
@@ -3035,7 +3071,7 @@
           if (svg) svg.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
         } else {
           root.classList.remove("dark");
-          if (svg) svg.innerHTML = '<path stroke="#52525b" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+          if (svg) svg.innerHTML = '<path stroke="#334155" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
         }
       }
 
@@ -3045,14 +3081,14 @@
         if (pill) {
           pill.textContent = access.label;
           if (access.mode === "pro" || access.mode === "owner") {
-            pill.style.background = "var(--ig-grad)";
+            pill.style.background = "var(--brand-grad)";
             pill.style.color = "#ffffff";
           } else if (access.mode === "demo") {
             pill.style.background = "rgba(16,185,129,0.2)";
             pill.style.color = "var(--emerald)";
           } else {
-            pill.style.background = "rgba(225,29,72,0.2)";
-            pill.style.color = "var(--rose)";
+            pill.style.background = "var(--accent-soft)";
+            pill.style.color = "var(--accent)";
           }
         }
         var bm = document.getElementById("bookmarkBadge");
@@ -3070,7 +3106,7 @@
           else if (state.activeTab === "chats") vp.innerHTML = renderChats();
           else if (state.activeTab === "profile") vp.innerHTML = renderProfile();
         } catch (err) {
-          vp.innerHTML = '<div style="padding:20px;color:#e11d48;font-size:12px;">Render recovered: ' + escapeHtml(err.message) + '</div>';
+          vp.innerHTML = '<div style="padding:20px;color:#fb7185;font-size:12px;">Render recovered: ' + escapeHtml(err.message) + '</div>';
         }
       }
 
@@ -3081,12 +3117,32 @@
       updateHeaderStatus();
       renderApp();
     })();
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    });
-  }
-</script>
+  </script>
+
+  <!-- Safe Service Worker Registration + ?clear=1 Cache Recovery -->
+  <script>
+    (function () {
+      if (!("serviceWorker" in navigator)) return;
+      var shouldClear = window.location.search.indexOf("clear=1") !== -1;
+      if (shouldClear) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          for (var i = 0; i < regs.length; i++) {
+            regs[i].unregister();
+          }
+        }).catch(function () {});
+        if ("caches" in window) {
+          caches.keys().then(function (keys) {
+            for (var j = 0; j < keys.length; j++) {
+              caches.delete(keys[j]);
+            }
+          }).catch(function () {});
+        }
+        return;
+      }
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    })();
+  </script>
 </body>
 </html>
