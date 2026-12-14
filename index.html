@@ -3,2551 +3,1683 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RUHS Nursing Pro</title>
+  <meta name="theme-color" content="#dc2743" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RUHS Pro" />
+  <title>RUHS Nursing Pro • B.Sc. Nursing Sem 1</title>
+  <!-- Exact App Icon Binding for Home Screen & Browser Tab -->
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-page: #fafafa;
-      --bg-card: #ffffff;
-      --bg-muted: #f3f4f6;
-      --text-main: #111827;
-      --text-sub: #6b7280;
-      --border: #e5e7eb;
-      --insta-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      --insta-soft: linear-gradient(135deg, rgba(240,148,51,0.12) 0%, rgba(220,39,67,0.12) 50%, rgba(188,24,136,0.12) 100%);
-      --phonepe: #5f259f;
-      --blue: #0095f6;
-      --green: #10b981;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --radius: 16px;
-      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f1f5f9;
-      color: var(--text-main);
-      line-height: 1.45;
-      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fafafa;
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
-
-    /* Mobile App Shell */
-    .app-shell {
-      max-width: 480px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background: var(--bg-page);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    input, textarea, select {
+      user-select: text;
     }
-
-    /* Sticky Top Header */
-    .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .insta-gradient {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--insta-grad);
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.3);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      background: var(--insta-grad);
+    .insta-text {
+      background: linear-gradient(135deg, #e6683c 0%, #dc2743 50%, #bc1888 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
-
-    .verified-dot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: #fff;
-      font-size: 10px;
-      -webkit-text-fill-color: #fff;
+    .insta-ring {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      padding: 2.5px;
     }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-main);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.12s;
-    }
-
-    .pill-btn:active {
-      transform: scale(0.95);
-    }
-
-    .pill-btn.grad {
-      background: var(--insta-grad);
-      color: #fff;
-      border: none;
-    }
-
-    /* Main Scroll Area */
-    .main-content {
-      flex: 1;
-      padding: 12px 14px 86px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tab-panel {
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: fadeIn 0.2s ease;
     }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Inputs */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sub-text {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text-main);
-      outline: none;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: #dc2743;
-    }
-
-    .btn-primary {
-      background: var(--insta-grad);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.97);
-    }
-
-    .btn-secondary {
-      background: var(--bg-muted);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .chip-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+    .no-scrollbar {
+      -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .chip-scroll::-webkit-scrollbar { display: none; }
-
-    .chip {
-      background: var(--insta-soft);
-      color: #be185d;
-      border: 1px solid rgba(220, 39, 67, 0.2);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    /* Instagram Stories Bar */
-    .stories-bar {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding: 4px 2px 6px;
-      scrollbar-width: none;
-    }
-    .stories-bar::-webkit-scrollbar { display: none; }
-
-    .story-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      min-width: 66px;
-      max-width: 66px;
-      cursor: pointer;
-    }
-
-    .story-ring {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      padding: 3px;
-      background: var(--insta-grad);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .story-ring.add-ring {
-      background: #e5e7eb;
-    }
-
-    .story-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      overflow: hidden;
-    }
-
-    .story-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .add-badge {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: #fff;
-      border: 2px solid #fff;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .story-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-main);
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-    }
-
-    /* Notes Output Styling */
-    .note-box {
-      background: #fff;
-      border-radius: 14px;
-      border-left: 4px solid #dc2743;
-      padding: 12px;
-      margin-top: 10px;
-      background-color: #fffbfc;
-    }
-
-    .note-section {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .note-section h4 {
-      font-size: 13px;
-      color: #be185d;
-      margin-bottom: 4px;
-    }
-
-    .note-list {
-      padding-left: 18px;
-      font-size: 13px;
-    }
-
-    .note-list li {
-      margin-bottom: 4px;
-    }
-
-    /* Practice Questions Styling */
-    .q-group-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #be185d;
-      margin: 8px 0 4px;
-    }
-
-    .q-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .q-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .badge-imp {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .badge-norm {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .badge-marks {
-      background: #f3e8ff;
-      color: #7e22ce;
-    }
-
-    .mcq-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 9px 12px;
-      margin-top: 6px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mcq-opt.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-
-    .mcq-opt.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .model-ans {
-      display: none;
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 12.5px;
-    }
-
-    .model-ans.open {
-      display: block;
-    }
-
-    /* Interactive Voice Diagram Canvas */
-    .diagram-stage {
-      background: radial-gradient(circle at top, #fdf2f8, #ffffff);
-      border: 1.5px solid #fbcfe8;
-      border-radius: 16px;
-      padding: 10px;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    .diagram-stage svg {
-      width: 100%;
-      max-height: 270px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .diag-label-pill {
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-
-    .diag-label-pill:hover {
-      opacity: 0.85;
-    }
-
-    .voice-readout-box {
-      margin-top: 10px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: var(--insta-soft);
-      border: 1px solid rgba(220, 39, 67, 0.25);
-      font-size: 13px;
-    }
-
-    /* Instagram Social Profile Tab */
-    .profile-top {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .profile-avatar-ring {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      padding: 3px;
-      background: var(--insta-grad);
-      flex-shrink: 0;
-    }
-
-    .profile-avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-    }
-
-    .profile-stats {
-      flex: 1;
-      display: flex;
-      justify-content: space-around;
-      text-align: center;
-    }
-
-    .stat-box {
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 10px;
-    }
-
-    .stat-box:active {
-      background: var(--bg-muted);
-    }
-
-    .stat-num {
-      font-size: 16px;
-      font-weight: 800;
-      display: block;
-    }
-
-    .stat-lbl {
-      font-size: 11.5px;
-      color: var(--text-sub);
-    }
-
-    .profile-bio {
-      margin-top: 10px;
-      font-size: 13px;
-    }
-
-    .profile-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-follow {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-follow.following {
-      background: var(--bg-muted);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .btn-dm {
-      background: var(--bg-muted);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .profile-subtabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin: 12px -14px 10px;
-    }
-
-    .subtab-btn {
-      background: none;
-      border: none;
-      padding: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-    }
-
-    .subtab-btn.active {
-      color: var(--text-main);
-      border-bottom-color: #dc2743;
-    }
-
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-
-    .grid-tile {
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      padding: 8px;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Plan Cards & PhonePe QR Card */
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .plan-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      background: #fff;
-      position: relative;
-    }
-
-    .plan-card.selected {
-      border-color: #dc2743;
-      background: #fff1f2;
-    }
-
-    .plan-tag {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--insta-grad);
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .phonepe-card {
-      background: #ffffff;
-      border: 1.5px solid #e9d5ff;
-      border-radius: 18px;
-      padding: 16px 12px;
-      text-align: center;
-      margin: 10px 0;
-      box-shadow: 0 6px 20px rgba(95, 37, 159, 0.08);
-    }
-
-    .phonepe-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 20px;
-      font-weight: 800;
-      color: #1f2937;
-    }
-
-    .phonepe-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--phonepe);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .accepted-here {
-      color: var(--phonepe);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      margin-top: 6px;
-    }
-
-    .qr-frame {
-      width: 210px;
-      height: 210px;
-      margin: 10px auto;
-      padding: 8px;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qr-frame img, .qr-frame svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* Bottom Navigation Bar (Profile Far Right) */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 7px 4px 9px;
-      z-index: 45;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: #dc2743;
-    }
-
-    .nav-icon {
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    /* Modals & Drawers */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.65);
-      z-index: 80;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 22px 22px 0 0;
-      padding: 18px 16px 24px;
-      animation: slideUp 0.2s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    /* Full-Screen Story Viewer */
-    .story-viewer {
-      position: fixed;
-      inset: 0;
-      max-width: 480px;
-      margin: 0 auto;
-      background: #0f172a;
-      color: #fff;
-      z-index: 95;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
-    }
-
-    .story-viewer.open {
-      display: flex;
-    }
-
-    .story-progress {
-      height: 3px;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .story-progress-fill {
-      height: 100%;
-      width: 100%;
-      background: #fff;
-    }
-
-    .story-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px;
-      gap: 14px;
-    }
-
-    .story-body img {
-      max-height: 45vh;
-      max-width: 100%;
-      border-radius: 16px;
-      object-fit: contain;
-    }
-
-    /* Toast Message Box */
-    .toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      max-width: 90%;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-
-    /* DM Chat Messages */
-    .dm-messages {
-      height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      background: #f9fafb;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin: 10px 0;
-    }
-
-    .dm-msg {
-      max-width: 80%;
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 13px;
-    }
-
-    .dm-msg.me {
-      align-self: flex-end;
-      background: var(--insta-grad);
-      color: #fff;
-    }
-
-    .dm-msg.bot {
-      align-self: flex-start;
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
+    .phonepe-purple {
+      background-color: #5f259f;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-pulse-soft {
+      animation: pulseRing 2.4s infinite ease-in-out;
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Toast Notification -->
-    <div id="toast" class="toast"></div>
+<body class="bg-slate-100 min-h-screen flex justify-center">
+  <!-- Mobile App Shell -->
+  <div id="appShell" class="w-full max-w-md bg-white min-h-screen shadow-2xl flex flex-col relative overflow-x-hidden">
 
-    <!-- Top Header -->
-    <header class="top-header">
-      <div class="brand-wrap">
-        <div class="brand-logo">R</div>
-        <div>
-          <div class="brand-title">
-            RUHS Nursing Pro
-            <span class="verified-dot">✓</span>
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="icon.png" alt="RUHS Pro" onerror="this.src='https://placehold.co/80x80/dc2743/ffffff?text=RP'" class="w-9 h-9 rounded-xl object-cover shadow-sm border border-pink-200 shrink-0" />
+        <div class="truncate">
+          <div class="flex items-center gap-1">
+            <h1 class="font-extrabold text-base tracking-tight insta-text truncate">RUHS Nursing Pro</h1>
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-bold shrink-0">✓</span>
           </div>
-          <div id="headerSub" class="sub-text" style="font-size:10.5px;">B.Sc. Nursing 1st Sem</div>
+          <p id="headerSub" class="text-[11px] text-slate-500 font-medium truncate">B.Sc. Nursing Sem 1 • Jaipur</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="langToggleBtn" class="pill-btn grad" type="button">🌐 हिन्दी / ENG</button>
-        <button id="userPillBtn" class="pill-btn" type="button">👤 Login</button>
-        <button id="adminLockBtn" class="pill-btn" type="button" title="Admin Panel">🔒</button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Admin Quick Badge (Visible ONLY when aditaytenzin@gmail.com logs in) -->
+        <button id="headerAdminBtn" class="hidden px-2.5 py-1.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold shadow-sm active:scale-95 transition">
+          👑 Admin
+        </button>
+
+        <!-- Direct Go Pro Quick Button -->
+        <button id="headerProBtn" class="px-2.5 py-1.5 rounded-full insta-gradient text-white text-[11px] font-extrabold shadow-sm active:scale-95 transition">
+          👑 Pro ₹199
+        </button>
+
+        <!-- Bilingual HI / EN Toggle -->
+        <button id="langToggleBtn" class="px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold border border-slate-200 active:scale-95 transition">
+          हिंदी / EN
+        </button>
       </div>
     </header>
 
-    <!-- Main Scrollable Content -->
-    <main class="main-content">
+    <!-- Verified Auth Banner (Sign In with Google) -->
+    <div id="authStrip" class="bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 border-b border-pink-100 px-3.5 py-2 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <p id="authStatusLine" class="text-xs font-semibold text-slate-800 truncate">Sign in with your Gmail to sync Pro &amp; Notes</p>
+        <p id="authRoleLine" class="text-[10px] text-slate-500 truncate">Verified Google Account Required</p>
+      </div>
+      <button id="googleAuthBtn" class="px-3 py-1.5 rounded-full bg-white border border-slate-300 shadow-sm text-xs font-bold text-slate-800 flex items-center gap-1.5 shrink-0 active:scale-95 transition">
+        <span class="text-sm font-black text-rose-600">G</span>
+        <span id="googleAuthBtnText">Google Login</span>
+      </button>
+    </div>
 
-      <!-- ==================== TAB 1: LEARN & AI ==================== -->
-      <section id="tab-learn" class="tab-panel active">
-        <!-- Instagram Stories Row -->
-        <div class="card" style="padding:10px 12px;">
-          <div id="storiesBar" class="stories-bar"></div>
+    <!-- Main Scrollable Viewport -->
+    <main class="flex-1 pb-24 overflow-y-auto">
+
+      <!-- ==================== TAB 1: HOME & QUESTIONS ==================== -->
+      <section id="tab-home" class="tab-view space-y-4">
+        <!-- Instagram-Style Stories Bar -->
+        <div class="bg-white border-b border-slate-100 pt-3 pb-2.5 px-3">
+          <div id="storiesRow" class="flex items-center gap-3 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- AI Topic Simplifier -->
-        <div class="card">
-          <div class="card-title">
-            <span data-i18n="aiTitle">✨ AI Topic Simplifier (Hindi + English)</span>
-          </div>
-          <p class="sub-text" data-i18n="aiDesc">Enter any RUHS 1st Sem topic for easy Hindi explanation, English exam points & voice read-aloud.</p>
-          <div class="input-row">
-            <input id="topicInput" type="text" placeholder="e.g. Cardiac Cycle, Nephron, Socialization..." />
-            <button id="generateNotesBtn" class="btn-primary" type="button" data-i18n="explainBtn">Explain</button>
-          </div>
-          <div class="chip-scroll" style="margin-top:10px;" id="topicChips">
-            <button class="chip" type="button" data-topic="Cell Structure">🧬 Cell</button>
-            <button class="chip" type="button" data-topic="Cardiac Cycle">❤️ Cardiac Cycle</button>
-            <button class="chip" type="button" data-topic="Nephron & Urine Formation">💧 Nephron</button>
-            <button class="chip" type="button" data-topic="Cranial Nerves">🧠 Cranial Nerves</button>
-            <button class="chip" type="button" data-topic="Socialization">🌍 Socialization</button>
-            <button class="chip" type="button" data-topic="Stress & Coping">🧘 Stress</button>
-          </div>
-
-          <div id="notesOutput" class="note-box"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 2: PRACTICE QUESTIONS ==================== -->
-      <section id="tab-practice" class="tab-panel">
-        <div class="card">
-          <div class="card-title">
-            <span data-i18n="pracTitle">📝 Dynamic Exam Question Generator</span>
-          </div>
-          <p class="sub-text" data-i18n="pracDesc">Type any topic to get MCQs (1M), Short (2-5M) & Long (10-15M) questions with Importance & Marks tags.</p>
-          <div class="input-row">
-            <input id="practiceTopicInput" type="text" placeholder="Enter topic (e.g. Blood, Heart, Culture)..." />
-            <button id="generatePracticeBtn" class="btn-primary" type="button" data-i18n="genQBtn">Generate</button>
-          </div>
-          <div class="chip-scroll" style="margin-top:10px;" id="practiceChips">
-            <button class="chip" type="button" data-ptopic="Human Heart">❤️ Heart</button>
-            <button class="chip" type="button" data-ptopic="Blood Composition">🩸 Blood</button>
-            <button class="chip" type="button" data-ptopic="Nephron">💧 Nephron</button>
-            <button class="chip" type="button" data-ptopic="Family & Marriage">👨‍👩‍👧 Sociology</button>
-            <button class="chip" type="button" data-ptopic="Learning & Memory">🧠 Psychology</button>
-          </div>
-        </div>
-
-        <div id="practiceContainer"></div>
-      </section>
-
-      <!-- ==================== TAB 3: VOICE ANATOMY DIAGRAMS ==================== -->
-      <section id="tab-diagrams" class="tab-panel">
-        <div class="card">
-          <div class="card-title">
-            <span data-i18n="diagTitle">🫀 Interactive Voice Anatomy Diagrams</span>
-          </div>
-          <p class="sub-text" data-i18n="diagDesc">Search any organ. Tap a Label to hear its name & function, or tap the Organ for full Hindi/English walkthrough.</p>
-          <div class="input-row">
-            <input id="diagramSearchInput" type="text" placeholder="Search diagram (Heart, Cell, Nephron, Brain, Lungs, Stomach)..." />
-            <button id="searchDiagramBtn" class="btn-primary" type="button" data-i18n="showBtn">Show</button>
-          </div>
-          <div class="chip-scroll" style="margin-top:10px;" id="diagramChips">
-            <button class="chip" type="button" data-diag="heart">❤️ Heart</button>
-            <button class="chip" type="button" data-diag="cell">🧬 Cell</button>
-            <button class="chip" type="button" data-diag="nephron">💧 Nephron</button>
-            <button class="chip" type="button" data-diag="brain">🧠 Brain</button>
-            <button class="chip" type="button" data-diag="lungs">🫁 Lungs</button>
-            <button class="chip" type="button" data-diag="stomach">🩺 Stomach</button>
-          </div>
-
-          <div class="diagram-stage">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <strong id="activeDiagramTitle" style="font-size:14px; color:#9d174d;">Human Heart</strong>
-              <button id="explainFullOrganBtn" class="pill-btn grad" type="button">🔊 Explain Full Organ</button>
+        <!-- Subject Filter & Dynamic Exam Question Generator -->
+        <div class="px-3.5 space-y-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-700" data-i18n="ruhs_badge">RUHS Sem 1 Blueprint</span>
+                <h2 class="font-extrabold text-base text-slate-900 mt-1" data-i18n="qgen_title">Topic Exam Question Generator</h2>
+              </div>
+              <span id="planPillHome" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Free Plan</span>
             </div>
-            <div id="svgDiagramMount"></div>
-          </div>
 
-          <div id="diagramVoiceReadout" class="voice-readout-box">
-            <strong>👆 Tap any label or organ above</strong> to hear voice explanation in Hindi & English.
-          </div>
-        </div>
-      </section>
+            <!-- Subject Selector -->
+            <div class="grid grid-cols-1 gap-2">
+              <select id="subjectSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-rose-500">
+                <option value="anatomy">🦴 Applied Anatomy (Sem 1)</option>
+                <option value="physiology">❤️ Applied Physiology (Sem 1)</option>
+                <option value="sociology">🌍 Applied Sociology (Sem 1)</option>
+                <option value="psychology">🧠 Applied Psychology (Sem 1)</option>
+                <option value="nursing">🩺 Nursing Foundation I (Sem 1)</option>
+              </select>
 
-      <!-- ==================== TAB 4 (BOTTOM RIGHT): INSTAGRAM PROFILE & QR PAY ==================== -->
-      <section id="tab-profile" class="tab-panel">
-        <div class="card">
-          <!-- Profile Top Row -->
-          <div class="profile-top">
-            <div class="profile-avatar-ring">
-              <div class="profile-avatar-inner" id="profileAvatarEmoji">👩‍⚕️</div>
+              <div class="flex gap-2">
+                <input id="topicSearchInput" type="text" placeholder="Enter topic (e.g., Heart, Cell, Nephron, Socialization)..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium focus:outline-none focus:border-rose-500" />
+                <button id="generateQuestionsBtn" class="px-4 py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition shrink-0" data-i18n="btn_generate">
+                  Generate
+                </button>
+              </div>
             </div>
-            <div class="profile-stats">
-              <div class="stat-box" id="statPostsBtn">
-                <span class="stat-num" id="postsCountNum">6</span>
-                <span class="stat-lbl" data-i18n="postsLbl">Posts</span>
-              </div>
-              <div class="stat-box" id="statFollowersBtn">
-                <span class="stat-num" id="followersCountNum">1,248</span>
-                <span class="stat-lbl" data-i18n="followersLbl">Followers</span>
-              </div>
-              <div class="stat-box" id="statFollowingBtn">
-                <span class="stat-num" id="followingCountNum">184</span>
-                <span class="stat-lbl" data-i18n="followingLbl">Following</span>
-              </div>
+
+            <!-- Quick Topic Chips -->
+            <div id="quickTopicChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+
+            <!-- Question Type Tabs (MCQ / Short 5M / Long 15M) -->
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button data-qtype="mcq" class="qtype-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition">MCQ (1M)</button>
+              <button data-qtype="short" class="qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Short (5M)</button>
+              <button data-qtype="long" class="qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Long (15M)</button>
             </div>
           </div>
 
-          <!-- Bio -->
-          <div class="profile-bio">
-            <strong id="profileDisplayName">RUHS Nursing Pro</strong>
-            <span id="proStatusBadge" class="badge badge-norm" style="margin-left:6px;">Free Plan</span>
-            <p class="sub-text" style="margin-top:3px;">
-              RUHS B.Sc. Nursing 1st Sem • Study Hub<br />
-              Hindi-English Notes • Voice Anatomy • Exam Blueprints
+          <!-- Generated Questions Container -->
+          <div id="questionsContainer" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: VOICE ANATOMY DIAGRAMS ==================== -->
+      <section id="tab-diagrams" class="tab-view hidden px-3.5 pt-3.5 space-y-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900" data-i18n="diag_title">Voice Anatomy Diagrams</h2>
+              <p class="text-xs text-slate-500" data-i18n="diag_sub">Tap any labeled part to hear Hindi + English explanation</p>
+            </div>
+            <button id="stopSpeechBtn" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold border border-rose-200">
+              🔇 Stop
+            </button>
+          </div>
+
+          <!-- Diagram Selector Pills -->
+          <div id="diagramSelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- Interactive SVG Diagram Stage -->
+          <div id="diagramCanvasBox" class="bg-gradient-to-b from-slate-50 to-pink-50/40 rounded-2xl border border-slate-200 p-3 flex flex-col items-center">
+            <div id="svgDiagramMount" class="w-full max-w-[300px] flex justify-center"></div>
+            <div id="voiceReadoutCard" class="w-full mt-3 bg-white rounded-xl p-3 border border-pink-200 shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span id="partNameTitle" class="text-xs font-extrabold text-rose-600">Select a part below to speak</span>
+                <button id="replayPartBtn" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">🔊 Speak</button>
+              </div>
+              <p id="partDescText" class="text-xs text-slate-700 leading-relaxed">Tap any anatomical label button below to listen to exam-ready functions in English &amp; Hindi.</p>
+            </div>
+          </div>
+
+          <!-- Clickable Part Buttons -->
+          <div id="diagramPartsGrid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: AUDIO PODCASTS ==================== -->
+      <section id="tab-podcasts" class="tab-view hidden px-3.5 pt-3.5 space-y-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900" data-i18n="pod_title">Bilingual Revision Podcasts</h2>
+              <p class="text-xs text-slate-500" data-i18n="pod_sub">Listen to 5-min exam summaries while commuting</p>
+            </div>
+            <span class="text-lg">🎧</span>
+          </div>
+
+          <!-- Active Podcast Player Card -->
+          <div class="rounded-2xl insta-gradient p-4 text-white shadow-md space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Now Playing</span>
+              <span id="podLangBadge" class="text-[10px] font-bold bg-black/25 px-2 py-0.5 rounded-full">Hindi + English</span>
+            </div>
+            <h3 id="activePodTitle" class="font-extrabold text-sm">Ep 1: Cardiac Cycle &amp; Heart Sounds (0.8 sec)</h3>
+            <p id="activePodSummary" class="text-xs text-white/90 leading-relaxed">Complete breakdown of Atrial Systole, Ventricular Systole, Joint Diastole, and Lub-Dub sounds for 15-mark answers.</p>
+            <div class="flex items-center gap-2 pt-1">
+              <button id="playPodcastBtn" class="flex-1 py-2 rounded-xl bg-white text-rose-600 font-extrabold text-xs shadow active:scale-95 transition">
+                ▶️ Play Audio Lecture
+              </button>
+              <button id="pausePodcastBtn" class="px-3.5 py-2 rounded-xl bg-white/20 text-white font-bold text-xs active:scale-95 transition">
+                ⏹️ Stop
+              </button>
+            </div>
+          </div>
+
+          <!-- Episode List -->
+          <div id="podcastList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4 (FAR RIGHT): INSTAGRAM PROFILE + QR PAY + ADMIN ==================== -->
+      <section id="tab-profile" class="tab-view hidden px-3.5 pt-3.5 space-y-4">
+        <!-- Instagram-Style Profile Header Card -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="insta-ring rounded-full shrink-0">
+              <img src="icon.png" alt="Profile" onerror="this.src='https://placehold.co/120x120/dc2743/ffffff?text=RUHS'" class="w-16 h-16 rounded-full object-cover bg-white border-2 border-white" />
+            </div>
+            <div class="flex-1 grid grid-cols-3 text-center">
+              <button id="statPostsBtn" class="py-1 active:opacity-70">
+                <span class="block font-extrabold text-sm text-slate-900">48</span>
+                <span class="block text-[11px] text-slate-500">Posts</span>
+              </button>
+              <button id="statFollowersBtn" class="py-1 active:opacity-70">
+                <span id="followersCountEl" class="block font-extrabold text-sm text-slate-900">1,248</span>
+                <span class="block text-[11px] text-slate-500">Followers</span>
+              </button>
+              <button id="statFollowingBtn" class="py-1 active:opacity-70">
+                <span class="block font-extrabold text-sm text-slate-900">184</span>
+                <span class="block text-[11px] text-slate-500">Following</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bio & Verified Account Info -->
+          <div class="mt-3 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 id="profileDisplayName" class="font-extrabold text-sm text-slate-900">RUHS Nursing Pro</h2>
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-bold">✓</span>
+              <span id="profileRoleBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Student</span>
+            </div>
+            <p id="profileEmailText" class="text-[11px] font-medium text-rose-600">Not signed in yet</p>
+            <p class="text-xs text-slate-600 leading-snug">
+              🎓 RUHS B.Sc. Nursing 1st Semester Official Hub<br />
+              📚 Hindi + English Notes • Voice Anatomy • 15M Blueprints
             </p>
-            <p id="proCountdownText" class="sub-text" style="color:#059669; font-weight:700; margin-top:4px; display:none;"></p>
           </div>
 
-          <!-- Follow & DM Buttons -->
-          <div class="profile-actions">
-            <button id="followToggleBtn" class="btn-follow" type="button">+ Follow</button>
-            <button id="openDmBtn" class="btn-dm" type="button">💬 Message (DM)</button>
+          <!-- Follow & Direct Message (DM) Action Buttons -->
+          <div class="grid grid-cols-2 gap-2 mt-3.5">
+            <button id="followToggleBtn" class="py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm active:scale-95 transition">
+              + Follow
+            </button>
+            <button id="openDmBtn" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-200 active:scale-95 transition">
+              💬 Message (DM)
+            </button>
           </div>
 
           <!-- Story Highlights Row -->
-          <div style="margin-top:14px;">
-            <div class="sub-text" style="font-weight:700; margin-bottom:6px;" data-i18n="highlightsLbl">Story Highlights</div>
-            <div id="highlightsBar" class="stories-bar"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <p class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2">Study Highlights</p>
+            <div id="highlightsRow" class="flex items-center gap-3 overflow-x-auto no-scrollbar"></div>
+          </div>
+        </div>
+
+        <!-- EXCLUSIVE OWNER ADMIN PANEL (Rendered ONLY when aditaytenzin@gmail.com logs in) -->
+        <div id="adminPanelCard" class="hidden bg-amber-50/90 rounded-2xl p-4 border-2 border-amber-400 shadow-md space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-white">Owner Verified</span>
+              <h3 class="font-extrabold text-base text-slate-900 mt-1">👑 Admin Control Dashboard</h3>
+            </div>
+            <button id="openFirebaseSetupBtn" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] font-bold text-amber-900 shadow-sm">
+              ⚙️ Firebase Keys
+            </button>
           </div>
 
-          <!-- Profile Sub-Tabs -->
-          <div class="profile-subtabs">
-            <button id="subtabGridBtn" class="subtab-btn active" type="button">⊞ Saved Notes Grid</button>
-            <button id="subtabPayBtn" class="subtab-btn" type="button">👑 Pro & QR Pay</button>
+          <p class="text-xs text-slate-700">
+            Locked strictly to <strong>aditaytenzin@gmail.com</strong>. Approve student UTRs below to unlock their Pro subscription instantly.
+          </p>
+
+          <!-- Admin Quick Broadcast Story -->
+          <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-2">
+            <p class="text-xs font-extrabold text-slate-800">📢 Post Official Story / Notice to All Students</p>
+            <input id="adminStoryTitle" type="text" placeholder="Story Title (e.g., Anatomy 15M Imp)" class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs" />
+            <textarea id="adminStoryBody" rows="2" placeholder="Write exam notice or revision tip..." class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs"></textarea>
+            <button id="adminPostStoryBtn" class="w-full py-2 rounded-lg insta-gradient text-white text-xs font-extrabold shadow-sm">
+              Publish Live Story
+            </button>
           </div>
 
-          <!-- Sub-Tab A: Saved Notes Grid -->
-          <div id="profileGridPanel">
-            <div id="savedNotesGrid" class="notes-grid"></div>
+          <!-- Live Payment Approval Queue -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Live Payment Requests (UTR)</h4>
+              <span id="pendingCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">0 Pending</span>
+            </div>
+            <div id="adminPaymentList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Subscription Status & PhonePe QR Payment Card -->
+        <div id="proPaySection" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900">👑 Pro &amp; PhonePe QR Pay</h3>
+              <p class="text-xs text-slate-500">Unlock all 15M Notes, Voice Diagrams &amp; Podcasts</p>
+            </div>
+            <span id="subscriptionStatusBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Free</span>
           </div>
 
-          <!-- Sub-Tab B: Pro Subscription & PhonePe QR Scanner -->
-          <div id="profilePayPanel" style="display:none;">
-            <div class="card-title" style="font-size:14px;">
-              <span>👑 Choose RUHS Pro Plan</span>
-            </div>
-            <div class="plan-grid" id="planSelectorGrid">
-              <div class="plan-card" data-plan="1 Month" data-amount="199" data-days="30">
-                <div style="font-size:12px; font-weight:700;">1 Month</div>
-                <div style="font-size:17px; font-weight:800; color:#dc2743; margin:3px 0;">₹199</div>
-                <div class="sub-text" style="font-size:10px;">30 Days Access</div>
-              </div>
-              <div class="plan-card selected" data-plan="2 Months" data-amount="259" data-days="60">
-                <span class="plan-tag">BEST VALUE</span>
-                <div style="font-size:12px; font-weight:700;">2 Months</div>
-                <div style="font-size:17px; font-weight:800; color:#dc2743; margin:3px 0;">₹259</div>
-                <div class="sub-text" style="font-size:10px;">60 Days Access</div>
-              </div>
-              <div class="plan-card" data-plan="4 Months" data-amount="399" data-days="120">
-                <span class="plan-tag">SEM SAVER</span>
-                <div style="font-size:12px; font-weight:700;">4 Months</div>
-                <div style="font-size:17px; font-weight:800; color:#dc2743; margin:3px 0;">₹399</div>
-                <div class="sub-text" style="font-size:10px;">120 Days Access</div>
-              </div>
-            </div>
-
-            <!-- PhonePe ACCEPTED HERE QR Card -->
-            <div class="phonepe-card">
-              <div class="phonepe-logo">
-                <span class="phonepe-badge">पे</span>
-                <span>PhonePe</span>
-              </div>
-              <div class="accepted-here">ACCEPTED HERE</div>
-              <div class="sub-text" style="font-size:11.5px; margin-top:2px;">Scan &amp; Pay Using PhonePe App</div>
-
-              <div class="qr-frame" id="qrMountBox"></div>
-
-              <div style="font-size:14px; font-weight:800; color:#111827;">Priya .</div>
-              <div id="selectedPlanSummary" class="sub-text" style="font-size:11px; margin-top:3px; color:#5f259f; font-weight:700;">
-                Selected: 2 Months Plan (₹259)
-              </div>
-
-              <div style="margin-top:10px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-                <label class="pill-btn" style="cursor:pointer; border-color:#c084fc; color:#5f259f;">
-                  📷 Upload Exact QR Photo (21333.jpg)
-                  <input id="qrFileInput" type="file" accept="image/*" style="display:none;" />
-                </label>
-                <button id="resetQrBtn" class="pill-btn" type="button" style="display:none;">↺ Reset QR</button>
-              </div>
-            </div>
-
-            <!-- 12-Digit UTR Submission Form -->
-            <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
-              <label style="font-size:12.5px; font-weight:800;">Submit 12-Digit UTR / Transaction ID</label>
-              <input id="utrStudentName" type="text" placeholder="Your Full Name (e.g. Anjali Sharma)" />
-              <input id="utrNumberInput" type="text" maxlength="12" inputmode="numeric" placeholder="Enter 12-digit UTR Number" />
-              <button id="submitUtrBtn" class="btn-primary" type="button">✅ Submit UTR for Activation</button>
-            </div>
-
-            <div id="userUtrHistory" style="margin-top:12px;"></div>
+          <!-- Plan Selector Cards -->
+          <div id="planCardsGrid" class="grid grid-cols-3 gap-2">
+            <button data-plan="1 Month" data-amount="199" data-days="30" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
+              <span class="block text-[11px] font-bold text-slate-600">1 Month</span>
+              <span class="block text-base font-black text-slate-900 mt-0.5">₹199</span>
+              <span class="block text-[10px] text-slate-400">30 Days</span>
+            </button>
+            <button data-plan="2 Months" data-amount="259" data-days="60" class="plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition">
+              <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full insta-gradient text-white text-[8px] font-extrabold uppercase">Popular</span>
+              <span class="block text-[11px] font-bold text-rose-700">2 Months</span>
+              <span class="block text-base font-black text-rose-600 mt-0.5">₹259</span>
+              <span class="block text-[10px] text-rose-500">60 Days</span>
+            </button>
+            <button data-plan="4 Months" data-amount="399" data-days="120" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
+              <span class="block text-[11px] font-bold text-slate-600">4 Months</span>
+              <span class="block text-base font-black text-slate-900 mt-0.5">₹399</span>
+              <span class="block text-[10px] text-slate-400">120 Days</span>
+            </button>
           </div>
+
+          <!-- Exact PhonePe QR Scanner Box (qr.jpg) -->
+          <div class="rounded-2xl border-2 border-purple-200 bg-white overflow-hidden shadow-sm">
+            <div class="phonepe-purple text-white py-2.5 px-4 flex items-center justify-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-white text-[#5f259f] font-black text-sm flex items-center justify-center">पे</span>
+              <span class="font-extrabold text-sm tracking-wide">PhonePe • ACCEPTED HERE</span>
+            </div>
+            <div class="p-4 flex flex-col items-center text-center bg-gradient-to-b from-purple-50/40 to-white">
+              <p class="text-xs font-bold text-slate-700 mb-2">Scan &amp; Pay Using Any UPI / PhonePe App</p>
+              <div class="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <img id="phonepeQrImg" src="qr.jpg" alt="PhonePe QR Priya ." onerror="this.src='https://placehold.co/240x240/5f259f/ffffff?text=Upload+qr.jpg'" class="w-48 h-48 object-contain rounded-lg" />
+              </div>
+              <p class="mt-2.5 font-extrabold text-sm text-slate-900">Priya .</p>
+              <p id="selectedPlanLabel" class="text-xs font-bold text-purple-700 mt-0.5">Selected: 2 Months Plan — ₹259</p>
+            </div>
+          </div>
+
+          <!-- 12-Digit UTR Submission Form -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2.5">
+            <p class="text-xs font-extrabold text-slate-800">Step 2: Submit 12-Digit UTR / Transaction ID</p>
+            <input id="utrStudentName" type="text" placeholder="Your Full Name (e.g., Anjali Sharma)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium" />
+            <input id="utrNumberInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR number (e.g., 412345678901)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold tracking-wider" />
+            <button id="submitUtrBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold shadow active:scale-95 transition">
+              ✅ Submit UTR for Instant Activation
+            </button>
+          </div>
+
+          <!-- Student's Own UTR History -->
+          <div id="studentUtrHistory" class="space-y-2"></div>
         </div>
       </section>
     </main>
 
-    <!-- Bottom Navigation Bar (4 Tabs, Profile Far Right) -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" type="button" data-nav="learn">
-        <span class="nav-icon">🏠</span>
-        <span data-i18n="navLearn">Learn &amp; AI</span>
+    <!-- Bottom Navigation Bar (Profile on Far Right) -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 py-1.5 z-40">
+      <button data-tab="home" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-rose-600 font-extrabold">
+        <span class="text-lg leading-none">🏠</span>
+        <span class="text-[10px] mt-1" data-i18n="nav_home">Home</span>
       </button>
-      <button class="nav-btn" type="button" data-nav="practice">
-        <span class="nav-icon">📝</span>
-        <span data-i18n="navPractice">Practice</span>
+      <button data-tab="diagrams" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <span class="text-lg leading-none">🫀</span>
+        <span class="text-[10px] mt-1" data-i18n="nav_diagrams">Diagrams</span>
       </button>
-      <button class="nav-btn" type="button" data-nav="diagrams">
-        <span class="nav-icon">🫀</span>
-        <span data-i18n="navDiagrams">Diagrams</span>
+      <button data-tab="podcasts" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <span class="text-lg leading-none">🎧</span>
+        <span class="text-[10px] mt-1" data-i18n="nav_podcasts">Podcasts</span>
       </button>
-      <button class="nav-btn" type="button" data-nav="profile">
-        <span class="nav-icon">👤</span>
-        <span data-i18n="navProfile">Profile</span>
+      <button data-tab="profile" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
+        <span class="text-lg leading-none">👤</span>
+        <span class="text-[10px] mt-1" data-i18n="nav_profile">Profile</span>
       </button>
     </nav>
 
-    <!-- ==================== FULL-SCREEN STORY VIEWER ==================== -->
-    <div id="storyViewer" class="story-viewer">
-      <div>
-        <div class="story-progress"><div class="story-progress-fill"></div></div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span id="storyViewerIcon" style="font-size:22px;">🧬</span>
-            <div>
-              <strong id="storyViewerTitle" style="font-size:14px;">Story</strong>
-              <div id="storyViewerTag" style="font-size:11px; color:#cbd5e1;">RUHS 1st Sem</div>
+    <!-- ==================== MODAL: STORY VIEWER ==================== -->
+    <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl insta-gradient p-1 shadow-2xl">
+        <div class="bg-slate-950 text-white rounded-[22px] p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="icon.png" alt="RUHS" onerror="this.style.display='none'" class="w-7 h-7 rounded-full object-cover" />
+              <div>
+                <p id="storyModalAuthor" class="text-xs font-extrabold">RUHS Nursing Pro</p>
+                <p id="storyModalTime" class="text-[10px] text-slate-400">Exam Flashcard</p>
+              </div>
             </div>
+            <button id="closeStoryModalBtn" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button id="storySpeakBtn" class="pill-btn grad" type="button">🔊 Listen</button>
-            <button id="closeStoryBtn" class="pill-btn" type="button">✕</button>
+          <div class="py-6 px-3 bg-white/5 rounded-2xl border border-white/10 text-center space-y-2">
+            <h3 id="storyModalTitle" class="text-lg font-extrabold text-amber-300">Title</h3>
+            <p id="storyModalBody" class="text-sm text-slate-100 leading-relaxed">Content</p>
           </div>
+          <button id="speakStoryBtn" class="w-full py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs">
+            🔊 Listen Flashcard
+          </button>
         </div>
-      </div>
-
-      <div class="story-body">
-        <img id="storyViewerImg" src="" alt="Story" style="display:none;" />
-        <p id="storyViewerText" style="font-size:16px; line-height:1.55; max-width:380px;"></p>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; gap:10px;">
-        <button id="prevStoryBtn" class="btn-secondary" type="button" style="flex:1;">◀ Previous</button>
-        <button id="nextStoryBtn" class="btn-primary" type="button" style="flex:1;">Next ▶</button>
-      </div>
-    </div>
-
-    <!-- ==================== MODAL: ADD STORY / HIGHLIGHT ==================== -->
-    <div id="addStoryModal" class="modal-backdrop">
-      <div class="modal-sheet">
-        <div class="card-title">
-          <span id="addStoryModalTitle">➕ Add Study Story</span>
-          <button class="pill-btn close-modal-btn" type="button">✕</button>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
-          <input id="storyTitleInput" type="text" placeholder="Story Title (e.g. Cranial Nerves Trick)" />
-          <select id="storySubjectInput">
-            <option value="Anatomy & Physiology">Anatomy &amp; Physiology</option>
-            <option value="Applied Sociology">Applied Sociology</option>
-            <option value="Applied Psychology">Applied Psychology</option>
-            <option value="RUHS Exam Tips">RUHS Exam Tips</option>
-          </select>
-          <textarea id="storyContentInput" rows="3" placeholder="Write quick revision note or mnemonic..."></textarea>
-          <label class="btn-secondary" style="cursor:pointer;">
-            🖼️ Attach Note Photo (Optional)
-            <input id="storyImageInput" type="file" accept="image/*" style="display:none;" />
-          </label>
-          <button id="publishStoryBtn" class="btn-primary" type="button">🚀 Publish Story</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== MODAL: GMAIL LOGIN ==================== -->
-    <div id="loginModal" class="modal-backdrop">
-      <div class="modal-sheet">
-        <div class="card-title">
-          <span>👤 Student / Owner Sign-In</span>
-          <button class="pill-btn close-modal-btn" type="button">✕</button>
-        </div>
-        <p class="sub-text">Sign in with your Name &amp; Gmail to sync your Pro plan and notes.</p>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
-          <input id="loginNameInput" type="text" placeholder="Full Name (e.g. Priya)" />
-          <input id="loginEmailInput" type="email" placeholder="Gmail (e.g. student@gmail.com)" />
-          <button id="saveLoginBtn" class="btn-primary" type="button">Continue with Gmail</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== MODAL: FOLLOWERS / FOLLOWING ==================== -->
-    <div id="followListModal" class="modal-backdrop">
-      <div class="modal-sheet">
-        <div class="card-title">
-          <span id="followModalHeading">Followers (1,248)</span>
-          <button class="pill-btn close-modal-btn" type="button">✕</button>
-        </div>
-        <div id="followListMount" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
       </div>
     </div>
 
     <!-- ==================== MODAL: DIRECT MESSAGE (DM) CHAT ==================== -->
-    <div id="dmModal" class="modal-backdrop">
-      <div class="modal-sheet">
-        <div class="card-title">
-          <span>💬 RUHS Nursing Pro • Direct Message</span>
-          <button class="pill-btn close-modal-btn" type="button">✕</button>
+    <div id="dmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-4 shadow-2xl flex flex-col max-h-[82vh]">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <img src="icon.png" alt="Admin" onerror="this.style.display='none'" class="w-8 h-8 rounded-full object-cover" />
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">RUHS Nursing Pro • Direct Chat</h3>
+              <p class="text-[10px] text-emerald-600 font-bold">● Online • Admin Support</p>
+            </div>
+          </div>
+          <button id="closeDmModalBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold">✕</button>
         </div>
-        <p class="sub-text">Ask study doubts, request RUHS imp topics, or check UTR status.</p>
-        <div id="dmMessagesList" class="dm-messages"></div>
-        <div class="input-row">
-          <input id="dmInput" type="text" placeholder="Type message or UTR query..." />
-          <button id="sendDmBtn" class="btn-primary" type="button">Send</button>
+        <div id="dmMessagesBox" class="flex-1 overflow-y-auto py-3 space-y-2.5 min-h-[220px]"></div>
+        <div class="pt-2 border-t border-slate-200 flex gap-2">
+          <input id="dmInput" type="text" placeholder="Ask doubt or share UTR query..." class="flex-1 rounded-full border border-slate-300 px-3.5 py-2 text-xs" />
+          <button id="sendDmBtn" class="px-4 py-2 rounded-full insta-gradient text-white text-xs font-extrabold">Send</button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== MODAL: SECRET ADMIN PANEL ==================== -->
-    <div id="adminModal" class="modal-backdrop">
-      <div class="modal-sheet">
-        <div class="card-title">
-          <span>🔐 Secret Admin Panel</span>
-          <button class="pill-btn close-modal-btn" type="button">✕</button>
+    <!-- ==================== MODAL: FOLLOWERS / FOLLOWING LIST ==================== -->
+    <div id="followModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-white rounded-2xl p-4 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h3 id="followModalTitle" class="text-sm font-extrabold text-slate-900">Followers</h3>
+          <button id="closeFollowModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-xs font-bold">✕</button>
         </div>
-
-        <!-- PIN Setup / Login View -->
-        <div id="adminPinGate" style="margin-top:10px;">
-          <p id="adminPinPrompt" class="sub-text">Create your 4–6 digit Secret Admin PIN (first-time setup):</p>
-          <div class="input-row">
-            <input id="adminPinInput" type="password" maxlength="6" inputmode="numeric" placeholder="Enter 4-6 digit PIN" />
-            <button id="adminPinSubmitBtn" class="btn-primary" type="button">Unlock</button>
-          </div>
-        </div>
-
-        <!-- Unlocked Admin Dashboard -->
-        <div id="adminDashboard" style="display:none; margin-top:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="font-size:13px;">Pending &amp; Recent UTRs</strong>
-            <button id="resetAdminPinBtn" class="pill-btn" type="button">Reset PIN</button>
-          </div>
-          <div id="adminUtrList" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
+        <div id="followListMount" class="space-y-2 max-h-64 overflow-y-auto"></div>
       </div>
     </div>
+
+    <!-- ==================== MODAL: FIREBASE CONFIG SETUP (ADMIN ONLY) ==================== -->
+    <div id="firebaseModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-white rounded-2xl p-4 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">⚙️ Connect Live Firebase Project</h3>
+          <button id="closeFirebaseModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-xs font-bold">✕</button>
+        </div>
+        <p class="text-[11px] text-slate-600 leading-relaxed">
+          Paste your Firebase Web Config JSON (from Firebase Console → Project Settings) to enable live cross-device Google Sign-In &amp; UTR sync:
+        </p>
+        <textarea id="firebaseConfigJsonInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full rounded-xl border border-slate-300 p-2.5 text-[11px] font-mono"></textarea>
+        <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold">
+          Save &amp; Connect Firebase
+        </button>
+      </div>
+    </div>
+
+    <!-- Non-Blocking Toast Notification -->
+    <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg transition"></div>
   </div>
 
-  <script>
-    (function () {
-      "use strict";
+  <!-- Firebase v10 Modular SDK + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      /* ==================== 1. SAFE STORAGE WRAPPER ==================== */
-      const memoryStore = {};
-      function safeGet(key, fallback) {
-        try {
-          const val = window.localStorage.getItem(key);
-          return val !== null ? JSON.parse(val) : fallback;
-        } catch (e) {
-          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
-        }
+    /* =====================================================================
+       1. STRICT OWNER ADMIN LOCK & FIREBASE CONFIGURATION
+       ===================================================================== */
+    const ADMIN_EMAIL = "aditaytenzin@gmail.com";
+
+    // Paste your Firebase Web App config keys here for permanent multi-device sync
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    function getActiveFirebaseConfig() {
+      try {
+        const saved = localStorage.getItem("ruhs_fb_config");
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    const fbConfig = getActiveFirebaseConfig();
+    const isFirebaseConfigured = fbConfig && fbConfig.apiKey && fbConfig.apiKey !== "YOUR_FIREBASE_API_KEY";
+
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(fbConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
+
+    /* =====================================================================
+       2. APP STATE & BILINGUAL DICTIONARY
+       ===================================================================== */
+    const state = {
+      lang: "en",
+      user: null, // { uid, email, displayName }
+      isAdmin: false,
+      isPro: false,
+      proDaysLeft: 0,
+      selectedPlan: { name: "2 Months", amount: 259, days: 60 },
+      selectedSubject: "anatomy",
+      selectedQType: "mcq",
+      currentTopic: "Heart",
+      following: false,
+      followersCount: 1248,
+      stories: [
+        { id: "s1", title: "Cranial Nerves Trick", author: "RUHS Pro", time: "2h ago", text: "On Old Olympus Towering Tops A Finn And German Viewed Some Hops — All 12 Cranial Nerves in sequence!" },
+        { id: "s2", title: "Normal Vital Signs", author: "Anatomy Hub", time: "4h ago", text: "Temp: 98.6°F (37°C) | Pulse: 72 bpm | Resp: 16/min | BP: 120/80 mmHg | SpO2: 98-100%." },
+        { id: "s3", title: "Cell Organelles 5M", author: "RUHS Pro", time: "6h ago", text: "Mitochondria = Powerhouse (ATP). Ribosome = Protein Factory. Lysosome = Suicidal Bag." },
+        { id: "s4", title: "15M Answer Rule", author: "Exam Topper", time: "1d ago", text: "Always draw a neat pencil-labeled diagram on the right side for 15-mark Anatomy & Physiology questions!" }
+      ],
+      highlights: [
+        { title: "Anatomy", icon: "🦴", text: "Total 206 bones: 80 Axial + 126 Appendicular. Femur is the longest & strongest bone." },
+        { title: "Physio", icon: "❤️", text: "Cardiac Output = Stroke Volume (70 mL) × Heart Rate (72 bpm) = ~5 Liters/min." },
+        { title: "Socio", icon: "🌍", text: "Socialization is the lifelong process of learning culture, norms & social roles." },
+        { title: "Psych", icon: "🧠", text: "Maslow's Hierarchy: Physiological → Safety → Love/Belonging → Esteem → Self-Actualization." }
+      ],
+      paymentRequests: [],
+      dmMessages: [
+        { sender: "admin", text: "Namaste! Welcome to RUHS Nursing Pro. Ask any Sem 1 doubt or submit your 12-digit UTR for instant Pro activation." }
+      ]
+    };
+
+    const i18n = {
+      en: {
+        ruhs_badge: "RUHS Sem 1 Blueprint",
+        qgen_title: "Topic Exam Question Generator",
+        btn_generate: "Generate",
+        diag_title: "Voice Anatomy Diagrams",
+        diag_sub: "Tap any labeled part to hear Hindi + English explanation",
+        pod_title: "Bilingual Revision Podcasts",
+        pod_sub: "Listen to 5-min exam summaries while commuting",
+        nav_home: "Home",
+        nav_diagrams: "Diagrams",
+        nav_podcasts: "Podcasts",
+        nav_profile: "Profile"
+      },
+      hi: {
+        ruhs_badge: "RUHS सेमेस्टर 1 ब्लूप्रिंट",
+        qgen_title: "टॉपिक परीक्षा प्रश्न जेनरेटर",
+        btn_generate: "प्रश्न बनाएं",
+        diag_title: "बोलने वाले एनाटॉमी डायग्राम",
+        diag_sub: "किसी भी भाग पर टैप करें और हिंदी + अंग्रेजी में समझें",
+        pod_title: "हिंदी + अंग्रेजी रिवीजन पॉडकास्ट",
+        pod_sub: "5 मिनट में पूरे अध्याय का ऑडियो रिवीजन सुनें",
+        nav_home: "होम",
+        nav_diagrams: "डायग्राम",
+        nav_podcasts: "पॉडकास्ट",
+        nav_profile: "प्रोफ़ाइल"
+      }
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add("hidden"), 3000);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Voice audio not supported on this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* =====================================================================
+       3. ROLE & ADMIN SECURITY CHECK (STRICTLY LOCKED TO aditaytenzin@gmail.com)
+       ===================================================================== */
+    function checkIsOwnerAdmin(email) {
+      if (!email) return false;
+      return email.trim().toLowerCase() === ADMIN_EMAIL;
+    }
+
+    function syncUserRoleUI() {
+      const email = state.user?.email || "";
+      state.isAdmin = checkIsOwnerAdmin(email);
+      if (state.isAdmin) {
+        state.isPro = true;
+        state.proDaysLeft = 9999;
       }
 
-      function safeSet(key, value) {
-        memoryStore[key] = value;
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-          /* Fallback already stored in memoryStore */
-        }
-      }
+      const authStatusLine = document.getElementById("authStatusLine");
+      const authRoleLine = document.getElementById("authRoleLine");
+      const googleAuthBtnText = document.getElementById("googleAuthBtnText");
+      const headerAdminBtn = document.getElementById("headerAdminBtn");
+      const adminPanelCard = document.getElementById("adminPanelCard");
+      const profileDisplayName = document.getElementById("profileDisplayName");
+      const profileEmailText = document.getElementById("profileEmailText");
+      const profileRoleBadge = document.getElementById("profileRoleBadge");
+      const planPillHome = document.getElementById("planPillHome");
+      const subscriptionStatusBadge = document.getElementById("subscriptionStatusBadge");
 
-      function safeRemove(key) {
-        delete memoryStore[key];
-        try {
-          window.localStorage.removeItem(key);
-        } catch (e) {}
-      }
+      if (state.user) {
+        authStatusLine.textContent = state.user.displayName || email;
+        googleAuthBtnText.textContent = "Sign Out";
+        profileDisplayName.textContent = state.user.displayName || "RUHS Student";
+        profileEmailText.textContent = email;
 
-      /* ==================== 2. APP STATE & TRANSLATIONS ==================== */
-      const state = {
-        lang: safeGet("rnp_lang", "en"),
-        user: safeGet("rnp_user", { name: "RUHS Student", email: "" }),
-        following: safeGet("rnp_following", false),
-        selectedPlan: { name: "2 Months", amount: 259, days: 60 },
-        customQr: safeGet("rnp_custom_qr", null),
-        proExpiry: safeGet("rnp_pro_expiry", 0),
-        utrs: safeGet("rnp_utrs", [
-          {
-            id: "UTR-DEMO-1",
-            name: "Ritika Verma",
-            plan: "2 Months",
-            amount: 259,
-            days: 60,
-            utr: "419283746501",
-            status: "Pending",
-            time: "Today, 2:15 PM"
+        if (state.isAdmin) {
+          authRoleLine.textContent = "👑 Verified Owner Admin (Unlimited Pro)";
+          headerAdminBtn.classList.remove("hidden");
+          adminPanelCard.classList.remove("hidden");
+          profileRoleBadge.textContent = "👑 Owner Admin";
+          profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+          planPillHome.textContent = "👑 Admin Unlimited";
+          subscriptionStatusBadge.textContent = "Owner Unlimited";
+        } else {
+          headerAdminBtn.classList.add("hidden");
+          adminPanelCard.classList.add("hidden");
+          if (state.isPro) {
+            authRoleLine.textContent = `👑 Pro Active (${state.proDaysLeft} Days Left)`;
+            profileRoleBadge.textContent = "👑 Pro Student";
+            profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
+            planPillHome.textContent = `👑 Pro (${state.proDaysLeft}d)`;
+            subscriptionStatusBadge.textContent = `Pro (${state.proDaysLeft}d Left)`;
+          } else {
+            authRoleLine.textContent = "Verified Gmail • Free Tier";
+            profileRoleBadge.textContent = "Student";
+            profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700";
+            planPillHome.textContent = "Free Plan";
+            subscriptionStatusBadge.textContent = "Free Tier";
           }
-        ]),
-        stories: safeGet("rnp_stories", [
-          {
-            id: "s1",
-            icon: "🧬",
-            title: "Cell & Tissues",
-            tag: "Anatomy • 5M Imp",
-            text: "Mitochondria = Powerhouse of Cell (ATP synthesis). Ribosomes = Protein factory. Lysosomes = Suicidal bags. Epithelial tissue lines body surfaces & cavities.",
-            img: ""
-          },
-          {
-            id: "s2",
-            icon: "🧠",
-            title: "Cranial Nerves",
-            tag: "Anatomy • 15M Blueprint",
-            text: "12 Pairs of Cranial Nerves mnemonic: On Old Olympus Towering Tops A Finn And German Viewed Some Hops (Olfactory, Optic, Oculomotor, Trochlear, Trigeminal, Abducens, Facial, Vestibulocochlear, Glossopharyngeal, Vagus, Accessory, Hypoglossal).",
-            img: ""
-          },
-          {
-            id: "s3",
-            icon: "🌍",
-            title: "Socialization",
-            tag: "Applied Sociology",
-            text: "Socialization is the lifelong process by which an individual learns culture, norms, values & behavior. Primary agency: Family. Secondary: School, Peer group, Media.",
-            img: ""
-          },
-          {
-            id: "s4",
-            icon: "🧘",
-            title: "Stress & Coping",
-            tag: "Applied Psychology",
-            text: "Hans Selye's General Adaptation Syndrome (GAS) has 3 stages: 1) Alarm Reaction, 2) Stage of Resistance, 3) Stage of Exhaustion.",
-            img: ""
-          },
-          {
-            id: "s5",
-            icon: "🔥",
-            title: "RUHS Exam Tips",
-            tag: "Exam Strategy",
-            text: "Always draw neat pencil-labeled diagrams on the right side. Start 15-mark long answers with Definition -> Classification -> Diagram -> Nursing Management.",
-            img: ""
-          }
-        ]),
-        highlights: [
-          { id: "h1", icon: "🦴", title: "Anatomy", tag: "Highlight • Anatomy", text: "Axial Skeleton = 80 bones (Skull 22, Vertebral column 26, Thoracic cage 25). Appendicular Skeleton = 126 bones. Total = 206 bones." },
-          { id: "h2", icon: "❤️", title: "Physiology", tag: "Highlight • Physiology", text: "Normal Cardiac Output = Stroke Volume (70 mL) × Heart Rate (72 bpm) = ~5 Liters/min. Normal BP = 120/80 mmHg." },
-          { id: "h3", icon: "🧠", title: "Psych", tag: "Highlight • Psychology", text: "Maslow's Hierarchy of Needs (Bottom to Top): Physiological -> Safety -> Love/Belonging -> Esteem -> Self-Actualization." },
-          { id: "h4", icon: "🌍", title: "Socio", tag: "Highlight • Sociology", text: "Nuclear Family vs Joint Family: Joint family provides strong emotional & childcare support during illness recovery." },
-          { id: "h5", icon: "🔥", title: "RUHS Imp", tag: "Highlight • Top Questions", text: "Top 15M RUHS Questions: 1) Heart & Cardiac Cycle 2) Nephron & Urine Formation 3) Cell & Tissues 4) Socialization 5) Learning Theories." }
-        ],
-        dmMessages: safeGet("rnp_dms", [
-          { sender: "bot", text: "Namaste! Welcome to RUHS Nursing Pro DM. Ask any 1st Sem doubt or share your 12-digit UTR for fast verification." }
-        ]),
-        activeStoryList: [],
-        activeStoryIndex: 0,
-        activeDiagramKey: "heart",
-        lastSpokenText: ""
-      };
-
-      const i18n = {
-        en: {
-          aiTitle: "✨ AI Topic Simplifier (Hindi + English)",
-          aiDesc: "Enter any RUHS 1st Sem topic for easy Hindi explanation, English exam points & voice read-aloud.",
-          explainBtn: "Explain",
-          pracTitle: "📝 Dynamic Exam Question Generator",
-          pracDesc: "Type any topic to get MCQs (1M), Short (2-5M) & Long (10-15M) questions with Importance & Marks tags.",
-          genQBtn: "Generate",
-          diagTitle: "🫀 Interactive Voice Anatomy Diagrams",
-          diagDesc: "Search any organ. Tap a Label to hear its name & function, or tap the Organ for full Hindi/English walkthrough.",
-          showBtn: "Show",
-          postsLbl: "Posts",
-          followersLbl: "Followers",
-          followingLbl: "Following",
-          highlightsLbl: "Story Highlights",
-          navLearn: "Learn & AI",
-          navPractice: "Practice",
-          navDiagrams: "Diagrams",
-          navProfile: "Profile"
-        },
-        hi: {
-          aiTitle: "✨ AI टॉपिक सिम्प्लिफायर (हिन्दी + English)",
-          aiDesc: "RUHS 1st Sem का कोई भी टॉपिक लिखें—आसान हिन्दी समझ, English एग्जाम नोट्स और ऑडियो सुनें।",
-          explainBtn: "समझें",
-          pracTitle: "📝 टॉपिक प्रैक्टिस प्रश्न (MCQ + Short + Long)",
-          pracDesc: "किसी भी टॉपिक के MCQ (1 अंक), Short (2-5 अंक) और Long (10-15 अंक) प्रश्न Important टैग के साथ पाएं।",
-          genQBtn: "प्रश्न बनाएं",
-          diagTitle: "🫀 बोलने वाले एनाटॉमी डायग्राम (Voice Diagrams)",
-          diagDesc: "कोई भी अंग खोजें। Label पर टैप करने पर नाम व काम बोलेगा, और पूरे डायग्राम पर टैप करने पर विस्तार से समझाएगा।",
-          showBtn: "दिखाएं",
-          postsLbl: "पोस्ट्स",
-          followersLbl: "फॉलोअर्स",
-          followingLbl: "फॉलोइंग",
-          highlightsLbl: "स्टोरी हाइलाइट्स",
-          navLearn: "पढ़ाई AI",
-          navPractice: "प्रैक्टिस",
-          navDiagrams: "डायग्राम",
-          navProfile: "प्रोफ़ाइल"
         }
-      };
-
-      /* ==================== 3. TOAST & SPEECH HELPERS ==================== */
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      } else {
+        authStatusLine.textContent = "Sign in with your Gmail to sync Pro & Notes";
+        authRoleLine.textContent = isFirebaseConfigured ? "Google Verification Active" : "Tap Google Login to Verify";
+        googleAuthBtnText.textContent = "Google Login";
+        headerAdminBtn.classList.add("hidden");
+        adminPanelCard.classList.add("hidden");
+        profileEmailText.textContent = "Not signed in yet";
       }
 
-      function speakText(text) {
-        state.lastSpokenText = text;
-        if (!("speechSynthesis" in window)) {
-          showToast("Voice audio unavailable in this browser.");
+      renderQuestions();
+      renderPodcastList();
+      renderPaymentLists();
+    }
+
+    /* =====================================================================
+       4. GOOGLE SIGN-IN & FIRESTORE REAL-TIME SYNC
+       ===================================================================== */
+    async function handleGoogleAuthClick() {
+      if (state.user) {
+        if (auth) await signOut(auth);
+        state.user = null;
+        state.isAdmin = false;
+        state.isPro = false;
+        localStorage.removeItem("ruhs_demo_user");
+        syncUserRoleUI();
+        showToast("Signed out safely.");
+        return;
+      }
+
+      if (auth && googleProvider) {
+        try {
+          const result = await signInWithPopup(auth, googleProvider);
+          state.user = {
+            uid: result.user.uid,
+            email: result.user.email,
+            displayName: result.user.displayName
+          };
+          syncUserRoleUI();
+          showToast(`Welcome, ${state.user.displayName}!`);
+        } catch (err) {
+          // Fallback to redirect for mobile WebViews if popup blocked
+          if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+            signInWithRedirect(auth, googleProvider);
+          } else {
+            showToast("Auth notice: " + err.message);
+          }
+        }
+      } else {
+        // Graceful offline/pre-config Gmail verification prompt
+        openGmailFallbackPrompt();
+      }
+    }
+
+    function openGmailFallbackPrompt() {
+      const existing = document.getElementById("fallbackLoginModal");
+      if (existing) existing.remove();
+      const modal = document.createElement("div");
+      modal.id = "fallbackLoginModal";
+      modal.className = "fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4";
+      modal.innerHTML = `
+        <div class="w-full max-w-sm bg-white rounded-2xl p-4 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Sign In with Gmail</h3>
+            <button id="closeFbLoginBtn" class="w-7 h-7 rounded-full bg-slate-100 text-xs font-bold">✕</button>
+          </div>
+          <p class="text-xs text-slate-500">Enter your Gmail address to continue (Admin features unlock strictly for <strong>aditaytenzin@gmail.com</strong>).</p>
+          <input id="fbNameInp" type="text" placeholder="Full Name (e.g., Aditya)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          <input id="fbEmailInp" type="email" placeholder="yourname@gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          <button id="confirmFbLoginBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold">Continue</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      document.getElementById("closeFbLoginBtn").onclick = () => modal.remove();
+      document.getElementById("confirmFbLoginBtn").onclick = () => {
+        const name = document.getElementById("fbNameInp").value.trim() || "RUHS User";
+        const email = document.getElementById("fbEmailInp").value.trim().toLowerCase();
+        if (!email || !email.includes("@")) {
+          showToast("Please enter a valid Gmail address.");
           return;
         }
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = "hi-IN";
-          utter.rate = 0.96;
-          window.speechSynthesis.speak(utter);
-        } catch (e) {
-          showToast("Tap screen once to enable voice.");
-        }
-      }
-
-      /* ==================== 4. BILINGUAL UI UPDATER ==================== */
-      function applyLanguage() {
-        const dict = i18n[state.lang] || i18n.en;
-        document.querySelectorAll("[data-i18n]").forEach((node) => {
-          const key = node.getAttribute("data-i18n");
-          if (dict[key]) node.textContent = dict[key];
-        });
-        document.getElementById("langToggleBtn").textContent = state.lang === "en" ? "🌐 हिन्दी / ENG" : "🌐 ENG / हिन्दी";
-      }
-
-      /* ==================== 5. STORIES & FULL-SCREEN VIEWER ==================== */
-      function renderStoriesBar() {
-        const bar = document.getElementById("storiesBar");
-        bar.innerHTML = "";
-
-        // + Add Story Item
-        const addEl = document.createElement("div");
-        addEl.className = "story-item";
-        addEl.innerHTML = `
-          <div class="story-ring add-ring">
-            <div class="story-avatar">📖</div>
-            <span class="add-badge">+</span>
-          </div>
-          <span class="story-label">+ Add Story</span>
-        `;
-        addEl.addEventListener("click", () => openModal("addStoryModal"));
-        bar.appendChild(addEl);
-
-        state.stories.forEach((st, idx) => {
-          const item = document.createElement("div");
-          item.className = "story-item";
-          const avatarHtml = st.img ? `<img src="${st.img}" alt="story" />` : st.icon;
-          item.innerHTML = `
-            <div class="story-ring">
-              <div class="story-avatar">${avatarHtml}</div>
-            </div>
-            <span class="story-label">${escapeHtml(st.title)}</span>
-          `;
-          item.addEventListener("click", () => openStoryViewer(state.stories, idx));
-          bar.appendChild(item);
-        });
-      }
-
-      function renderHighlightsBar() {
-        const bar = document.getElementById("highlightsBar");
-        bar.innerHTML = "";
-
-        const newHl = document.createElement("div");
-        newHl.className = "story-item";
-        newHl.innerHTML = `
-          <div class="story-ring add-ring">
-            <div class="story-avatar" style="font-size:20px;">＋</div>
-          </div>
-          <span class="story-label">New</span>
-        `;
-        newHl.addEventListener("click", () => openModal("addStoryModal"));
-        bar.appendChild(newHl);
-
-        state.highlights.forEach((hl, idx) => {
-          const item = document.createElement("div");
-          item.className = "story-item";
-          item.innerHTML = `
-            <div class="story-ring">
-              <div class="story-avatar">${hl.icon}</div>
-            </div>
-            <span class="story-label">${escapeHtml(hl.title)}</span>
-          `;
-          item.addEventListener("click", () => openStoryViewer(state.highlights, idx));
-          bar.appendChild(item);
-        });
-      }
-
-      function openStoryViewer(list, index) {
-        state.activeStoryList = list;
-        state.activeStoryIndex = index;
-        updateStoryViewerSlide();
-        document.getElementById("storyViewer").classList.add("open");
-      }
-
-      function updateStoryViewerSlide() {
-        const item = state.activeStoryList[state.activeStoryIndex];
-        if (!item) return;
-        document.getElementById("storyViewerIcon").textContent = item.icon || "🩺";
-        document.getElementById("storyViewerTitle").textContent = item.title;
-        document.getElementById("storyViewerTag").textContent = item.tag || "RUHS Nursing Pro";
-        document.getElementById("storyViewerText").textContent = item.text;
-        const imgEl = document.getElementById("storyViewerImg");
-        if (item.img) {
-          imgEl.src = item.img;
-          imgEl.style.display = "block";
-        } else {
-          imgEl.style.display = "none";
-        }
-      }
-
-      /* ==================== 6. AI TOPIC NOTES GENERATOR ==================== */
-      const knowledgeBase = {
-        "cell structure": {
-          hindi: "कोशिका (Cell) शरीर की सबसे छोटी जीवित इकाई है। जैसे ईंटों से घर बनता है, वैसे ही कोशिकाओं से हमारा शरीर बनता है। इसके मुख्य भाग Plasma Membrane (बाहरी सुरक्षा कवच), Cytoplasm (तरल पदार्थ), Nucleus (नियंत्रण केंद्र) और Mitochondria (ऊर्जा घर) हैं।",
-          points: [
-            "Definition: Structural and functional unit of all living organisms (discovered by Robert Hooke, 1665).",
-            "Plasma Membrane: Selectively permeable phospholipid bilayer regulating transport.",
-            "Mitochondria: Powerhouse of cell; generates ATP via aerobic respiration.",
-            "Ribosomes: Non-membranous organelles responsible for protein synthesis.",
-            "Nucleus: Contains genetic DNA & nucleolus; controls cellular division."
-          ],
-          trick: "M-P-R-N: Mitochondria = Power, Ribosome = Protein, Nucleus = Niyantran (Control)."
-        },
-        "cardiac cycle": {
-          hindi: "हृदय की एक पूरी धड़कन (0.8 सेकंड) के दौरान खून के भरने और पंप होने की क्रिया को Cardiac Cycle कहते हैं। इसमें पहले दोनों आलिंद (Atria) सिकुड़ते हैं (0.1s), फिर दोनों निलय (Ventricles) सिकुड़ते हैं (0.3s), और अंत में पूरा हृदय 0.4s आराम (Joint Diastole) करता है।",
-          points: [
-            "Total Duration: 0.8 seconds at normal heart rate of 72 beats/minute.",
-            "Atrial Systole (0.1 sec): Atria contract, pushing remaining 30% blood into ventricles.",
-            "Ventricular Systole (0.3 sec): Ventricles eject blood into Aorta & Pulmonary trunk (S1 'Lub' sound).",
-            "Joint Diastole (0.4 sec): All 4 chambers relax; semilunar valves close (S2 'Dub' sound).",
-            "Stroke Volume: ~70 mL blood ejected per ventricle per beat."
-          ],
-          trick: "0.1 + 0.3 + 0.4 = 0.8 Sec (Atria -> Ventricle -> Rest)."
-        },
-        "nephron & urine formation": {
-          hindi: "नेफ्रॉन (Nephron) किडनी की सबसे छोटी छानने वाली इकाई है (प्रत्येक किडनी में ~10 लाख)। यह तीन चरणों में मूत्र बनाता है: 1) Glomerular Filtration (खून छनना), 2) Tubular Reabsorption (जरूरी पानी व ग्लूकोज वापस सोखना), 3) Tubular Secretion (कचरा बाहर निकालना)।",
-          points: [
-            "Parts: Renal Corpuscle (Glomerulus + Bowman's capsule), PCT, Loop of Henle, DCT, Collecting Duct.",
-            "Glomerular Filtration Rate (GFR): Normal = 125 mL/min (180 Liters/day).",
-            "Tubular Reabsorption: 99% of filtrate (glucose, amino acids, water) reabsorbed mainly in PCT.",
-            "Tubular Secretion: H+, K+, creatinine and drugs secreted into DCT.",
-            "Hormonal Control: ADH regulates water reabsorption; Aldosterone regulates Na+."
-          ],
-          trick: "F-R-S: Filtration -> Reabsorption -> Secretion."
-        }
+        state.user = { uid: "local_" + btoa(email).slice(0, 12), email, displayName: name };
+        localStorage.setItem("ruhs_demo_user", JSON.stringify(state.user));
+        modal.remove();
+        syncUserRoleUI();
+        showToast(checkIsOwnerAdmin(email) ? "👑 Owner Admin Verified!" : `Signed in as ${email}`);
       };
+    }
 
-      function renderTopicNotes(rawTopic) {
-        const topic = (rawTopic || "Cell Structure").trim();
-        const key = topic.toLowerCase();
-        const entry = knowledgeBase[key] || {
-          hindi: `${topic} RUHS B.Sc. Nursing 1st Semester का एक महत्वपूर्ण विषय है। परीक्षा में अच्छे अंक पाने के लिए सबसे पहले इसकी स्पष्ट परिभाषा लिखें, फिर मुख्य भागों/प्रकारों को बिंदुवार समझाएं और अंत में नर्सिंग देखभाल (Nursing Implications) का उल्लेख करें।`,
-          points: [
-            `Definition: ${topic} is an essential physiological/behavioral concept required for holistic nursing assessment.`,
-            `Core Components: Classified based on structural organization, anatomical location, and functional role.`,
-            `Clinical Significance: Helps nurses detect early deviations from normal homeostasis in patients.`,
-            `Nursing Responsibility: Vital sign monitoring, patient education, and accurate documentation.`
-          ],
-          trick: `Exam Formula for ${topic}: Definition (2M) + Flowchart/Diagram (4M) + Nursing Role (4M).`
-        };
+    function initRealtimeListeners() {
+      const savedLocalUtrs = JSON.parse(localStorage.getItem("ruhs_payment_requests") || "[]");
+      state.paymentRequests = savedLocalUtrs;
 
-        const mount = document.getElementById("notesOutput");
-        mount.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="font-size:15px; color:#9d174d;">📌 ${escapeHtml(topic)}</strong>
-            <button id="speakNotesBtn" class="pill-btn grad" type="button">🔊 Read Aloud</button>
-          </div>
-          <div class="note-section">
-            <h4>🇮🇳 आसान हिन्दी समझ (Easy Hindi Concept)</h4>
-            <p style="font-size:13px;">${escapeHtml(entry.hindi)}</p>
-          </div>
-          <div class="note-section">
-            <h4>🇬🇧 RUHS Exam English Points</h4>
-            <ul class="note-list">
-              ${entry.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
-            </ul>
-          </div>
-          <div class="note-section">
-            <h4>💡 Memory Trick</h4>
-            <p style="font-size:12.5px; font-weight:700; color:#7e22ce;">${escapeHtml(entry.trick)}</p>
-          </div>
-        `;
+      if (db) {
+        // Real-time Firestore listener for payment_requests
+        onSnapshot(collection(db, "payment_requests"), (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+          list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          state.paymentRequests = list;
 
-        document.getElementById("speakNotesBtn").addEventListener("click", () => {
-          speakText(`${topic}. ${entry.hindi}`);
+          // Check if current logged-in student has an approved plan
+          if (state.user && !state.isAdmin) {
+            const approved = list.find(
+              (r) => r.email?.toLowerCase() === state.user.email?.toLowerCase() && r.status === "Approved"
+            );
+            if (approved) {
+              state.isPro = true;
+              state.proDaysLeft = approved.days || 30;
+              syncUserRoleUI();
+            }
+          }
+          renderPaymentLists();
+        }, (err) => console.warn("Firestore read:", err));
+
+        // Real-time Firestore listener for live stories
+        onSnapshot(collection(db, "stories"), (snap) => {
+          if (!snap.empty) {
+            const liveStories = [];
+            snap.forEach((d) => liveStories.push({ id: d.id, ...d.data() }));
+            state.stories = [...liveStories, ...state.stories.slice(0, 4)];
+            renderStories();
+          }
         });
       }
+    }
 
-      /* ==================== 7. DYNAMIC PRACTICE QUESTION GENERATOR ==================== */
-      function generateQuestionsForTopic(rawTopic) {
-        const topic = (rawTopic || "Human Heart").trim();
-        const container = document.getElementById("practiceContainer");
+    /* =====================================================================
+       5. DYNAMIC TOPIC-BASED EXAM QUESTION GENERATOR
+       ===================================================================== */
+    const subjectTopics = {
+      anatomy: ["Heart", "Cell Structure", "Nephron", "Lungs", "Brain", "Femur & Skeleton"],
+      physiology: ["Cardiac Cycle", "Urine Formation", "Blood Clotting", "Respiration", "Action Potential"],
+      sociology: ["Socialization", "Family & Marriage", "Culture", "Social Stratification", "Community"],
+      psychology: ["Maslow Hierarchy", "Learning Theories", "Memory & Forgetting", "Stress & Coping", "Personality"],
+      nursing: ["Vital Signs", "Infection Control", "Nursing Process", "Communication", "First Aid"]
+    };
 
-        const mcqs = [
+    function buildDynamicQuestions(subject, topic, qtype) {
+      const t = topic.trim() || "Human Heart";
+      const subLabel = subject.toUpperCase();
+
+      if (qtype === "mcq") {
+        return [
           {
-            q: `Which statement best describes the primary clinical role of ${topic}?`,
             imp: true,
             marks: "1 Mark",
-            opts: [
-              `Maintains normal physiological & clinical homeostasis`,
-              `Has no role in patient assessment`,
-              `Functions only during fetal development`,
-              `Inhibits all cellular metabolism`
+            qEn: `Which statement best describes the primary clinical significance of ${t} in ${subLabel}?`,
+            qHi: `${subLabel} में ${t} के मुख्य नैदानिक महत्व का सबसे सही वर्णन कौन सा है?`,
+            options: [
+              `Maintains physiological homeostasis & normal structural integrity`,
+              `Has no direct role in human body regulation`,
+              `Functions only during embryonic development`,
+              `Inhibits normal cellular metabolism`
             ],
-            ans: 0
+            ansIdx: 0,
+            proLocked: false
           },
           {
-            q: `During nursing assessment related to ${topic}, which parameter is prioritized first?`,
             imp: true,
             marks: "1 Mark",
-            opts: [
-              `Baseline vital signs & anatomical integrity`,
-              `Hospital discharge billing`,
-              `Dietary menu selection only`,
-              `Ward visitor timing`
+            qEn: `During RUHS nursing clinical assessment of ${t}, which observation is prioritized first?`,
+            qHi: `${t} के नर्सिंग क्लिनिकल मूल्यांकन के दौरान सबसे पहले क्या देखा जाता है?`,
+            options: [
+              `Baseline vital parameters & anatomical symmetry`,
+              `Dietary preference after 1 week`,
+              `Ward discharge paperwork`,
+              `Non-clinical administrative record`
             ],
-            ans: 0
+            ansIdx: 0,
+            proLocked: false
           },
           {
-            q: `In RUHS 1st Semester syllabus, ${topic} is directly linked with:`,
             imp: false,
             marks: "1 Mark",
-            opts: [
-              `Foundational Anatomy, Physiology & Nursing Care`,
-              `Advanced Surgical Robotics`,
-              `Hospital Architecture`,
-              `Pharmaceutical Marketing`
+            qEn: `Which regulatory mechanism directly controls the normal functioning of ${t}?`,
+            qHi: `${t} की सामान्य कार्यप्रणाली को कौन सा तंत्र सीधे नियंत्रित करता है?`,
+            options: [
+              `Neuro-endocrine feedback & autonomic regulation`,
+              `External atmospheric pressure only`,
+              `Passive diffusion without enzymes`,
+              `Skeletal muscle contraction alone`
             ],
-            ans: 0
+            ansIdx: 0,
+            proLocked: !state.isPro
           }
         ];
+      }
 
-        const shorts = [
+      if (qtype === "short") {
+        return [
           {
-            q: `Define ${topic} and list its four key anatomical/functional characteristics.`,
             imp: true,
             marks: "5 Marks",
-            ans: `Definition (1M): Clear scientific definition of ${topic}. Key Points (3M): 1) Structural location, 2) Primary physiological mechanism, 3) Regulatory factors, 4) Common clinical alteration. Nursing Note (1M): Assessment & early intervention.`
+            qEn: `Write a short note on the structure, functions, and clinical importance of ${t}.`,
+            qHi: `${t} की संरचना, कार्य और नैदानिक महत्व पर संक्षिप्त टिप्पणी लिखें।`,
+            ansEn: `1. Definition (1M): ${t} is a vital functional unit in ${subLabel} essential for maintaining normal body equilibrium.\n2. Key Functions (2.5M): Regulates metabolic/physiological pathways, supports tissue perfusion, and responds to internal stimuli.\n3. Nursing & Clinical Note (1.5M): Early recognition of abnormalities in ${t} prevents systemic complications.`,
+            ansHi: `1. परिभाषा (1 अंक): ${t} शरीर के सामान्य संतुलन को बनाए रखने वाली एक महत्वपूर्ण इकाई है।\n2. मुख्य कार्य (2.5 अंक): यह चयापचय और शारीरिक क्रियाओं को नियंत्रित करता है।\n3. नर्सिंग महत्व (1.5 अंक): ${t} में किसी भी असामान्यता की शीघ्र पहचान गंभीर जटिलताओं को रोकती है।`,
+            proLocked: false
           },
           {
-            q: `Write a short note on the clinical significance of ${topic} in nursing practice.`,
-            imp: false,
-            marks: "2 Marks",
-            ans: `Helps nurses understand normal vs abnormal findings, plan accurate bedside interventions, and educate patients effectively.`
-          }
-        ];
-
-        const longs = [
-          {
-            q: `Describe the detailed structure, mechanism, and applied nursing care of ${topic} with a neat labeled diagram.`,
             imp: true,
-            marks: "15 Marks",
-            ans: `1. Introduction & Definition (2 Marks)\n2. Neat Labeled Pencil Diagram (4 Marks)\n3. Detailed Structure & Mechanism (6 Marks)\n4. Applied Clinical Conditions & Nursing Care Plan (3 Marks)`
-          },
-          {
-            q: `Classify ${topic} and explain the factors affecting its normal functioning in the human body.`,
-            imp: false,
-            marks: "10 Marks",
-            ans: `1. Definition & Classification Flowchart (3 Marks)\n2. Detailed Explanation of Each Type (4 Marks)\n3. Physiological & Environmental Factors (3 Marks)`
+            marks: "5 Marks",
+            qEn: `Enumerate 5 key nursing responsibilities related to alterations in ${t}.`,
+            qHi: `${t} में होने वाले परिवर्तनों से संबंधित 5 मुख्य नर्सिंग जिम्मेदारियां लिखें।`,
+            ansEn: `• Frequent monitoring of baseline vital signs.\n• Accurate intake-output and symptom charting.\n• Positioning patient for optimal physiological function.\n• Administering prescribed medications safely.\n• Educating patient and family on warning signs.`,
+            ansHi: `• वाइटल साइन्स की नियमित निगरानी करना।\n• लक्षणों और इनटेक-आउटपुट का सटीक चार्ट बनाना।\n• रोगी को आरामदायक और सही स्थिति (Position) देना।\n• डॉक्टर द्वारा दी गई दवाएं सुरक्षित रूप से देना।\n• रोगी व परिवार को खतरे के लक्षणों के प्रति जागरूक करना।`,
+            proLocked: !state.isPro
           }
         ];
+      }
 
-        container.innerHTML = "";
+      // Long 15 Marks
+      return [
+        {
+          imp: true,
+          marks: "15 Marks",
+          qEn: `Describe ${t} in detail under the following headings: (a) Definition & Classification (3M), (b) Neat Labeled Diagram & Structure (6M), (c) Physiology & Nursing Management (6M).`,
+          qHi: `निम्नलिखित शीर्षकों के अंतर्गत ${t} का विस्तार से वर्णन करें: (अ) परिभाषा व वर्गीकरण (3M), (ब) नामांकित चित्र व संरचना (6M), (स) कार्यप्रणाली व नर्सिंग प्रबंधन (6M)।`,
+          ansEn: `BLUEPRINT FOR 15/15 MARKS:\n• Introduction & Definition (3M): Define ${t} clearly with anatomical position.\n• Diagram & Gross Structure (6M): Draw a neat pencil-labeled diagram on the right half of the page and explain layers/parts.\n• Mechanism & Nursing Care (6M): Explain step-by-step physiology followed by 5 nursing diagnoses & interventions.`,
+          ansHi: `15/15 अंक लाने का ब्लूप्रिंट:\n• परिचय व परिभाषा (3M): ${t} की स्पष्ट परिभाषा और शरीर में इसकी स्थिति लिखें।\n• नामांकित चित्र व संरचना (6M): दाईं ओर पेंसिल से साफ चित्र बनाएं और सभी भागों के नाम लिखें।\n• कार्यप्रणाली व नर्सिंग देखभाल (6M): चरणबद्ध कार्यप्रणाली और 5 नर्सिंग देखभाल बिंदु लिखें।`,
+          proLocked: !state.isPro
+        }
+      ];
+    }
 
-        // Section 1: MCQs
-        const mcqTitle = document.createElement("div");
-        mcqTitle.className = "q-group-title";
-        mcqTitle.textContent = `Section A: Multiple Choice Questions (${topic})`;
-        container.appendChild(mcqTitle);
+    function renderQuickChips() {
+      const mount = document.getElementById("quickTopicChips");
+      const list = subjectTopics[state.selectedSubject] || subjectTopics.anatomy;
+      mount.innerHTML = list
+        .map(
+          (topic) =>
+            `<button class="topic-chip px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+              state.currentTopic.toLowerCase() === topic.toLowerCase()
+                ? "bg-rose-600 text-white border-rose-600"
+                : "bg-slate-50 text-slate-700 border-slate-200"
+            } shrink-0">${topic}</button>`
+        )
+        .join("");
 
-        mcqs.forEach((m, idx) => {
-          const card = document.createElement("div");
-          card.className = "q-card";
-          card.innerHTML = `
-            <div class="q-badges">
-              <span class="badge ${m.imp ? "badge-imp" : "badge-norm"}">${m.imp ? "🔥 MOST IMPORTANT" : "📘 NORMAL"}</span>
-              <span class="badge badge-marks">${m.marks}</span>
+      mount.querySelectorAll(".topic-chip").forEach((btn) => {
+        btn.onclick = () => {
+          state.currentTopic = btn.textContent;
+          document.getElementById("topicSearchInput").value = state.currentTopic;
+          renderQuickChips();
+          renderQuestions();
+        };
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const items = buildDynamicQuestions(state.selectedSubject, state.currentTopic, state.selectedQType);
+
+      container.innerHTML = items
+        .map((item, idx) => {
+          const badgeHtml = item.imp
+            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">🔥 MOST IMPORTANT</span>`
+            : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">📘 NORMAL</span>`;
+
+          const qText = state.lang === "hi" ? item.qHi : item.qEn;
+
+          if (item.proLocked) {
+            return `
+              <div class="bg-white rounded-2xl p-4 border border-amber-300 shadow-sm space-y-2 relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  ${badgeHtml}
+                  <span class="text-[11px] font-extrabold text-amber-700">🔒 Pro (${item.marks})</span>
+                </div>
+                <p class="text-xs font-bold text-slate-800 blur-[2px] select-none">${qText}</p>
+                <div class="pt-1 flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-slate-500">Unlock full 15M answers &amp; diagrams</span>
+                  <button class="unlock-pro-trigger px-3 py-1.5 rounded-full insta-gradient text-white text-[11px] font-extrabold shadow-sm">
+                    Unlock ₹199
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          if (state.selectedQType === "mcq") {
+            return `
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                  ${badgeHtml}
+                  <span class="text-[11px] font-extrabold text-slate-500">${item.marks}</span>
+                </div>
+                <p class="text-xs font-extrabold text-slate-900 leading-relaxed">Q${idx + 1}. ${qText}</p>
+                <div class="space-y-1.5">
+                  ${item.options
+                    .map(
+                      (opt, oIdx) => `
+                    <button data-qidx="${idx}" data-oidx="${oIdx}" data-ans="${item.ansIdx}" class="mcq-opt-btn w-full text-left px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
+                      ${String.fromCharCode(65 + oIdx)}. ${opt}
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+          }
+
+          const ansText = state.lang === "hi" ? item.ansHi : item.ansEn;
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                ${badgeHtml}
+                <span class="text-[11px] font-extrabold text-rose-600">${item.marks}</span>
+              </div>
+              <p class="text-xs font-extrabold text-slate-900 leading-relaxed">Q${idx + 1}. ${qText}</p>
+              <button data-ansid="ansBox_${idx}" class="toggle-ans-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-extrabold">
+                👁️ View Model Answer
+              </button>
+              <div id="ansBox_${idx}" class="hidden bg-rose-50/60 border border-rose-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-line leading-relaxed">
+                ${ansText}
+              </div>
             </div>
-            <div style="font-size:13.5px; font-weight:700;">Q${idx + 1}. ${escapeHtml(m.q)}</div>
-            <div class="mcq-opts-wrap"></div>
           `;
-          const wrap = card.querySelector(".mcq-opts-wrap");
-          m.opts.forEach((optText, oIdx) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "mcq-opt";
-            btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
-            btn.addEventListener("click", () => {
-              wrap.querySelectorAll(".mcq-opt").forEach((b, i) => {
-                b.classList.remove("correct", "wrong");
-                if (i === m.ans) b.classList.add("correct");
-                else if (i === oIdx) b.classList.add("wrong");
-              });
-              showToast(oIdx === m.ans ? "✅ Correct Answer! (+1 Mark)" : "❌ Check highlighted green answer");
-            });
-            wrap.appendChild(btn);
+        })
+        .join("");
+
+      container.querySelectorAll(".unlock-pro-trigger").forEach((btn) => {
+        btn.onclick = () => switchTab("profile", true);
+      });
+
+      container.querySelectorAll(".mcq-opt-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const chosen = Number(btn.dataset.oidx);
+          const correct = Number(btn.dataset.ans);
+          const siblings = btn.parentElement.querySelectorAll(".mcq-opt-btn");
+          siblings.forEach((s, i) => {
+            s.classList.remove("bg-emerald-50", "border-emerald-500", "text-emerald-800", "bg-rose-50", "border-rose-500", "text-rose-800");
+            if (i === correct) s.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-800", "font-bold");
+            else if (i === chosen) s.classList.add("bg-rose-50", "border-rose-500", "text-rose-800");
           });
-          container.appendChild(card);
-        });
+          showToast(chosen === correct ? "✅ Correct Answer! (+1 Mark)" : "❌ Check green highlighted option");
+        };
+      });
 
-        // Section 2: Short Questions
-        const shortTitle = document.createElement("div");
-        shortTitle.className = "q-group-title";
-        shortTitle.textContent = `Section B: Short Answer Questions (2 – 5 Marks)`;
-        container.appendChild(shortTitle);
+      container.querySelectorAll(".toggle-ans-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const box = document.getElementById(btn.dataset.ansid);
+          box.classList.toggle("hidden");
+        };
+      });
+    }
 
-        shorts.forEach((s, idx) => {
-          container.appendChild(buildSubjectiveCard(idx + 1, s));
-        });
-
-        // Section 3: Long Questions
-        const longTitle = document.createElement("div");
-        longTitle.className = "q-group-title";
-        longTitle.textContent = `Section C: Long Essay Questions (10 – 15 Marks)`;
-        container.appendChild(longTitle);
-
-        longs.forEach((l, idx) => {
-          container.appendChild(buildSubjectiveCard(idx + 1, l));
-        });
+    /* =====================================================================
+       6. VOICE ANATOMY DIAGRAMS (INTERACTIVE SVG + SPEECH SYNTHESIS)
+       ===================================================================== */
+    const diagramsData = {
+      heart: {
+        title: "Human Heart (मानव हृदय)",
+        svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
+          <path d="M120 175 C55 130 35 80 65 50 C85 30 110 45 120 65 C130 45 155 30 175 50 C205 80 185 130 120 175 Z" fill="#fda4af" stroke="#be123c" stroke-width="4"/>
+          <path d="M120 65 L120 170" stroke="#881337" stroke-width="3" stroke-dasharray="4 3"/>
+          <path d="M55 95 L185 95" stroke="#881337" stroke-width="3"/>
+          <rect x="95" y="18" width="16" height="35" rx="6" fill="#3b82f6"/>
+          <path d="M125 52 C125 18 158 18 158 45" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="88" cy="76" r="6" fill="#1d4ed8"/><text x="64" y="79" font-size="10" font-weight="bold" fill="#1e3a8a">RA</text>
+          <circle cx="88" cy="122" r="6" fill="#1d4ed8"/><text x="64" y="125" font-size="10" font-weight="bold" fill="#1e3a8a">RV</text>
+          <circle cx="152" cy="76" r="6" fill="#b91c1c"/><text x="162" y="79" font-size="10" font-weight="bold" fill="#7f1d1d">LA</text>
+          <circle cx="152" cy="122" r="6" fill="#b91c1c"/><text x="162" y="125" font-size="10" font-weight="bold" fill="#7f1d1d">LV</text>
+        </svg>`,
+        parts: [
+          { name: "Aorta (महाधमनी)", desc: "Largest artery carrying oxygenated blood from Left Ventricle to the whole body. यह शरीर की सबसे बड़ी धमनी है जो शुद्ध रक्त पहुंचाती है।" },
+          { name: "Right Atrium (दायां आलिंद)", desc: "Receives deoxygenated blood from Superior & Inferior Vena Cava. यह पूरे शरीर से अशुद्ध रक्त प्राप्त करता है।" },
+          { name: "Left Ventricle (बायां निलय)", desc: "Thickest heart chamber (3x thicker) that pumps oxygenated blood into the Aorta. यह हृदय का सबसे मजबूत कक्ष है।" },
+          { name: "SA Node (Pacemaker)", desc: "Natural pacemaker located in Right Atrium generating 70-75 impulses/min. इसे हृदय का प्राकृतिक पेसमेकर कहते हैं।" }
+        ]
+      },
+      nephron: {
+        title: "Kidney Nephron (नेफ्रॉन)",
+        svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
+          <path d="M55 40 C25 40 25 90 55 90" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="55" cy="65" r="14" fill="#ef4444"/>
+          <path d="M55 90 L95 90 L95 165 C95 182 125 182 125 165 L125 75 L165 75 L165 175" fill="none" stroke="#0ea5e9" stroke-width="8" stroke-linecap="round"/>
+          <text x="20" y="28" font-size="10" font-weight="bold" fill="#b45309">Bowman's</text>
+          <text x="90" y="192" font-size="10" font-weight="bold" fill="#0369a1">Loop of Henle</text>
+          <text x="150" y="65" font-size="10" font-weight="bold" fill="#0369a1">Collecting Duct</text>
+        </svg>`,
+        parts: [
+          { name: "Glomerulus", desc: "Tuft of capillaries where ultrafiltration occurs at GFR 125 mL/min. यहाँ रक्त छनने (Ultrafiltration) की क्रिया होती है।" },
+          { name: "Bowman's Capsule", desc: "Cup-shaped double-walled sac collecting glomerular filtrate. यह कप के आकार की थैली छने हुए द्रव को एकत्र करती है।" },
+          { name: "PCT & Loop of Henle", desc: "Reabsorbs 99% of water, glucose, and essential electrolytes. यह उपयोगी ग्लूकोज व पानी को पुनः सोखता है।" },
+          { name: "Collecting Duct", desc: "Concentrates final urine under ADH hormone control. यह ADH हार्मोन के नियंत्रण में मूत्र को एकत्र करता है।" }
+        ]
+      },
+      brain: {
+        title: "Human Brain (मानव मस्तिष्क)",
+        svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
+          <path d="M50 115 C40 60 95 30 150 45 C190 55 200 100 175 125 C155 135 120 130 95 125 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/>
+          <ellipse cx="155" cy="140" rx="28" ry="18" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/>
+          <rect x="108" y="125" width="16" height="50" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+          <text x="95" y="85" font-size="11" font-weight="bold" fill="#9d174d">Cerebrum</text>
+          <text x="136" y="144" font-size="9" font-weight="bold" fill="#5b21b6">Cerebellum</text>
+          <text x="65" y="160" font-size="10" font-weight="bold" fill="#c2410c">Brainstem</text>
+        </svg>`,
+        parts: [
+          { name: "Cerebrum (प्रमस्तिष्क)", desc: "Largest part controlling intelligence, memory, speech & voluntary movement. यह सोचने, याद रखने और बुद्धि का केंद्र है।" },
+          { name: "Cerebellum (अनुमस्तिष्क)", desc: "Maintains body posture, equilibrium & fine motor coordination. यह शरीर का संतुलन बनाए रखता है।" },
+          { name: "Medulla Oblongata", desc: "Vital brainstem center regulating heart rate, BP & respiration. यह हृदय गति और श्वसन को नियंत्रित करता है।" },
+          { name: "Hypothalamus", desc: "Master regulator of body temperature, hunger, thirst & pituitary gland. यह शरीर के तापमान और भूख-प्यास को नियंत्रित करता है।" }
+        ]
       }
+    };
 
-      function buildSubjectiveCard(num, item) {
-        const card = document.createElement("div");
-        card.className = "q-card";
-        card.innerHTML = `
-          <div class="q-badges">
-            <span class="badge ${item.imp ? "badge-imp" : "badge-norm"}">${item.imp ? "🔥 MOST IMPORTANT" : "📘 NORMAL"}</span>
-            <span class="badge badge-marks">${item.marks}</span>
+    let currentDiagramKey = "heart";
+    let lastSpokenPart = "";
+
+    function renderDiagramsTab() {
+      const sel = document.getElementById("diagramSelector");
+      sel.innerHTML = Object.keys(diagramsData)
+        .map(
+          (key) => `
+          <button data-dkey="${key}" class="diag-tab-btn px-3 py-1.5 rounded-full text-xs font-extrabold border ${
+            currentDiagramKey === key ? "insta-gradient text-white border-transparent" : "bg-slate-50 text-slate-700 border-slate-200"
+          } shrink-0">${diagramsData[key].title}</button>
+        `
+        )
+        .join("");
+
+      sel.querySelectorAll(".diag-tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          currentDiagramKey = btn.dataset.dkey;
+          renderDiagramsTab();
+        };
+      });
+
+      const activeDiag = diagramsData[currentDiagramKey];
+      document.getElementById("svgDiagramMount").innerHTML = activeDiag.svg;
+
+      const grid = document.getElementById("diagramPartsGrid");
+      grid.innerHTML = activeDiag.parts
+        .map(
+          (p, i) => `
+          <button data-pidx="${i}" class="part-speak-btn p-2.5 rounded-xl bg-slate-50 hover:bg-pink-50 border border-slate-200 text-left transition active:scale-95">
+            <span class="block text-xs font-extrabold text-slate-900">🔊 ${p.name}</span>
+            <span class="block text-[10px] text-rose-600 font-semibold mt-0.5">Tap to listen</span>
+          </button>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll(".part-speak-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const part = activeDiag.parts[Number(btn.dataset.pidx)];
+          document.getElementById("partNameTitle").textContent = part.name;
+          document.getElementById("partDescText").textContent = part.desc;
+          lastSpokenPart = `${part.name}. ${part.desc}`;
+          speakText(lastSpokenPart);
+        };
+      });
+    }
+
+    /* =====================================================================
+       7. AUDIO REVISION PODCASTS
+       ===================================================================== */
+    const podcastEpisodes = [
+      {
+        title: "Ep 1: Cardiac Cycle & Heart Sounds (0.8 sec)",
+        duration: "04:30",
+        free: true,
+        summary: "Atrial Systole lasts 0.1 second, Ventricular Systole lasts 0.3 second producing Lub sound, and Joint Diastole lasts 0.4 second producing Dub sound."
+      },
+      {
+        title: "Ep 2: Nephron & Urine Formation (15M)",
+        duration: "05:15",
+        free: true,
+        summary: "Three steps of urine formation: Glomerular Filtration at 125 mL per minute, Selective Tubular Reabsorption in PCT, and Tubular Secretion."
+      },
+      {
+        title: "Ep 3: Socialization & Family Types (Sociology)",
+        duration: "04:10",
+        free: false,
+        summary: "Primary agencies of socialization include family and peer groups. Joint vs Nuclear family roles in patient recovery and community health."
+      },
+      {
+        title: "Ep 4: Maslow Hierarchy & Stress (Psychology)",
+        duration: "05:00",
+        free: false,
+        summary: "Five levels of human needs from Physiological to Self-Actualization, plus General Adaptation Syndrome alarm, resistance and exhaustion stages."
+      }
+    ];
+
+    let activePodcast = podcastEpisodes[0];
+
+    function renderPodcastList() {
+      const mount = document.getElementById("podcastList");
+      mount.innerHTML = podcastEpisodes
+        .map((ep, idx) => {
+          const locked = !ep.free && !state.isPro;
+          return `
+            <div data-epidx="${idx}" class="pod-item-row p-3 rounded-xl border ${
+              activePodcast.title === ep.title ? "border-rose-400 bg-rose-50/40" : "border-slate-200 bg-slate-50"
+            } flex items-center justify-between gap-2 cursor-pointer">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${locked ? "🔒 " : "🎧 "}${ep.title}</p>
+                <p class="text-[11px] text-slate-500">Duration: ${ep.duration} • ${locked ? "Pro Only" : "Free Access"}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full ${locked ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-700"} text-[10px] font-extrabold shrink-0">
+                ${locked ? "Unlock" : "Select"}
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+
+      mount.querySelectorAll(".pod-item-row").forEach((row) => {
+        row.onclick = () => {
+          const ep = podcastEpisodes[Number(row.dataset.epidx)];
+          if (!ep.free && !state.isPro) {
+            showToast("👑 Pro Episode! Unlock for ₹199.");
+            switchTab("profile", true);
+            return;
+          }
+          activePodcast = ep;
+          document.getElementById("activePodTitle").textContent = ep.title;
+          document.getElementById("activePodSummary").textContent = ep.summary;
+          renderPodcastList();
+          speakText(`${ep.title}. ${ep.summary}`);
+        };
+      });
+    }
+
+    /* =====================================================================
+       8. STORIES, HIGHLIGHTS, SOCIAL PROFILE & QR PAYMENT + ADMIN APPROVALS
+       ===================================================================== */
+    function renderStories() {
+      const row = document.getElementById("storiesRow");
+      const addStoryHtml = `
+        <button id="addStoryBtn" class="flex flex-col items-center gap-1 shrink-0">
+          <div class="w-14 h-14 rounded-full border-2 border-dashed border-rose-400 bg-rose-50 flex items-center justify-center text-rose-600 font-black text-xl relative">
+            +
           </div>
-          <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">Q${num}. ${escapeHtml(item.q)}</div>
-          <button class="pill-btn toggle-ans-btn" type="button">👁️ View Marking Scheme &amp; Answer</button>
-          <div class="model-ans">${escapeHtml(item.ans).replace(/\n/g, "<br>")}</div>
-        `;
-        const btn = card.querySelector(".toggle-ans-btn");
-        const box = card.querySelector(".model-ans");
-        btn.addEventListener("click", () => {
-          box.classList.toggle("open");
-          btn.textContent = box.classList.contains("open") ? "🙈 Hide Answer" : "👁️ View Marking Scheme & Answer";
-        });
-        return card;
-      }
+          <span class="text-[10px] font-bold text-slate-700">Add Story</span>
+        </button>
+      `;
 
-      /* ==================== 8. INTERACTIVE VOICE ANATOMY DIAGRAMS ==================== */
-      const diagramLibrary = {
-        heart: {
-          title: "Human Heart (मानव हृदय)",
-          fullSpeech: "यह मानव हृदय है। इसके चार कक्ष होते हैं: Right Atrium, Right Ventricle, Left Atrium और Left Ventricle। Aorta शरीर की सबसे बड़ी धमनी है जो शुद्ध रक्त पूरे शरीर में पहुंचाती है।",
-          labels: [
-            { name: "Aorta", x: 255, y: 34, speech: "Aorta: शरीर की सबसे बड़ी धमनी, जो Left Ventricle से शुद्ध ऑक्सीजन युक्त रक्त पूरे शरीर में पहुंचाती है।" },
-            { name: "Right Atrium", x: 255, y: 84, speech: "Right Atrium: यह हृदय का ऊपरी दायां कक्ष है जो Vena Cava से अशुद्ध रक्त प्राप्त करता है।" },
-            { name: "Left Ventricle", x: 255, y: 134, speech: "Left Ventricle: यह हृदय का सबसे मोटा और मजबूत कक्ष है जो पूरे शरीर में रक्त पंप करता है।" },
-            { name: "Septum", x: 255, y: 184, speech: "Interventricular Septum: यह मांसपेशियों की दीवार दाएं और बाएं हृदय के रक्त को मिलने से रोकती है।" }
-          ],
-          drawBody: () => `
-            <path d="M115 58 C95 30, 52 45, 58 88 C64 132, 115 168, 115 178 C115 168, 166 132, 172 88 C178 45, 135 30, 115 58 Z" fill="#fda4af" stroke="#be123c" stroke-width="3"/>
-            <path d="M115 58 L115 172" stroke="#881337" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <path d="M62 96 L168 96" stroke="#881337" stroke-width="2"/>
-            <path d="M108 42 C108 18, 142 18, 142 46" fill="none" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
-            <line x1="138" y1="28" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="88" y1="78" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="142" y1="130" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="115" y1="148" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-          `
-        },
-        cell: {
-          title: "Human Cell (मानव कोशिका)",
-          fullSpeech: "यह मानव कोशिका का चित्र है। इसके केंद्र में Nucleus है जो DNA रखता है, Mitochondria ऊर्जा बनाता है, और Plasma Membrane कोशिका की रक्षा करती है।",
-          labels: [
-            { name: "Plasma Membrane", x: 255, y: 34, speech: "Plasma Membrane: कोशिका की बाहरी अर्ध-पारगम्य झिल्ली जो पदार्थों के आवागमन को नियंत्रित करती है।" },
-            { name: "Nucleus", x: 255, y: 84, speech: "Nucleus: कोशिका का नियंत्रण केंद्र, जिसमें गुणसूत्र और DNA सुरक्षित रहते हैं।" },
-            { name: "Mitochondria", x: 255, y: 134, speech: "Mitochondria: इसे कोशिका का पावरहाउस कहते हैं क्योंकि यह ATP के रूप में ऊर्जा बनाता है।" },
-            { name: "Ribosomes", x: 255, y: 184, speech: "Ribosomes: यह प्रोटीन संश्लेषण (Protein Synthesis) की मुख्य इकाई है।" }
-          ],
-          drawBody: () => `
-            <circle cx="115" cy="108" r="76" fill="#fce7f3" stroke="#db2777" stroke-width="3.5"/>
-            <circle cx="115" cy="108" r="26" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5"/>
-            <circle cx="115" cy="108" r="9" fill="#4c1d95"/>
-            <ellipse cx="75" cy="76" rx="16" ry="9" transform="rotate(-25 75 76)" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
-            <ellipse cx="152" cy="138" rx="16" ry="9" transform="rotate(25 152 138)" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
-            <circle cx="84" cy="142" r="4" fill="#0284c7"/>
-            <circle cx="148" cy="74" r="4" fill="#0284c7"/>
-            <line x1="175" y1="60" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="138" y1="100" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="164" y1="138" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="88" y1="145" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-          `
-        },
-        nephron: {
-          title: "Kidney Nephron (नेफ्रॉन)",
-          fullSpeech: "यह किडनी की कार्यात्मक इकाई Nephron है। Glomerulus रक्त को छानता है, Bowman's Capsule छने हुए द्रव को एकत्र करता है, और Loop of Henle पानी का संतुलन बनाए रखता है।",
-          labels: [
-            { name: "Glomerulus", x: 255, y: 34, speech: "Glomerulus: सूक्ष्म रक्त केशिकाओं का गुच्छा जहां 125 mL/min की दर से रक्त छनता है।" },
-            { name: "Bowman's Capsule", x: 255, y: 84, speech: "Bowman's Capsule: कप के आकार की थैली जो छने हुए फ़िल्ट्रेट को PCT में भेजती है।" },
-            { name: "Loop of Henle", x: 255, y: 134, speech: "Loop of Henle: U-आकार की नलिका जो पानी और सोडियम आयनों को पुनः अवशोषित करती है।" },
-            { name: "Collecting Duct", x: 255, y: 184, speech: "Collecting Duct: अंतिम नलिका जो मूत्र को एकत्र कर Renal Pelvis में ले जाती है।" }
-          ],
-          drawBody: () => `
-            <path d="M72 45 C42 45, 42 95, 72 95" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="72" cy="70" r="14" fill="#ef4444"/>
-            <path d="M72 95 Q105 95, 105 125 L105 168 Q120 185, 135 168 L135 90 Q155 75, 175 95 L175 182" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round"/>
-            <line x1="84" y1="65" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="52" y1="82" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="120" y1="175" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="175" y1="160" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-          `
-        },
-        brain: {
-          title: "Human Brain (मानव मस्तिष्क)",
-          fullSpeech: "यह मानव मस्तिष्क है। Cerebrum सोचने और स्मृति का केंद्र है, Cerebellum शरीर का संतुलन बनाए रखता है, और Brainstem श्वसन तथा हृदय गति को नियंत्रित करता है।",
-          labels: [
-            { name: "Frontal Lobe", x: 255, y: 34, speech: "Frontal Lobe: सोचने, निर्णय लेने, व्यक्तित्व और स्वैच्छिक गति को नियंत्रित करता है।" },
-            { name: "Parietal Lobe", x: 255, y: 84, speech: "Parietal Lobe: स्पर्श, दर्द, दबाव और तापमान की संवेदनाओं को समझता है।" },
-            { name: "Cerebellum", x: 255, y: 134, speech: "Cerebellum: छोटा मस्तिष्क जो शरीर के संतुलन और मांसपेशियों के समन्वय को नियंत्रित करता है।" },
-            { name: "Brainstem", x: 255, y: 184, speech: "Brainstem: इसमें Midbrain, Pons और Medulla होते हैं जो सांस और धड़कन चलाते हैं।" }
-          ],
-          drawBody: () => `
-            <path d="M55 110 C48 65, 92 36, 138 42 C178 48, 195 82, 182 115 C170 130, 135 128, 115 124 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/>
-            <ellipse cx="152" cy="136" rx="26" ry="17" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2.5"/>
-            <rect x="112" y="122" width="16" height="54" rx="7" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>
-            <line x1="82" y1="68" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="145" y1="68" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="172" y1="136" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="126" y1="158" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-          `
-        },
-        lungs: {
-          title: "Human Lungs (फेफड़े)",
-          fullSpeech: "यह श्वसन तंत्र के फेफड़े हैं। Trachea से हवा Bronchi के माध्यम से दोनों फेफड़ों के Alveoli तक पहुंचती है, जहां ऑक्सीजन और कार्बन डाइऑक्साइड का आदान-प्रदान होता है।",
-          labels: [
-            { name: "Trachea", x: 255, y: 34, speech: "Trachea (श्वासनली): C-आकार के उपास्थि छल्लों से बनी नली जो हवा को फेफड़ों तक ले जाती है।" },
-            { name: "Right Lung", x: 255, y: 84, speech: "Right Lung: दायां फेफड़ा थोड़ा बड़ा होता है और इसमें 3 Lobes होते हैं।" },
-            { name: "Left Lung", x: 255, y: 134, speech: "Left Lung: बाएं फेफड़े में हृदय के लिए Cardiac Notch होता है और इसमें 2 Lobes होते हैं।" },
-            { name: "Diaphragm", x: 255, y: 184, speech: "Diaphragm: गुंबद के आकार की मुख्य श्वसन मांसपेशी जो सांस लेने में मदद करती है।" }
-          ],
-          drawBody: () => `
-            <rect x="108" y="24" width="14" height="54" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
-            <path d="M106 72 C75 74, 54 112, 58 156 L106 156 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
-            <path d="M124 72 C155 74, 176 112, 172 156 L124 156 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
-            <path d="M52 168 Q115 148, 178 168" fill="none" stroke="#9333ea" stroke-width="5" stroke-linecap="round"/>
-            <line x1="122" y1="42" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="82" y1="108" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="152" y1="124" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="145" y1="162" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-          `
-        },
-        stomach: {
-          title: "Human Stomach (आमाशय)",
-          fullSpeech: "यह J-आकार का आमाशय (Stomach) है। यह भोजन को एकत्र करता है और Gastric Juice (HCl और Pepsin) की सहायता से प्रोटीन का पाचन शुरू करता है।",
-          labels: [
-            { name: "Esophagus", x: 255, y: 34, speech: "Esophagus: ग्रासनली जो भोजन को निगलने के बाद आमाशय तक पहुंचाती है।" },
-            { name: "Fundus", x: 255, y: 84, speech: "Fundus: आमाशय का ऊपरी गुंबद जैसा भाग जहां पाचन गैसें एकत्र हो सकती हैं।" },
-            { name: "Body of Stomach", x: 255, y: 134, speech: "Body: आमाशय का मुख्य मध्य भाग जहां HCl और Pepsin भोजन को Chyme में बदलते हैं।" },
-            { name: "Duodenum", x: 255, y: 184, speech: "Duodenum: छोटी आंत का पहला भाग जो Pyloric Sphincter के बाद शुरू होता है।" }
-          ],
-          drawBody: () => `
-            <rect x="94" y="22" width="14" height="44" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
-            <path d="M94 64 C65 68, 56 125, 88 158 C116 184, 165 172, 174 142 L152 132 C144 148, 118 148, 108 122 L108 64 Z" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
-            <line x1="108" y1="38" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="76" y1="84" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="102" y1="134" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-            <line x1="168" y1="142" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-          `
+      const itemsHtml = state.stories
+        .map(
+          (st, i) => `
+          <button data-sidx="${i}" class="story-circle-btn flex flex-col items-center gap-1 shrink-0 w-16">
+            <div class="insta-ring rounded-full">
+              <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-lg font-black text-rose-600">
+                🩺
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-slate-700 truncate w-full text-center">${st.title}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      row.innerHTML = addStoryHtml + itemsHtml;
+
+      document.getElementById("addStoryBtn").onclick = () => {
+        if (state.isAdmin) {
+          switchTab("profile");
+          document.getElementById("adminStoryTitle").focus();
+          showToast("👑 Post a live story from your Admin Panel below!");
+        } else {
+          showToast("Only verified Admin (aditaytenzin@gmail.com) can broadcast public stories.");
         }
       };
 
-      function renderDiagram(queryKey) {
-        const clean = (queryKey || "heart").trim().toLowerCase();
-        let key = Object.keys(diagramLibrary).find((k) => clean.includes(k));
-        let diag = key ? diagramLibrary[key] : null;
-
-        if (!diag) {
-          const customTitle = queryKey.trim() || "Anatomical Structure";
-          diag = {
-            title: `${customTitle} (Schematic Diagram)`,
-            fullSpeech: `यह ${customTitle} का संरचनात्मक चित्र है। परीक्षा में इसके बाहरी आवरण, मुख्य आंतरिक भाग, रक्त आपूर्ति और तंत्रिका नियंत्रण को साफ-सुथरा लेबल करें।`,
-            labels: [
-              { name: "Outer Capsule", x: 255, y: 34, speech: `${customTitle} का बाहरी सुरक्षात्मक आवरण।` },
-              { name: "Core Tissue", x: 255, y: 84, speech: `${customTitle} का मुख्य कार्यात्मक ऊतक।` },
-              { name: "Blood Supply", x: 255, y: 134, speech: `${customTitle} को ऑक्सीजन प्रदान करने वाली रक्त वाहिकाएं।` },
-              { name: "Nerve Supply", x: 255, y: 184, speech: `${customTitle} की क्रियाओं को नियंत्रित करने वाली तंत्रिकाएं।` }
-            ],
-            drawBody: () => `
-              <rect x="52" y="45" width="126" height="126" rx="34" fill="#fce7f3" stroke="#db2777" stroke-width="3.5"/>
-              <circle cx="115" cy="108" r="34" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.5"/>
-              <text x="115" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#581c87">${escapeHtml(customTitle.slice(0, 14))}</text>
-              <line x1="165" y1="62" x2="250" y2="34" stroke="#6b7280" stroke-width="1.5"/>
-              <line x1="145" y1="96" x2="250" y2="84" stroke="#6b7280" stroke-width="1.5"/>
-              <line x1="165" y1="134" x2="250" y2="134" stroke="#6b7280" stroke-width="1.5"/>
-              <line x1="150" y1="165" x2="250" y2="184" stroke="#6b7280" stroke-width="1.5"/>
-            `
-          };
-        }
-
-        state.activeDiagramData = diag;
-        document.getElementById("activeDiagramTitle").textContent = diag.title;
-
-        const labelsSvg = diag.labels
-          .map(
-            (lbl, i) => `
-            <g class="diag-label-pill" data-lbl-idx="${i}">
-              <rect x="${lbl.x}" y="${lbl.y - 14}" width="128" height="26" rx="8" fill="#be185d"/>
-              <text x="${lbl.x + 64}" y="${lbl.y + 3}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🔊 ${escapeHtml(lbl.name)}</text>
-            </g>`
-          )
-          .join("");
-
-        const mount = document.getElementById("svgDiagramMount");
-        mount.innerHTML = `
-          <svg viewBox="0 0 392 216" xmlns="http://www.w3.org/2000/svg">
-            <g id="organBodyGroup" style="cursor:pointer;">
-              ${diag.drawBody()}
-            </g>
-            ${labelsSvg}
-          </svg>
-        `;
-
-        mount.querySelector("#organBodyGroup").addEventListener("click", () => {
-          document.getElementById("diagramVoiceReadout").innerHTML = `<strong>🫀 ${escapeHtml(diag.title)}:</strong> ${escapeHtml(diag.fullSpeech)}`;
-          speakText(diag.fullSpeech);
-        });
-
-        mount.querySelectorAll(".diag-label-pill").forEach((pill) => {
-          pill.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const idx = Number(pill.getAttribute("data-lbl-idx"));
-            const item = diag.labels[idx];
-            if (!item) return;
-            document.getElementById("diagramVoiceReadout").innerHTML = `<strong>🔊 ${escapeHtml(item.name)}:</strong> ${escapeHtml(item.speech)}`;
-            speakText(item.speech);
-          });
-        });
-      }
-
-      /* ==================== 9. PROFILE GRID, FOLLOWERS, DM & QR PAYMENT ==================== */
-      function renderSavedNotesGrid() {
-        const tiles = [
-          { title: "Cell Organelles", sub: "Anatomy • 5M", bg: "linear-gradient(135deg,#ec4899,#8b5cf6)", topic: "Cell Structure" },
-          { title: "Cardiac Cycle 0.8s", sub: "Physiology • 15M", bg: "linear-gradient(135deg,#f43f5e,#f59e0b)", topic: "Cardiac Cycle" },
-          { title: "Nephron & GFR", sub: "Renal • 15M", bg: "linear-gradient(135deg,#0ea5e9,#6366f1)", topic: "Nephron & Urine Formation" },
-          { title: "Cranial Nerves 12", sub: "Neuro • Trick", bg: "linear-gradient(135deg,#10b981,#059669)", topic: "Cranial Nerves" },
-          { title: "Socialization", sub: "Sociology • 10M", bg: "linear-gradient(135deg,#d946ef,#ec4899)", topic: "Socialization" },
-          { title: "Stress & GAS", sub: "Psychology • 5M", bg: "linear-gradient(135deg,#f97316,#ef4444)", topic: "Stress & Coping" }
-        ];
-        const grid = document.getElementById("savedNotesGrid");
-        grid.innerHTML = "";
-        tiles.forEach((t) => {
-          const div = document.createElement("div");
-          div.className = "grid-tile";
-          div.style.background = t.bg;
-          div.innerHTML = `<span>${escapeHtml(t.sub)}</span><span style="font-size:12.5px;">${escapeHtml(t.title)}</span>`;
-          div.addEventListener("click", () => {
-            switchTab("learn");
-            document.getElementById("topicInput").value = t.topic;
-            renderTopicNotes(t.topic);
-            showToast(`Loaded: ${t.title}`);
-          });
-          grid.appendChild(div);
-        });
-      }
-
-      function renderQrCard() {
-        const mount = document.getElementById("qrMountBox");
-        const resetBtn = document.getElementById("resetQrBtn");
-        if (state.customQr) {
-          mount.innerHTML = `<img src="${state.customQr}" alt="PhonePe QR" />`;
-          resetBtn.style.display = "inline-flex";
-          return;
-        }
-        resetBtn.style.display = "none";
-        // Clean vector QR matrix with center PhonePe emblem
-        const cells = [];
-        const size = 21;
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            const inTopLeft = r < 7 && c < 7;
-            const inTopRight = r < 7 && c >= size - 7;
-            const inBottomLeft = r >= size - 7 && c < 7;
-            const inCenter = r >= 8 && r <= 12 && c >= 8 && c <= 12;
-            if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
-            if ((r * 7 + c * 13 + (r ^ c)) % 3 === 0) {
-              cells.push(`<rect x="${12 + c * 8}" y="${12 + r * 8}" width="7" height="7" fill="#111827"/>`);
-            }
-          }
-        }
-        mount.innerHTML = `
-          <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
-            <rect width="192" height="192" fill="#ffffff"/>
-            <rect x="12" y="12" width="48" height="48" fill="none" stroke="#111827" stroke-width="7"/>
-            <rect x="25" y="25" width="22" height="22" fill="#111827"/>
-            <rect x="132" y="12" width="48" height="48" fill="none" stroke="#111827" stroke-width="7"/>
-            <rect x="145" y="25" width="22" height="22" fill="#111827"/>
-            <rect x="12" y="132" width="48" height="48" fill="none" stroke="#111827" stroke-width="7"/>
-            <rect x="25" y="145" width="22" height="22" fill="#111827"/>
-            ${cells.join("")}
-            <circle cx="96" cy="96" r="18" fill="#111827"/>
-            <text x="96" y="102" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">पे</text>
-          </svg>
-        `;
-      }
-
-      function handleQrImageUpload(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onload = function () {
-            const maxDim = 420;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.86);
-            state.customQr = compressedDataUrl;
-            safeSet("rnp_custom_qr", compressedDataUrl);
-            renderQrCard();
-            showToast("✅ Exact PhonePe QR saved!");
-          };
-          img.src = ev.target.result;
+      row.querySelectorAll(".story-circle-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const st = state.stories[Number(btn.dataset.sidx)];
+          openStoryModal(st);
         };
-        reader.readAsDataURL(file);
-      }
+      });
+    }
 
-      function renderUtrLists() {
-        // User history
-        const userHist = document.getElementById("userUtrHistory");
-        if (state.utrs.length === 0) {
-          userHist.innerHTML = "";
-        } else {
-          userHist.innerHTML = `<div style="font-size:12px; font-weight:800; margin-bottom:6px;">Your Submitted UTRs</div>` +
-            state.utrs.map((u) => `
-              <div class="q-card" style="padding:9px 11px; margin-bottom:6px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="font-size:12.5px;">${escapeHtml(u.plan)} (₹${u.amount})</strong>
-                  <span class="badge ${u.status === "Approved" ? "badge-norm" : "badge-imp"}">${escapeHtml(u.status)}</span>
-                </div>
-                <div class="sub-text" style="font-size:11px;">UTR: ${escapeHtml(u.utr)} • ${escapeHtml(u.name)}</div>
-              </div>
-            `).join("");
-        }
-
-        // Admin UTR list
-        const adminList = document.getElementById("adminUtrList");
-        adminList.innerHTML = "";
-        state.utrs.forEach((u) => {
-          const row = document.createElement("div");
-          row.className = "q-card";
-          row.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>${escapeHtml(u.name)} • ₹${u.amount} (${escapeHtml(u.plan)})</strong>
-              <span class="badge ${u.status === "Approved" ? "badge-norm" : "badge-imp"}">${escapeHtml(u.status)}</span>
+    function renderHighlights() {
+      const row = document.getElementById("highlightsRow");
+      row.innerHTML = state.highlights
+        .map(
+          (hl, idx) => `
+          <button data-hidx="${idx}" class="hl-btn flex flex-col items-center gap-1 shrink-0">
+            <div class="w-13 h-13 w-12 h-12 rounded-full bg-gradient-to-tr from-amber-100 to-pink-100 border border-pink-300 flex items-center justify-center text-lg shadow-xs">
+              ${hl.icon}
             </div>
-            <div class="sub-text" style="margin:4px 0;">UTR: <strong>${escapeHtml(u.utr)}</strong> • ${escapeHtml(u.time)}</div>
-            <div style="display:flex; gap:8px; margin-top:6px;">
-              <button class="btn-primary approve-btn" type="button" style="padding:6px 12px; font-size:12px;">✅ Approve (${u.days}d)</button>
-              <button class="btn-secondary reject-btn" type="button" style="padding:6px 12px; font-size:12px;">❌ Reject</button>
-            </div>
-          `;
-          row.querySelector(".approve-btn").addEventListener("click", () => {
-            u.status = "Approved";
-            const now = Date.now();
-            const base = state.proExpiry > now ? state.proExpiry : now;
-            state.proExpiry = base + u.days * 24 * 60 * 60 * 1000;
-            safeSet("rnp_pro_expiry", state.proExpiry);
-            safeSet("rnp_utrs", state.utrs);
-            renderUtrLists();
-            updateProStatusUI();
-            showToast(`✅ Approved! ${u.days} Days Pro Activated.`);
-          });
-          row.querySelector(".reject-btn").addEventListener("click", () => {
-            u.status = "Rejected";
-            safeSet("rnp_utrs", state.utrs);
-            renderUtrLists();
-            showToast("UTR marked as Rejected.");
-          });
-          adminList.appendChild(row);
-        });
+            <span class="text-[10px] font-bold text-slate-700">${hl.title}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      row.querySelectorAll(".hl-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const hl = state.highlights[Number(btn.dataset.hidx)];
+          openStoryModal({ title: hl.title + " Highlight", author: "RUHS Nursing Pro", time: "Pinned", text: hl.text });
+        };
+      });
+    }
+
+    function openStoryModal(st) {
+      document.getElementById("storyModalTitle").textContent = st.title;
+      document.getElementById("storyModalAuthor").textContent = st.author || "RUHS Nursing Pro";
+      document.getElementById("storyModalTime").textContent = st.time || "Flashcard";
+      document.getElementById("storyModalBody").textContent = st.text;
+      document.getElementById("storyModal").classList.remove("hidden");
+      document.getElementById("speakStoryBtn").onclick = () => speakText(`${st.title}. ${st.text}`);
+    }
+
+    async function handleUtrSubmit() {
+      if (!state.user) {
+        showToast("⚠️ Please sign in with your Gmail first!");
+        handleGoogleAuthClick();
+        return;
+      }
+      const studentName = document.getElementById("utrStudentName").value.trim() || state.user.displayName || "Student";
+      const utr = document.getElementById("utrNumberInput").value.trim();
+
+      if (!/^\d{12}$/.test(utr)) {
+        showToast("⚠️ Please enter a valid 12-digit numeric UTR number.");
+        return;
       }
 
-      function updateProStatusUI() {
-        const badge = document.getElementById("proStatusBadge");
-        const cd = document.getElementById("proCountdownText");
-        const remaining = state.proExpiry - Date.now();
-        if (remaining > 0) {
-          const daysLeft = Math.ceil(remaining / (1000 * 60 * 60 * 24));
-          badge.textContent = "PRO ACTIVE 👑";
-          badge.className = "badge badge-marks";
-          cd.style.display = "block";
-          cd.textContent = `⏳ Pro Membership Active: ${daysLeft} days remaining`;
+      const newReq = {
+        uid: state.user.uid,
+        email: state.user.email,
+        studentName,
+        plan: state.selectedPlan.name,
+        amount: state.selectedPlan.amount,
+        days: state.selectedPlan.days,
+        utr,
+        status: "Pending",
+        createdAtMs: Date.now(),
+        dateStr: new Date().toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })
+      };
+
+      if (db) {
+        try {
+          await addDoc(collection(db, "payment_requests"), { ...newReq, createdAt: serverTimestamp() });
+          showToast("✅ UTR submitted live to Admin!");
+        } catch (e) {
+          showToast("Saved locally: " + e.message);
+        }
+      } else {
+        newReq.id = "req_" + Date.now();
+        state.paymentRequests.unshift(newReq);
+        localStorage.setItem("ruhs_payment_requests", JSON.stringify(state.paymentRequests));
+        renderPaymentLists();
+        showToast("✅ UTR recorded! Connect Firebase for live cross-device sync.");
+      }
+
+      document.getElementById("utrNumberInput").value = "";
+    }
+
+    async function updatePaymentStatus(reqId, newStatus, days) {
+      if (!state.isAdmin) {
+        showToast("⛔ Unauthorized: Only aditaytenzin@gmail.com can approve.");
+        return;
+      }
+
+      if (db) {
+        try {
+          await updateDoc(doc(db, "payment_requests", reqId), { status: newStatus, approvedBy: ADMIN_EMAIL });
+          showToast(`✅ Marked as ${newStatus}!`);
+        } catch (err) {
+          showToast("Error updating: " + err.message);
+        }
+      } else {
+        const target = state.paymentRequests.find((r) => r.id === reqId);
+        if (target) {
+          target.status = newStatus;
+          localStorage.setItem("ruhs_payment_requests", JSON.stringify(state.paymentRequests));
+          renderPaymentLists();
+          showToast(`✅ Marked as ${newStatus}!`);
+        }
+      }
+    }
+
+    function renderPaymentLists() {
+      // 1. Admin Queue (Only rendered if state.isAdmin === true)
+      const adminList = document.getElementById("adminPaymentList");
+      const pendingBadge = document.getElementById("pendingCountBadge");
+      if (state.isAdmin) {
+        const pendingCount = state.paymentRequests.filter((r) => r.status === "Pending").length;
+        pendingBadge.textContent = `${pendingCount} Pending`;
+
+        if (state.paymentRequests.length === 0) {
+          adminList.innerHTML = `<p class="text-xs text-slate-500 bg-white p-3 rounded-xl border border-amber-200">No UTR requests submitted yet.</p>`;
         } else {
-          badge.textContent = "Free Plan";
-          badge.className = "badge badge-norm";
-          cd.style.display = "none";
-        }
-      }
-
-      /* ==================== 10. NAVIGATION & MODALS ==================== */
-      function switchTab(tabName) {
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        const target = document.getElementById(`tab-${tabName}`);
-        if (target) target.classList.add("active");
-        const navBtn = document.querySelector(`.nav-btn[data-nav="${tabName}"]`);
-        if (navBtn) navBtn.classList.add("active");
-      }
-
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
-      }
-
-      function closeAllModals() {
-        document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      /* ==================== 11. WIRE ALL EVENT LISTENERS ==================== */
-      function initEvents() {
-        // Bottom Nav
-        document.querySelectorAll(".nav-btn").forEach((btn) => {
-          btn.addEventListener("click", () => switchTab(btn.getAttribute("data-nav")));
-        });
-
-        // Header Buttons
-        document.getElementById("langToggleBtn").addEventListener("click", () => {
-          state.lang = state.lang === "en" ? "hi" : "en";
-          safeSet("rnp_lang", state.lang);
-          applyLanguage();
-          showToast(state.lang === "hi" ? "🌐 हिन्दी भाषा सक्रिय" : "🌐 English Language Active");
-        });
-
-        document.getElementById("userPillBtn").addEventListener("click", () => {
-          document.getElementById("loginNameInput").value = state.user.name || "";
-          document.getElementById("loginEmailInput").value = state.user.email || "";
-          openModal("loginModal");
-        });
-
-        document.getElementById("saveLoginBtn").addEventListener("click", () => {
-          const name = document.getElementById("loginNameInput").value.trim() || "RUHS Student";
-          const email = document.getElementById("loginEmailInput").value.trim();
-          state.user = { name, email };
-          safeSet("rnp_user", state.user);
-          document.getElementById("userPillBtn").textContent = `👤 ${name.split(" ")[0]}`;
-          document.getElementById("profileDisplayName").textContent = name;
-          closeAllModals();
-          showToast(`Welcome, ${name}!`);
-        });
-
-        // Close Modal Buttons
-        document.querySelectorAll(".close-modal-btn").forEach((btn) => {
-          btn.addEventListener("click", closeAllModals);
-        });
-        document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-          backdrop.addEventListener("click", (e) => {
-            if (e.target === backdrop) closeAllModals();
-          });
-        });
-
-        // Tab 1: Learn & AI
-        document.getElementById("generateNotesBtn").addEventListener("click", () => {
-          renderTopicNotes(document.getElementById("topicInput").value);
-        });
-        document.querySelectorAll("#topicChips .chip").forEach((chip) => {
-          chip.addEventListener("click", () => {
-            const t = chip.getAttribute("data-topic");
-            document.getElementById("topicInput").value = t;
-            renderTopicNotes(t);
-          });
-        });
-
-        // Story Viewer Controls
-        document.getElementById("closeStoryBtn").addEventListener("click", () => {
-          document.getElementById("storyViewer").classList.remove("open");
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        });
-        document.getElementById("storySpeakBtn").addEventListener("click", () => {
-          const item = state.activeStoryList[state.activeStoryIndex];
-          if (item) speakText(`${item.title}. ${item.text}`);
-        });
-        document.getElementById("prevStoryBtn").addEventListener("click", () => {
-          state.activeStoryIndex = (state.activeStoryIndex - 1 + state.activeStoryList.length) % state.activeStoryList.length;
-          updateStoryViewerSlide();
-        });
-        document.getElementById("nextStoryBtn").addEventListener("click", () => {
-          state.activeStoryIndex = (state.activeStoryIndex + 1) % state.activeStoryList.length;
-          updateStoryViewerSlide();
-        });
-
-        // Publish New Story
-        document.getElementById("publishStoryBtn").addEventListener("click", () => {
-          const title = document.getElementById("storyTitleInput").value.trim() || "Study Note";
-          const tag = document.getElementById("storySubjectInput").value;
-          const text = document.getElementById("storyContentInput").value.trim();
-          const fileInput = document.getElementById("storyImageInput");
-
-          if (!text && (!fileInput.files || !fileInput.files[0])) {
-            showToast("Please write a note or attach an image.");
-            return;
-          }
-
-          const finalizeStory = (imgData) => {
-            state.stories.unshift({
-              id: "s-" + Date.now(),
-              icon: "✨",
-              title,
-              tag,
-              text: text || title,
-              img: imgData || ""
-            });
-            safeSet("rnp_stories", state.stories);
-            renderStoriesBar();
-            document.getElementById("storyTitleInput").value = "";
-            document.getElementById("storyContentInput").value = "";
-            fileInput.value = "";
-            closeAllModals();
-            showToast("🎉 Story published!");
-          };
-
-          if (fileInput.files && fileInput.files[0]) {
-            const reader = new FileReader();
-            reader.onload = (ev) => finalizeStory(ev.target.result);
-            reader.readAsDataURL(fileInput.files[0]);
-          } else {
-            finalizeStory("");
-          }
-        });
-
-        // Tab 2: Practice Questions
-        document.getElementById("generatePracticeBtn").addEventListener("click", () => {
-          generateQuestionsForTopic(document.getElementById("practiceTopicInput").value);
-        });
-        document.querySelectorAll("#practiceChips .chip").forEach((chip) => {
-          chip.addEventListener("click", () => {
-            const t = chip.getAttribute("data-ptopic");
-            document.getElementById("practiceTopicInput").value = t;
-            generateQuestionsForTopic(t);
-          });
-        });
-
-        // Tab 3: Voice Diagrams
-        document.getElementById("searchDiagramBtn").addEventListener("click", () => {
-          renderDiagram(document.getElementById("diagramSearchInput").value);
-        });
-        document.querySelectorAll("#diagramChips .chip").forEach((chip) => {
-          chip.addEventListener("click", () => {
-            const d = chip.getAttribute("data-diag");
-            document.getElementById("diagramSearchInput").value = d;
-            renderDiagram(d);
-          });
-        });
-        document.getElementById("explainFullOrganBtn").addEventListener("click", () => {
-          if (state.activeDiagramData) {
-            document.getElementById("diagramVoiceReadout").innerHTML =
-              `<strong>🫀 ${escapeHtml(state.activeDiagramData.title)}:</strong> ${escapeHtml(state.activeDiagramData.fullSpeech)}`;
-            speakText(state.activeDiagramData.fullSpeech);
-          }
-        });
-
-        // Tab 4: Instagram Profile Social & Payment
-        const followBtn = document.getElementById("followToggleBtn");
-        function syncFollowUI() {
-          followBtn.textContent = state.following ? "Following ✓" : "+ Follow";
-          followBtn.classList.toggle("following", state.following);
-          document.getElementById("followersCountNum").textContent = state.following ? "1,249" : "1,248";
-        }
-        syncFollowUI();
-
-        followBtn.addEventListener("click", () => {
-          state.following = !state.following;
-          safeSet("rnp_following", state.following);
-          syncFollowUI();
-          showToast(state.following ? "✅ Following RUHS Nursing Pro" : "Unfollowed");
-        });
-
-        // Followers / Following Modal
-        const peers = [
-          { name: "Anjali Sharma (SMS Jaipur)", role: "B.Sc. Nursing 1st Sem" },
-          { name: "Rohit Meena (RUHS Topper)", role: "Anatomy Mentor" },
-          { name: "Priya Rathore", role: "RUHS Nursing Pro Admin" },
-          { name: "Kavita Choudhary", role: "1st Year Batchmate" }
-        ];
-        function openPeersModal(title) {
-          document.getElementById("followModalHeading").textContent = title;
-          const mount = document.getElementById("followListMount");
-          mount.innerHTML = peers
+          adminList.innerHTML = state.paymentRequests
             .map(
-              (p) => `
-              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid var(--border); border-radius:12px;">
-                <div>
-                  <strong style="font-size:13px;">${escapeHtml(p.name)}</strong>
-                  <div class="sub-text" style="font-size:11px;">${escapeHtml(p.role)}</div>
+              (r) => `
+              <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-extrabold text-slate-900">${r.studentName} (${r.plan} • ₹${r.amount})</p>
+                    <p class="text-[11px] text-rose-600 font-semibold">${r.email}</p>
+                    <p class="text-[11px] font-mono font-bold text-slate-700 mt-0.5">UTR: ${r.utr} • ${r.dateStr || ""}</p>
+                  </div>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                    r.status === "Approved"
+                      ? "bg-emerald-100 text-emerald-700"
+                      : r.status === "Rejected"
+                      ? "bg-rose-100 text-rose-700"
+                      : "bg-amber-100 text-amber-800"
+                  }">${r.status}</span>
                 </div>
-                <span class="badge badge-norm">RUHS</span>
-              </div>`
+                <div class="flex gap-2">
+                  <button data-id="${r.id}" data-days="${r.days}" class="admin-approve-btn flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">
+                    ✅ Approve (${r.days}d)
+                  </button>
+                  <button data-id="${r.id}" class="admin-reject-btn px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-extrabold">
+                    ✕ Reject
+                  </button>
+                </div>
+              </div>
+            `
             )
             .join("");
-          openModal("followListModal");
-        }
-        document.getElementById("statFollowersBtn").addEventListener("click", () => openPeersModal("Followers (1,248)"));
-        document.getElementById("statFollowingBtn").addEventListener("click", () => openPeersModal("Following (184)"));
 
-        // DM Chat Modal
-        function renderDmMessages() {
-          const list = document.getElementById("dmMessagesList");
-          list.innerHTML = state.dmMessages
-            .map((m) => `<div class="dm-msg ${m.sender === "me" ? "me" : "bot"}">${escapeHtml(m.text)}</div>`)
-            .join("");
-          list.scrollTop = list.scrollHeight;
-        }
-        document.getElementById("openDmBtn").addEventListener("click", () => {
-          renderDmMessages();
-          openModal("dmModal");
-        });
-        document.getElementById("sendDmBtn").addEventListener("click", () => {
-          const inp = document.getElementById("dmInput");
-          const msg = inp.value.trim();
-          if (!msg) return;
-          state.dmMessages.push({ sender: "me", text: msg });
-          const reply = msg.toLowerCase().includes("utr")
-            ? "Thank you! Please make sure your 12-digit UTR is also submitted in the Pro & QR Pay tab for instant Admin activation."
-            : "Got your message! Check Learn & AI or Practice tab for instant Hindi-English notes on this topic.";
-          state.dmMessages.push({ sender: "bot", text: reply });
-          safeSet("rnp_dms", state.dmMessages);
-          inp.value = "";
-          renderDmMessages();
-        });
-
-        // Profile Sub-tabs
-        const subGridBtn = document.getElementById("subtabGridBtn");
-        const subPayBtn = document.getElementById("subtabPayBtn");
-        subGridBtn.addEventListener("click", () => {
-          subGridBtn.classList.add("active");
-          subPayBtn.classList.remove("active");
-          document.getElementById("profileGridPanel").style.display = "block";
-          document.getElementById("profilePayPanel").style.display = "none";
-        });
-        subPayBtn.addEventListener("click", () => {
-          subPayBtn.classList.add("active");
-          subGridBtn.classList.remove("active");
-          document.getElementById("profileGridPanel").style.display = "none";
-          document.getElementById("profilePayPanel").style.display = "block";
-        });
-
-        // Plan Selector
-        document.querySelectorAll(".plan-card").forEach((card) => {
-          card.addEventListener("click", () => {
-            document.querySelectorAll(".plan-card").forEach((c) => c.classList.remove("selected"));
-            card.classList.add("selected");
-            state.selectedPlan = {
-              name: card.getAttribute("data-plan"),
-              amount: Number(card.getAttribute("data-amount")),
-              days: Number(card.getAttribute("data-days"))
-            };
-            document.getElementById("selectedPlanSummary").textContent =
-              `Selected: ${state.selectedPlan.name} Plan (₹${state.selectedPlan.amount})`;
+          adminList.querySelectorAll(".admin-approve-btn").forEach((btn) => {
+            btn.onclick = () => updatePaymentStatus(btn.dataset.id, "Approved", Number(btn.dataset.days));
           });
-        });
-
-        // Exact QR Upload & Reset
-        document.getElementById("qrFileInput").addEventListener("change", (e) => {
-          if (e.target.files && e.target.files[0]) {
-            handleQrImageUpload(e.target.files[0]);
-          }
-        });
-        document.getElementById("resetQrBtn").addEventListener("click", () => {
-          state.customQr = null;
-          safeRemove("rnp_custom_qr");
-          renderQrCard();
-          showToast("Default QR restored.");
-        });
-
-        // Submit 12-Digit UTR
-        document.getElementById("submitUtrBtn").addEventListener("click", () => {
-          const name = document.getElementById("utrStudentName").value.trim() || state.user.name;
-          const utr = document.getElementById("utrNumberInput").value.trim();
-          if (!/^\d{12}$/.test(utr)) {
-            showToast("⚠️ Please enter a valid 12-digit UTR number.");
-            return;
-          }
-          state.utrs.unshift({
-            id: "UTR-" + Date.now(),
-            name,
-            plan: state.selectedPlan.name,
-            amount: state.selectedPlan.amount,
-            days: state.selectedPlan.days,
-            utr,
-            status: "Pending",
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          adminList.querySelectorAll(".admin-reject-btn").forEach((btn) => {
+            btn.onclick = () => updatePaymentStatus(btn.dataset.id, "Rejected", 0);
           });
-          safeSet("rnp_utrs", state.utrs);
-          document.getElementById("utrNumberInput").value = "";
-          renderUtrLists();
-          showToast("✅ UTR Submitted! Waiting for Admin approval.");
-        });
-
-        // Secret Admin Panel (First-Time Self-Set PIN)
-        document.getElementById("adminLockBtn").addEventListener("click", () => {
-          const savedPin = safeGet("rnp_admin_pin", null);
-          document.getElementById("adminPinGate").style.display = "block";
-          document.getElementById("adminDashboard").style.display = "none";
-          document.getElementById("adminPinInput").value = "";
-          document.getElementById("adminPinPrompt").textContent = savedPin
-            ? "Enter your Secret Admin PIN to manage UTR approvals:"
-            : "First-Time Setup: Create your 4–6 digit Secret Admin PIN:";
-          openModal("adminModal");
-        });
-
-        document.getElementById("adminPinSubmitBtn").addEventListener("click", () => {
-          const entered = document.getElementById("adminPinInput").value.trim();
-          const savedPin = safeGet("rnp_admin_pin", null);
-          if (!savedPin) {
-            if (!/^\d{4,6}$/.test(entered)) {
-              showToast("⚠️ Set a 4 to 6 digit numeric PIN.");
-              return;
-            }
-            safeSet("rnp_admin_pin", entered);
-            showToast("🔐 Secret Admin PIN created!");
-          } else if (entered !== savedPin) {
-            showToast("❌ Incorrect Admin PIN.");
-            return;
-          }
-          document.getElementById("adminPinGate").style.display = "none";
-          document.getElementById("adminDashboard").style.display = "block";
-          renderUtrLists();
-        });
-
-        document.getElementById("resetAdminPinBtn").addEventListener("click", () => {
-          safeRemove("rnp_admin_pin");
-          document.getElementById("adminDashboard").style.display = "none";
-          document.getElementById("adminPinGate").style.display = "block";
-          document.getElementById("adminPinInput").value = "";
-          document.getElementById("adminPinPrompt").textContent = "Enter new 4–6 digit Secret Admin PIN:";
-          showToast("Enter your new Admin PIN.");
-        });
+        }
       }
 
-      /* ==================== 12. BOOT APPLICATION ==================== */
-      function bootApp() {
-        applyLanguage();
-        if (state.user && state.user.name) {
-          document.getElementById("userPillBtn").textContent = `👤 ${state.user.name.split(" ")[0]}`;
-          document.getElementById("profileDisplayName").textContent = state.user.name;
-        }
-        renderStoriesBar();
-        renderHighlightsBar();
-        renderTopicNotes("Cell Structure");
-        generateQuestionsForTopic("Human Heart");
-        renderDiagram("heart");
-        renderSavedNotesGrid();
-        renderQrCard();
-        renderUtrLists();
-        updateProStatusUI();
-        initEvents();
+      // 2. Student's own UTR history
+      const histBox = document.getElementById("studentUtrHistory");
+      if (!state.user) {
+        histBox.innerHTML = "";
+        return;
       }
+      const myReqs = state.paymentRequests.filter(
+        (r) => r.email?.toLowerCase() === state.user.email?.toLowerCase()
+      );
+      if (myReqs.length === 0) {
+        histBox.innerHTML = "";
+        return;
+      }
+      histBox.innerHTML =
+        `<p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider pt-1">Your Submitted UTRs</p>` +
+        myReqs
+          .map(
+            (r) => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+              <div>
+                <p class="font-bold text-slate-800">${r.plan} (₹${r.amount})</p>
+                <p class="text-[10px] font-mono text-slate-500">UTR: ${r.utr}</p>
+              </div>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                r.status === "Approved" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"
+              }">${r.status}</span>
+            </div>
+          `
+          )
+          .join("");
+    }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bootApp);
+    /* =====================================================================
+       9. NAVIGATION, FOLLOWERS, DM CHAT & EVENT BINDINGS
+       ===================================================================== */
+    function switchTab(tabName, scrollToPay = false) {
+      document.querySelectorAll(".tab-view").forEach((sec) => sec.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("text-rose-600", active);
+        btn.classList.toggle("font-extrabold", active);
+        btn.classList.toggle("text-slate-500", !active);
+        btn.classList.toggle("font-semibold", !active);
+      });
+
+      if (scrollToPay && tabName === "profile") {
+        setTimeout(() => {
+          document.getElementById("proPaySection").scrollIntoView({ behavior: "smooth" });
+        }, 80);
+      }
+    }
+
+    function renderDmMessages() {
+      const box = document.getElementById("dmMessagesBox");
+      box.innerHTML = state.dmMessages
+        .map(
+          (m) => `
+          <div class="flex ${m.sender === "me" ? "justify-end" : "justify-start"}">
+            <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
+              m.sender === "me" ? "insta-gradient text-white font-medium" : "bg-slate-100 text-slate-800"
+            }">${m.text}</div>
+          </div>
+        `
+        )
+        .join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function openFollowListModal(type) {
+      document.getElementById("followModalTitle").textContent = type === "followers" ? "Followers (1,248)" : "Following (184)";
+      const sampleUsers = [
+        { name: "Anjali Sharma", handle: "@anjali_bsc_ruhs", badge: "Sem 1" },
+        { name: "Rohit Meena", handle: "@rohit_nursing_jaipur", badge: "Pro" },
+        { name: "Priya Rathore", handle: "@priya_ruhs_pro", badge: "Mentor" },
+        { name: "Kavita Choudhary", handle: "@kavita_sms_nurse", badge: "Sem 1" }
+      ];
+      document.getElementById("followListMount").innerHTML = sampleUsers
+        .map(
+          (u) => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${u.name}</p>
+              <p class="text-[10px] text-slate-500">${u.handle}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">${u.badge}</span>
+          </div>
+        `
+        )
+        .join("");
+      document.getElementById("followModal").classList.remove("hidden");
+    }
+
+    // Bind UI Listeners
+    document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("headerProBtn").onclick = () => switchTab("profile", true);
+    document.getElementById("headerAdminBtn").onclick = () => {
+      switchTab("profile");
+      document.getElementById("adminPanelCard").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("langToggleBtn").onclick = () => {
+      state.lang = state.lang === "en" ? "hi" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (i18n[state.lang][key]) el.textContent = i18n[state.lang][key];
+      });
+      renderQuestions();
+      showToast(state.lang === "hi" ? "🌐 हिंदी भाषा सक्रिय" : "🌐 English Language Active");
+    };
+
+    document.getElementById("googleAuthBtn").onclick = handleGoogleAuthClick;
+
+    document.getElementById("subjectSelect").onchange = (e) => {
+      state.selectedSubject = e.target.value;
+      state.currentTopic = subjectTopics[state.selectedSubject][0];
+      document.getElementById("topicSearchInput").value = state.currentTopic;
+      renderQuickChips();
+      renderQuestions();
+    };
+
+    document.getElementById("generateQuestionsBtn").onclick = () => {
+      const val = document.getElementById("topicSearchInput").value.trim();
+      if (val) state.currentTopic = val;
+      renderQuickChips();
+      renderQuestions();
+      showToast(`Generated RUHS questions for "${state.currentTopic}"`);
+    };
+
+    document.querySelectorAll(".qtype-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.selectedQType = btn.dataset.qtype;
+        document.querySelectorAll(".qtype-btn").forEach((b) => {
+          const active = b.dataset.qtype === state.selectedQType;
+          b.className = active
+            ? "qtype-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition"
+            : "qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition";
+        });
+        renderQuestions();
+      };
+    });
+
+    document.getElementById("replayPartBtn").onclick = () => {
+      if (lastSpokenPart) speakText(lastSpokenPart);
+      else showToast("Tap any diagram part button below first.");
+    };
+    document.getElementById("stopSpeechBtn").onclick = () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    };
+
+    document.getElementById("playPodcastBtn").onclick = () => {
+      speakText(`${activePodcast.title}. ${activePodcast.summary}`);
+    };
+    document.getElementById("pausePodcastBtn").onclick = () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    };
+
+    document.getElementById("followToggleBtn").onclick = () => {
+      state.following = !state.following;
+      const btn = document.getElementById("followToggleBtn");
+      state.followersCount += state.following ? 1 : -1;
+      document.getElementById("followersCountEl").textContent = state.followersCount.toLocaleString();
+      btn.textContent = state.following ? "Following ✓" : "+ Follow";
+      btn.className = state.following
+        ? "py-2 rounded-xl bg-slate-200 text-slate-900 font-extrabold text-xs transition"
+        : "py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm transition";
+    };
+
+    document.getElementById("statFollowersBtn").onclick = () => openFollowListModal("followers");
+    document.getElementById("statFollowingBtn").onclick = () => openFollowListModal("following");
+    document.getElementById("closeFollowModalBtn").onclick = () => document.getElementById("followModal").classList.add("hidden");
+
+    document.getElementById("openDmBtn").onclick = () => {
+      renderDmMessages();
+      document.getElementById("dmModal").classList.remove("hidden");
+    };
+    document.getElementById("closeDmModalBtn").onclick = () => document.getElementById("dmModal").classList.add("hidden");
+    document.getElementById("sendDmBtn").onclick = () => {
+      const inp = document.getElementById("dmInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.dmMessages.push({ sender: "me", text: txt });
+      inp.value = "";
+      renderDmMessages();
+      setTimeout(() => {
+        state.dmMessages.push({
+          sender: "admin",
+          text: "Thank you! Your message has been received by RUHS Nursing Pro Admin. For UTR activation, make sure your 12-digit UTR is submitted on the Profile screen."
+        });
+        renderDmMessages();
+      }, 600);
+    };
+
+    document.getElementById("closeStoryModalBtn").onclick = () => {
+      document.getElementById("storyModal").classList.add("hidden");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    };
+
+    document.querySelectorAll(".plan-card-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.selectedPlan = {
+          name: btn.dataset.plan,
+          amount: Number(btn.dataset.amount),
+          days: Number(btn.dataset.days)
+        };
+        document.querySelectorAll(".plan-card-btn").forEach((c) => {
+          const sel = c === btn;
+          c.className = sel
+            ? "plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition"
+            : "plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center relative transition";
+        });
+        document.getElementById("selectedPlanLabel").textContent =
+          `Selected: ${state.selectedPlan.name} Plan — ₹${state.selectedPlan.amount}`;
+      };
+    });
+
+    document.getElementById("submitUtrBtn").onclick = handleUtrSubmit;
+
+    // Admin Broadcast Live Story
+    document.getElementById("adminPostStoryBtn").onclick = async () => {
+      if (!state.isAdmin) return;
+      const title = document.getElementById("adminStoryTitle").value.trim();
+      const text = document.getElementById("adminStoryBody").value.trim();
+      if (!title || !text) {
+        showToast("Enter both Story Title & Notice text.");
+        return;
+      }
+      const storyObj = { title, text, author: "RUHS Admin", time: "Just now" };
+      if (db) {
+        await addDoc(collection(db, "stories"), { ...storyObj, createdAt: serverTimestamp() });
       } else {
-        bootApp();
+        state.stories.unshift(storyObj);
+        renderStories();
       }
-    })();
+      document.getElementById("adminStoryTitle").value = "";
+      document.getElementById("adminStoryBody").value = "";
+      showToast("📢 Live Story published to all students!");
+    };
+
+    // Admin Firebase Config Setup Modal
+    document.getElementById("openFirebaseSetupBtn").onclick = () => {
+      document.getElementById("firebaseModal").classList.remove("hidden");
+    };
+    document.getElementById("closeFirebaseModalBtn").onclick = () => {
+      document.getElementById("firebaseModal").classList.add("hidden");
+    };
+    document.getElementById("saveFirebaseConfigBtn").onclick = () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("firebaseConfigJsonInput").value.trim());
+        if (!parsed.apiKey || !parsed.projectId) throw new Error("Missing apiKey or projectId");
+        localStorage.setItem("ruhs_fb_config", JSON.stringify(parsed));
+        showToast("✅ Firebase Config saved! Reloading...");
+        setTimeout(() => location.reload(), 900);
+      } catch (e) {
+        showToast("❌ Invalid JSON config: " + e.message);
+      }
+    };
+
+    /* =====================================================================
+       10. INITIAL BOOT & AUTH STATE LISTENER
+       ===================================================================== */
+    renderStories();
+    renderHighlights();
+    renderQuickChips();
+    renderQuestions();
+    renderDiagramsTab();
+    renderPodcastList();
+
+    if (auth) {
+      getRedirectResult(auth).catch(() => {});
+      onAuthStateChanged(auth, (fbUser) => {
+        if (fbUser) {
+          state.user = { uid: fbUser.uid, email: fbUser.email, displayName: fbUser.displayName };
+        }
+        syncUserRoleUI();
+        initRealtimeListeners();
+      });
+    } else {
+      const savedDemo = localStorage.getItem("ruhs_demo_user");
+      if (savedDemo) {
+        try { state.user = JSON.parse(savedDemo); } catch (e) {}
+      }
+      syncUserRoleUI();
+      initRealtimeListeners();
+    }
   </script>
 </body>
 </html>
