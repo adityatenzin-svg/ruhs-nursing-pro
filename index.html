@@ -87,22 +87,22 @@
       </div>
     </header>
 
-    <!-- Verified Auth Banner -->
+    <!-- Real Google OAuth Strip -->
     <div id="authStrip" class="bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 border-b border-pink-100 px-3.5 py-2 flex items-center justify-between gap-2">
       <div class="min-w-0">
-        <p id="authStatusLine" class="text-xs font-semibold text-slate-800 truncate">Sign in with your Gmail to sync Pro &amp; Notes</p>
-        <p id="authRoleLine" class="text-[10px] text-slate-500 truncate">Verified Google Account Required</p>
+        <p id="authStatusLine" class="text-xs font-semibold text-slate-800 truncate">Sign in with real Google OAuth</p>
+        <p id="authRoleLine" class="text-[10px] text-slate-500 truncate">Fake Gmail blocked • Real Google Account Only</p>
       </div>
       <button id="googleAuthBtn" class="px-3 py-1.5 rounded-full bg-white border border-slate-300 shadow-sm text-xs font-bold text-slate-800 flex items-center gap-1.5 shrink-0 active:scale-95 transition">
         <span class="text-sm font-black text-rose-600">G</span>
-        <span id="googleAuthBtnText">Google Login</span>
+        <span id="googleAuthBtnText">Google Sign-In</span>
       </button>
     </div>
 
     <!-- Main Scrollable Viewport -->
     <main class="flex-1 pb-24 overflow-y-auto">
 
-      <!-- ==================== TAB 1: HOME (ALL-IN-ONE TOPIC SEARCH: DIAGRAMS + NOTES + QUESTIONS + USER SEARCH) ==================== -->
+      <!-- ==================== TAB 1: HOME (TOPIC SEARCH + REAL REGISTERED USERS) ==================== -->
       <section id="tab-home" class="tab-view space-y-3.5">
         <!-- 1. UPPER SEARCH BAR: ALL-IN-ONE TOPIC SEARCH -->
         <div class="bg-white border-b border-slate-200 px-3.5 pt-3 pb-3 shadow-xs space-y-2">
@@ -140,10 +140,9 @@
               </select>
             </div>
 
-            <!-- Unified Filter Pills: All-in-One / Diagrams / Notes / MCQ / 5M / 15M -->
             <div class="flex gap-1.5 overflow-x-auto no-scrollbar bg-slate-100 p-1 rounded-xl">
               <button data-qtype="all" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition">✨ All (Diagrams+Notes+Qs)</button>
-              <button data-qtype="diagrams" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">🫀 Diagrams (3–4)</button>
+              <button data-qtype="diagrams" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">🫀 Diagrams (Textbook)</button>
               <button data-qtype="notes" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">📚 Full Notes</button>
               <button data-qtype="mcq" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">MCQ (1M)</button>
               <button data-qtype="short" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Short (5M)</button>
@@ -151,21 +150,21 @@
             </div>
           </div>
 
-          <!-- ALL-IN-ONE RESULTS CONTAINER (MULTIPLE DIAGRAMS + NOTES + QUESTIONS) -->
+          <!-- ALL-IN-ONE RESULTS CONTAINER -->
           <div id="allInOneTopicContainer" class="space-y-3.5"></div>
 
-          <!-- 2. DOWN SIDE SEARCH BAR: @USERNAME / STUDENT DIRECTORY + 1-ON-1 DM -->
+          <!-- 2. DOWN SIDE SEARCH BAR: REAL REGISTERED STUDENTS ONLY (NO FAKE ACCOUNTS) -->
           <div id="homeStudentDirectoryCard" class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">👥 2. Student Profile Search</span>
-                <h3 class="font-extrabold text-sm text-slate-900">Find by @username &amp; Direct Message</h3>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">👥 2. Verified Student Directory</span>
+                <h3 class="font-extrabold text-sm text-slate-900">Search Real Registered Students</h3>
               </div>
-              <span id="homeDirectoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">6 Online</span>
+              <span id="homeDirectoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">0 Verified</span>
             </div>
 
             <div class="relative">
-              <input id="homeUserSearchInput" type="search" placeholder="Search @username or name (e.g. @anjali, Rohit)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
+              <input id="homeUserSearchInput" type="search" placeholder="Search registered @username or student name..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
               <button id="clearHomeUserSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
             </div>
 
@@ -174,13 +173,13 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: VOICE ANATOMY DIAGRAMS ==================== -->
+      <!-- ==================== TAB 2: TEXTBOOK ANATOMY DIAGRAMS ATLAS ==================== -->
       <section id="tab-diagrams" class="tab-view hidden px-3.5 pt-3.5 space-y-3.5">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-extrabold text-base text-slate-900">Voice Anatomy Atlas (All Diagrams)</h2>
-              <p class="text-xs text-slate-500">Tap any diagram view or labeled part for Hindi + English voice</p>
+              <h2 class="font-extrabold text-base text-slate-900">Textbook Anatomy Atlas</h2>
+              <p class="text-xs text-slate-500">Detailed labeled medical diagrams with Hindi + English voice</p>
             </div>
             <button id="stopSpeechBtn" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold border border-rose-200">
               🔇 Stop
@@ -224,24 +223,24 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: PROFILE + USERNAME SEARCH + 1-ON-1 DM + ADMIN ==================== -->
+      <!-- ==================== TAB 4: REAL PROFILE + UPI APP SELECTOR + ADMIN ==================== -->
       <section id="tab-profile" class="tab-view hidden px-3.5 pt-3.5 space-y-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="flex items-center gap-4">
             <div class="insta-ring rounded-full shrink-0">
-              <img src="icon.png" alt="Profile" onerror="this.src='https://placehold.co/120x120/dc2743/ffffff?text=RUHS'" class="w-16 h-16 rounded-full object-cover bg-white border-2 border-white" />
+              <img id="profileAvatarImg" src="icon.png" alt="Profile" onerror="this.src='https://placehold.co/120x120/dc2743/ffffff?text=RUHS'" class="w-16 h-16 rounded-full object-cover bg-white border-2 border-white" />
             </div>
             <div class="flex-1 grid grid-cols-3 text-center">
               <div class="py-1">
-                <span class="block font-extrabold text-sm text-slate-900">48</span>
-                <span class="block text-[11px] text-slate-500">Posts</span>
+                <span id="postsCountEl" class="block font-extrabold text-sm text-slate-900">0</span>
+                <span class="block text-[11px] text-slate-500">Notices</span>
               </div>
               <button id="statFollowersBtn" class="py-1 active:opacity-70">
-                <span id="followersCountEl" class="block font-extrabold text-sm text-slate-900">1,248</span>
-                <span class="block text-[11px] text-slate-500">Followers</span>
+                <span id="followersCountEl" class="block font-extrabold text-sm text-slate-900">0</span>
+                <span class="block text-[11px] text-slate-500">Real Followers</span>
               </button>
               <button id="statFollowingBtn" class="py-1 active:opacity-70">
-                <span class="block font-extrabold text-sm text-slate-900">184</span>
+                <span id="followingCountEl" class="block font-extrabold text-sm text-slate-900">0</span>
                 <span class="block text-[11px] text-slate-500">Following</span>
               </button>
             </div>
@@ -251,19 +250,19 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <h2 id="profileDisplayName" class="font-extrabold text-sm text-slate-900">RUHS Nursing Pro</h2>
               <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-bold">✓</span>
-              <span id="profileRoleBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Student</span>
+              <span id="profileRoleBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Guest</span>
             </div>
             <p id="profileHandleText" class="text-[11px] font-bold text-slate-500">@ruhs_nursing_pro</p>
-            <p id="profileEmailText" class="text-[11px] font-medium text-rose-600">Not signed in yet</p>
+            <p id="profileEmailText" class="text-[11px] font-medium text-rose-600">Sign in with real Google OAuth to verify</p>
             <p class="text-xs text-slate-600 leading-snug pt-0.5">
               🎓 RUHS B.Sc. Nursing 1st Semester Official Hub<br />
-              📚 Multi-View Diagrams • Bilingual Notes • 15M Blueprints
+              📚 Detailed Medical Diagrams • Bilingual Notes • 15M Blueprints
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-2 mt-3.5">
             <button id="followToggleBtn" class="py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm active:scale-95 transition">
-              + Follow
+              + Follow Hub
             </button>
             <button id="openAdminDmBtn" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-200 active:scale-95 transition">
               💬 Message Admin
@@ -284,12 +283,12 @@
               <h3 class="font-extrabold text-base text-slate-900 mt-1">👑 Admin Control Dashboard</h3>
             </div>
             <button id="openFirebaseSetupBtn" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] font-bold text-amber-900 shadow-sm">
-              ⚙️ Firebase Keys
+              ⚙️ Gemini, Firebase &amp; UPI
             </button>
           </div>
 
           <p class="text-xs text-slate-700">
-            Owner Admin access active. Approve student UTRs below to unlock their Pro subscription instantly.
+            Fake accounts removed. Only real Google OAuth verified students appear in the directory &amp; follower list.
           </p>
 
           <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-2">
@@ -310,73 +309,116 @@
           </div>
         </div>
 
-        <!-- Subscription Status & PhonePe QR Payment Card -->
+        <!-- ==================== PRO SUBSCRIPTION: PLAN SELECT -> UPI APP CHOICE (PHONEPE / PAYTM / GOOGLE PAY) ==================== -->
         <div id="proPaySection" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="font-extrabold text-base text-slate-900">👑 Pro &amp; PhonePe QR Pay</h3>
-              <p class="text-xs text-slate-500">Unlock all 15M Notes, Multi-Diagrams &amp; Podcasts</p>
+              <h3 class="font-extrabold text-base text-slate-900">👑 Upgrade to Pro</h3>
+              <p class="text-xs text-slate-500">Step 1: Choose Plan • Step 2: Tap PhonePe, Paytm or Google Pay</p>
             </div>
             <span id="subscriptionStatusBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Free</span>
           </div>
 
-          <div id="planCardsGrid" class="grid grid-cols-3 gap-2">
-            <button data-plan="1 Month" data-amount="199" data-days="30" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
-              <span class="block text-[11px] font-bold text-slate-600">1 Month</span>
-              <span class="block text-base font-black text-slate-900 mt-0.5">₹199</span>
-              <span class="block text-[10px] text-slate-400">30 Days</span>
-            </button>
-            <button data-plan="2 Months" data-amount="259" data-days="60" class="plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition">
-              <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full insta-gradient text-white text-[9px] font-extrabold">POPULAR</span>
-              <span class="block text-[11px] font-bold text-rose-700">2 Months</span>
-              <span class="block text-base font-black text-slate-900 mt-0.5">₹259</span>
-              <span class="block text-[10px] text-slate-500">60 Days</span>
-            </button>
-            <button data-plan="4 Months" data-amount="399" data-days="120" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
-              <span class="block text-[11px] font-bold text-slate-600">4 Months</span>
-              <span class="block text-base font-black text-slate-900 mt-0.5">₹399</span>
-              <span class="block text-[10px] text-slate-400">120 Days</span>
-            </button>
+          <!-- STEP 1: PLAN SELECTOR -->
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-2">Step 1 • Select Pro Plan</p>
+            <div id="planCardsGrid" class="grid grid-cols-3 gap-2">
+              <button data-plan="1 Month" data-amount="199" data-days="30" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
+                <span class="block text-[11px] font-bold text-slate-600">1 Month</span>
+                <span class="block text-base font-black text-slate-900 mt-0.5">₹199</span>
+                <span class="block text-[10px] text-slate-400">30 Days</span>
+              </button>
+              <button data-plan="2 Months" data-amount="259" data-days="60" class="plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition">
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full insta-gradient text-white text-[9px] font-extrabold">POPULAR</span>
+                <span class="block text-[11px] font-bold text-rose-700">2 Months</span>
+                <span class="block text-base font-black text-slate-900 mt-0.5">₹259</span>
+                <span class="block text-[10px] text-slate-500">60 Days</span>
+              </button>
+              <button data-plan="4 Months" data-amount="399" data-days="120" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
+                <span class="block text-[11px] font-bold text-slate-600">4 Months</span>
+                <span class="block text-base font-black text-slate-900 mt-0.5">₹399</span>
+                <span class="block text-[10px] text-slate-400">120 Days</span>
+              </button>
+            </div>
           </div>
 
-          <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/40 overflow-hidden">
-            <div class="phonepe-purple text-white px-3.5 py-2 flex items-center justify-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-white text-[#5f259f] font-black text-xs flex items-center justify-center">पे</span>
-              <span class="font-extrabold text-xs tracking-wide">PhonePe • ACCEPTED HERE</span>
+          <!-- STEP 2: DIRECT UPI APP BUTTONS (PHONEPE / PAYTM / GOOGLE PAY) WITH PRE-FILLED AMOUNT -->
+          <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/60 to-white p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-900">Step 2 • Pay Instantly via UPI App</p>
+              <span id="selectedPlanBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">₹259 Selected</span>
             </div>
-            <div class="p-4 flex flex-col items-center text-center space-y-2">
-              <p class="text-xs font-bold text-slate-700">Scan &amp; Pay Using Any UPI / PhonePe App</p>
-              <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200">
-                <img src="qr.jpg" alt="PhonePe Payment QR" onerror="this.src='https://placehold.co/220x220/5f259f/ffffff?text=Upload+qr.jpg'" class="w-48 h-48 object-contain rounded-xl" />
+
+            <p class="text-[11px] text-slate-600">
+              Tap your app below—exact amount (<strong id="upiAmountInlineText">₹259</strong>) will open pre-filled automatically:
+            </p>
+
+            <div class="grid grid-cols-3 gap-2">
+              <!-- PhonePe Direct Intent -->
+              <button data-upiapp="phonepe" class="upi-direct-btn rounded-2xl border-2 border-purple-200 bg-white hover:bg-purple-50 p-2.5 flex flex-col items-center justify-center gap-1 shadow-xs active:scale-95 transition">
+                <span class="w-9 h-9 rounded-full phonepe-purple text-white font-black text-sm flex items-center justify-center shadow-xs">पे</span>
+                <span class="text-[11px] font-extrabold text-purple-950">PhonePe</span>
+                <span id="btnAmtPhonepe" class="text-[10px] font-black text-purple-700">Pay ₹259</span>
+              </button>
+
+              <!-- Paytm Direct Intent -->
+              <button data-upiapp="paytm" class="upi-direct-btn rounded-2xl border-2 border-sky-200 bg-white hover:bg-sky-50 p-2.5 flex flex-col items-center justify-center gap-1 shadow-xs active:scale-95 transition">
+                <span class="w-9 h-9 rounded-full bg-[#00baf2] text-white font-black text-[10px] flex items-center justify-center shadow-xs">Paytm</span>
+                <span class="text-[11px] font-extrabold text-sky-950">Paytm</span>
+                <span id="btnAmtPaytm" class="text-[10px] font-black text-sky-700">Pay ₹259</span>
+              </button>
+
+              <!-- Google Pay Direct Intent -->
+              <button data-upiapp="gpay" class="upi-direct-btn rounded-2xl border-2 border-emerald-200 bg-white hover:bg-emerald-50 p-2.5 flex flex-col items-center justify-center gap-1 shadow-xs active:scale-95 transition">
+                <span class="w-9 h-9 rounded-full bg-white border border-slate-200 text-emerald-700 font-black text-xs flex items-center justify-center shadow-xs">GPay</span>
+                <span class="text-[11px] font-extrabold text-emerald-950">Google Pay</span>
+                <span id="btnAmtGpay" class="text-[10px] font-black text-emerald-700">Pay ₹259</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Optional QR Scanner (Hidden by default so scanner doesn't show directly!) -->
+            <div class="pt-1 border-t border-slate-200/80 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500">Paying from another phone?</span>
+              <button id="toggleQrDrawerBtn" class="text-[11px] font-extrabold text-purple-700 underline">
+                Show QR Code (₹259)
+              </button>
+            </div>
+
+            <div id="qrScannerDrawer" class="hidden pt-2 flex flex-col items-center text-center space-y-2 bg-purple-50/50 rounded-xl p-3 border border-purple-200">
+              <div class="phonepe-purple text-white px-3 py-1 rounded-full text-[10px] font-extrabold">
+                Scan QR &amp; Pay <span id="qrExactAmountLabel">₹259</span> (<span id="qrPlanNameLabel">2 Months</span>)
               </div>
-              <p id="selectedPlanLabel" class="text-xs font-extrabold text-purple-900">Selected: 2 Months Plan — ₹259</p>
+              <div class="bg-white p-2 rounded-xl shadow-xs border border-slate-200">
+                <img src="qr.jpg" alt="UPI QR" onerror="this.src='https://placehold.co/200x200/5f259f/ffffff?text=Upload+qr.jpg'" class="w-44 h-44 object-contain rounded-lg" />
+              </div>
             </div>
           </div>
 
+          <!-- STEP 3: SUBMIT 12-DIGIT UTR -->
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
-            <p class="text-xs font-extrabold text-slate-800">Submit 12-Digit UTR After Payment</p>
-            <input id="utrStudentName" type="text" placeholder="Your Full Name (e.g., Rahul Sharma)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-purple-600" />
+            <p class="text-xs font-extrabold text-slate-800">Step 3 • Enter 12-Digit UTR After Payment</p>
+            <input id="utrStudentName" type="text" placeholder="Your Full Name" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-purple-600" />
             <input id="utrNumberInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-Digit UTR / Ref No." class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-mono font-bold tracking-wider focus:outline-none focus:border-purple-600" />
             <button id="submitUtrBtn" class="w-full py-2.5 rounded-xl phonepe-purple text-white font-extrabold text-xs shadow active:scale-95 transition">
-              Verify Payment &amp; Request Pro Access
+              Verify ₹259 Payment &amp; Unlock Pro
             </button>
           </div>
 
           <div id="studentUtrHistory" class="space-y-2"></div>
         </div>
 
-        <!-- Student Directory in Profile Tab -->
+        <!-- Real Verified Student Directory in Profile Tab -->
         <div id="studentDirectorySection" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="font-extrabold text-base text-slate-900">👥 Find Students &amp; Message</h3>
-              <p class="text-xs text-slate-500">Search by @username or name to chat 1-on-1</p>
+              <h3 class="font-extrabold text-base text-slate-900">👥 Verified Students Directory</h3>
+              <p class="text-xs text-slate-500">Only real Google-signed students appear here</p>
             </div>
-            <span id="directoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">6 Online</span>
+            <span id="directoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">0 Verified</span>
           </div>
 
           <div class="relative">
-            <input id="userSearchInput" type="search" placeholder="Search @username or student name (e.g. @anjali, Rohit)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
+            <input id="userSearchInput" type="search" placeholder="Search registered @username or student name..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
             <button id="clearUserSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
           </div>
 
@@ -411,27 +453,24 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL 1: GOOGLE LOGIN / PROFILE SETUP (GENERIC PLACEHOLDERS) ==================== -->
+  <!-- ==================== MODAL 1: REAL GOOGLE OAUTH SIGN-IN ONLY ==================== -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base text-slate-900">Sign In with Gmail</h3>
+        <h3 class="font-extrabold text-base text-slate-900">🔐 Verified Google Sign-In</h3>
         <button id="closeAuthModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
       </div>
-      <p class="text-xs text-slate-600">Enter your Gmail address &amp; full name to create your verified student profile and sync notes.</p>
-      <div class="space-y-2.5">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
-          <input id="loginNameInput" type="text" placeholder="Enter your full name (e.g., Rahul Sharma)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Gmail Address</label>
-          <input id="loginEmailInput" type="email" placeholder="Enter your Gmail (e.g., student@gmail.com)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
-        </div>
+      <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+        <p class="font-extrabold">🛡️ Anti-Fake Account Protection Active</p>
+        <p class="text-[11px]">Manual typing of fake emails is disabled. Sign in with your real Google account popup so only genuine students can join, follow, and chat.</p>
       </div>
-      <button id="confirmLoginBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white font-extrabold text-xs shadow">
-        Continue with Gmail
+      <button id="realGooglePopupBtn" class="w-full py-3 rounded-xl bg-white border-2 border-slate-300 hover:border-rose-500 text-slate-900 font-extrabold text-xs shadow-sm flex items-center justify-center gap-2 active:scale-95 transition">
+        <span class="text-base font-black text-rose-600">G</span>
+        <span>Continue with Google Account</span>
       </button>
+      <p id="oauthConfigHint" class="text-[10px] text-slate-500 text-center">
+        Uses official Firebase Google Authentication (OAuth 2.0).
+      </p>
     </div>
   </div>
 
@@ -471,9 +510,9 @@
       </div>
 
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-botq="How to unlock Pro?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 text-[10px] font-bold">👑 How to unlock Pro?</button>
+        <button data-botq="How to pay with PhonePe, Paytm or GPay?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 text-[10px] font-bold">💳 PhonePe / Paytm / GPay</button>
         <button data-botq="Heart 15M important points" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">❤️ Heart 15M Notes</button>
-        <button data-botq="How to message students?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">💬 Message Students</button>
+        <button data-botq="How does Google login work?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">🔐 Real Google Login</button>
         <button data-botq="RUHS Sem 1 Exam Pattern" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">📋 Exam Pattern</button>
       </div>
 
@@ -505,16 +544,27 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: FIREBASE KEYS SETUP (ADMIN) ==================== -->
+  <!-- ==================== MODAL 5: FIREBASE OAUTH & MERCHANT UPI ID CONFIG ==================== -->
   <div id="firebaseModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-sm text-slate-900">⚙️ Firebase Live Sync Config</h3>
+        <h3 class="font-extrabold text-sm text-slate-900">⚙️ Gemini AI, Firebase &amp; UPI</h3>
         <button id="closeFirebaseModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
       </div>
-      <p class="text-[11px] text-slate-600">Paste your Firebase Web Config JSON to enable real-time cross-device UTR approvals and student DMs.</p>
-      <textarea id="firebaseConfigJson" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl border border-slate-300 p-2.5 text-[11px] font-mono"></textarea>
-      <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs">Save &amp; Reload</button>
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-bold text-slate-700">Gemini API Key (For Any Topic Notes + Diagrams + Qs)</label>
+        <input id="geminiApiKeyInput" type="password" placeholder="Paste your Gemini API Key (AIzaSy...)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold" />
+        <p class="text-[10px] text-slate-500">Get key from Google AI Studio. Any topic searched will fetch live Gemini notes, MCQ/5M/15M &amp; diagrams!</p>
+      </div>
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-bold text-slate-700">Your Merchant / Receiver UPI ID (for PhonePe/Paytm/GPay)</label>
+        <input id="merchantUpiInput" type="text" placeholder="e.g., yournumber@ybl or name@okicici" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold" />
+      </div>
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-bold text-slate-700">Firebase Web Config JSON (for Real Google Sign-In)</label>
+        <textarea id="firebaseConfigJson" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl border border-slate-300 p-2.5 text-[11px] font-mono"></textarea>
+      </div>
+      <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs">Save Settings &amp; Reload</button>
     </div>
   </div>
 
@@ -522,8 +572,12 @@
   <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl max-w-[90%] text-center"></div>
 
   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
     /* ==========================================================================
-       1. OWNER ADMIN SECURITY & APP STATE (LOCKED TO adityatenzin@gmail.com)
+       1. OWNER ADMIN SECURITY & REAL GOOGLE OAUTH SETUP
        ========================================================================== */
     const ADMIN_EMAIL = "adityatenzin@gmail.com";
 
@@ -539,18 +593,28 @@
       return "@" + (base || "ruhs_student");
     }
 
-    const defaultStudents = [
-      { id: "admin_hub", name: "RUHS Official Admin", handle: "@ruhs_admin", email: "adityatenzin@gmail.com", role: "👑 Admin", college: "RUHS Nursing Pro Hub" },
-      { id: "stu_anjali", name: "Anjali Sharma", handle: "@anjali_bsc_ruhs", email: "anjali.ruhs@gmail.com", role: "Pro", college: "SMS Nursing College, Jaipur" },
-      { id: "stu_rohit", name: "Rohit Meena", handle: "@rohit_nursing_jpr", email: "rohit.meena@gmail.com", role: "Sem 1", college: "RUHS College of Nursing" },
-      { id: "stu_priya", name: "Priya Rathore", handle: "@priya_ruhs_pro", email: "priya.rathore@gmail.com", role: "Mentor", college: "Bijarnia Nursing College" },
-      { id: "stu_kavita", name: "Kavita Choudhary", handle: "@kavita_sms_nurse", email: "kavita.c@gmail.com", role: "Sem 1", college: "Govt. Nursing College, Sikar" },
-      { id: "stu_vikram", name: "Vikram Singh", handle: "@vikram_anatomy_pro", email: "vikram.s@gmail.com", role: "Pro", college: "JLN Nursing College, Ajmer" }
-    ];
+    localStorage.removeItem("ruhs_fake_students");
+
+    let fbAuth = null;
+    let fbDb = null;
+    let fbProvider = null;
+
+    const savedFbConfig = JSON.parse(localStorage.getItem("ruhs_fb_config") || "null");
+    if (savedFbConfig && savedFbConfig.apiKey) {
+      try {
+        const app = initializeApp(savedFbConfig);
+        fbAuth = getAuth(app);
+        fbDb = getFirestore(app);
+        fbProvider = new GoogleAuthProvider();
+        fbProvider.setCustomParameters({ prompt: "select_account" });
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
 
     const state = {
       lang: "en",
-      user: JSON.parse(localStorage.getItem("ruhs_user") || "null"),
+      user: null,
       isAdmin: false,
       isPro: false,
       proDaysLeft: 0,
@@ -558,24 +622,28 @@
       currentTopic: "Heart",
       selectedQType: "all",
       selectedPlan: { name: "2 Months", amount: 259, days: 60 },
-      following: false,
-      followersCount: 1248,
-      activeDmPeer: defaultStudents[0],
+      merchantUpi: localStorage.getItem("ruhs_merchant_upi") || "ruhspro@ybl",
+      geminiApiKey: localStorage.getItem("ruhs_gemini_api_key") || "",
+      geminiTopicCache: JSON.parse(localStorage.getItem("ruhs_gemini_topic_cache") || "{}"),
+      loadingTopic: false,
+      verifiedStudents: JSON.parse(localStorage.getItem("ruhs_real_verified_users") || "[]"),
+      realFollowers: JSON.parse(localStorage.getItem("ruhs_real_followers") || "[]"),
+      activeDmPeer: null,
       dmThreads: JSON.parse(localStorage.getItem("ruhs_dm_threads") || "{}"),
       paymentRequests: JSON.parse(localStorage.getItem("ruhs_payment_requests") || "[]"),
       stories: JSON.parse(localStorage.getItem("ruhs_stories") || JSON.stringify([
-        { title: "RUHS Sem 1 Blueprint", author: "RUHS Nursing Pro", text: "Search any topic like Heart, Nephron, Cell, Lungs, Brain, Stomach or Maslow to get 3–4 diagrams + full notes + 15M questions together!" },
-        { title: "Anatomy Viva Tips", author: "RUHS Nursing Pro", text: "Always draw 2–3 neat labeled diagrams in Anatomy & Physiology 15M long answers to score 75%+ marks." },
-        { title: "Pro Offer ₹199", author: "Official Notice", text: "Unlock all 15-mark solved blueprints, multi-view diagrams, and revision podcasts starting at ₹199." }
+        { title: "RUHS Sem 1 Blueprint", author: "RUHS Nursing Pro", text: "Search any topic like Heart, Nephron, Cell, Lungs, Brain, Stomach or Maslow to get detailed textbook diagrams + full notes + 15M questions!" },
+        { title: "Anatomy Exam Tip", author: "RUHS Nursing Pro", text: "Draw neat anatomical diagrams with clear pointer lines and labels in 5M and 15M answers to score 75%+ marks." },
+        { title: "Pro Offer ₹199", author: "Official Notice", text: "Unlock all 15-mark solved blueprints, textbook diagrams, and revision podcasts starting at ₹199." }
       ])),
       highlights: [
-        { icon: "🦴", title: "Anatomy", text: "Key 15M topics: Heart (4 diagrams), Lungs & Pleura, Stomach, Kidney & Nephron, Brain & Cranial Nerves." },
+        { icon: "🦴", title: "Anatomy", text: "Key 15M topics: Heart (4 textbook diagrams), Lungs & Pleura, Stomach, Kidney & Nephron, Brain & Cranial Nerves." },
         { icon: "❤️", title: "Physio", text: "Key 15M topics: Cardiac Cycle (0.8s), Blood Coagulation, Urine Formation, Mechanism of Respiration." },
         { icon: "🌍", title: "Socio", text: "Key 15M topics: Socialization agencies, Types of Family & Marriage, Culture & Health, Social Stratification." },
         { icon: "🧠", title: "Psych", text: "Key 15M topics: Maslow's Hierarchy of Needs, Stress & Adaptation, Defense Mechanisms, Learning & Memory." }
       ],
       botHistory: [
-        { sender: "bot", text: "Namaste! Main RUHS Nursing Pro Assistant hoon 🤖. Upar search bar mein kisi bhi topic (jaise Heart, Nephron, Cell, Lungs, Brain) ka naam likhein—ek hi jagah 3–4 diagrams, full notes aur exam questions khul jayenge!" }
+        { sender: "bot", text: "Namaste! Main RUHS Nursing Pro Assistant hoon 🤖. Yahan sirf real Google verified students hi join kar sakte hain—koi fake account nahi hai. Pro unlock karne ke liye plan select karke seedha PhonePe, Paytm ya Google Pay par tap karein!" }
       ]
     };
 
@@ -588,7 +656,7 @@
       box.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3000);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
     }
 
     function speakText(text) {
@@ -604,7 +672,7 @@
     }
 
     /* ==========================================================================
-       3. RICH MULTI-DIAGRAM + NOTES + QUESTIONS KNOWLEDGE BASE (SAFE \n STRINGS)
+       3. DETAILED TEXTBOOK-STYLE ANATOMICAL DIAGRAMS + NOTES + QUESTIONS
        ========================================================================== */
     const topicKnowledgeBase = {
       heart: {
@@ -618,59 +686,110 @@
         ],
         diagrams: [
           {
-            label: "Diagram 1 of 4: Internal 4 Chambers & Valves",
-            voice: "Internal structure of Human Heart showing Right Atrium, Left Atrium, Right Ventricle, Left Ventricle, Interventricular Septum, Tricuspid and Mitral valves.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <path d="M130 172 C62 132 45 70 88 45 C110 33 130 52 130 66 C130 52 150 33 172 45 C215 70 198 132 130 172 Z" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
-              <line x1="130" y1="64" x2="130" y2="168" stroke="#be123c" stroke-width="3"/>
-              <line x1="68" y1="102" x2="192" y2="102" stroke="#be123c" stroke-width="2.5" stroke-dasharray="5 3"/>
-              <text x="82" y="84" font-size="10" font-weight="bold" fill="#881337">Right Atrium</text>
-              <text x="142" y="84" font-size="10" font-weight="bold" fill="#881337">Left Atrium</text>
-              <text x="80" y="132" font-size="10" font-weight="bold" fill="#881337">Right Ventricle</text>
-              <text x="138" y="132" font-size="10" font-weight="bold" fill="#881337">Left Ventricle</text>
-              <text x="92" y="184" font-size="9" font-weight="bold" fill="#475569">4 Chambers &amp; Septum</text>
+            label: "Fig 1 of 4: Internal Anatomy of Human Heart (Chambers, Valves & Vessels)",
+            voice: "Textbook internal section of Human Heart showing Superior and Inferior Vena Cava, Aortic Arch, Pulmonary Artery, Right and Left Atria, Tricuspid and Mitral Valves, Interventricular Septum, and Right and Left Ventricles.",
+            svg: `<svg viewBox="0 0 360 250" class="w-full h-auto">
+              <defs>
+                <linearGradient id="myoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fda4af"/>
+                  <stop offset="50%" stop-color="#f43f5e"/>
+                  <stop offset="100%" stop-color="#be123c"/>
+                </linearGradient>
+                <linearGradient id="venousGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#2563eb"/>
+                </linearGradient>
+                <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ef4444"/>
+                  <stop offset="100%" stop-color="#b91c1c"/>
+                </linearGradient>
+              </defs>
+              <rect x="118" y="18" width="22" height="58" rx="4" fill="url(#venousGrad)" stroke="#1e40af" stroke-width="1.5"/>
+              <rect x="122" y="185" width="20" height="48" rx="4" fill="url(#venousGrad)" stroke="#1e40af" stroke-width="1.5"/>
+              <path d="M172 78 C172 18 232 18 232 68 L232 95" fill="none" stroke="url(#aortaGrad)" stroke-width="18" stroke-linecap="round"/>
+              <line x1="186" y1="24" x2="186" y2="8" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+              <line x1="202" y1="21" x2="202" y2="6" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+              <line x1="218" y1="25" x2="218" y2="10" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+              <path d="M158 88 L158 44 L212 36" fill="none" stroke="#818cf8" stroke-width="13" stroke-linecap="round"/>
+              <path d="M178 228 C105 185 88 108 132 76 C155 60 176 78 178 94 C180 78 201 60 224 76 C268 108 251 185 178 228 Z" fill="url(#myoGrad)" stroke="#881337" stroke-width="2.5"/>
+              <path d="M136 92 C115 104 115 128 138 134 L168 134 L168 92 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+              <path d="M220 92 C241 104 241 128 218 134 L188 134 L188 92 Z" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/>
+              <path d="M134 142 C125 168 145 198 171 212 L171 142 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
+              <path d="M222 142 C231 168 211 198 185 212 L185 142 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+              <rect x="172" y="92" width="12" height="122" rx="5" fill="#e11d48"/>
+              <path d="M138 136 L152 145 L168 136" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+              <path d="M188 136 L204 145 L218 136" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="118" y1="35" x2="88" y2="35" stroke="#334155" stroke-width="1"/>
+              <text x="6" y="38" font-size="8.5" font-weight="700" fill="#0f172a">Superior Vena Cava</text>
+              <line x1="126" y1="112" x2="82" y2="112" stroke="#334155" stroke-width="1"/>
+              <text x="12" y="115" font-size="8.5" font-weight="700" fill="#0f172a">Right Atrium</text>
+              <line x1="145" y1="142" x2="82" y2="148" stroke="#334155" stroke-width="1"/>
+              <text x="8" y="151" font-size="8.5" font-weight="700" fill="#0f172a">Tricuspid Valve</text>
+              <line x1="142" y1="175" x2="82" y2="182" stroke="#334155" stroke-width="1"/>
+              <text x="8" y="185" font-size="8.5" font-weight="700" fill="#0f172a">Right Ventricle</text>
+              <line x1="122" y1="212" x2="88" y2="218" stroke="#334155" stroke-width="1"/>
+              <text x="6" y="221" font-size="8.5" font-weight="700" fill="#0f172a">Inferior Vena Cava</text>
+              <line x1="232" y1="28" x2="275" y2="28" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="31" font-size="8.5" font-weight="700" fill="#b91c1c">Aorta</text>
+              <line x1="212" y1="42" x2="275" y2="54" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="57" font-size="8.5" font-weight="700" fill="#4338ca">Pulmonary Artery</text>
+              <line x1="232" y1="112" x2="275" y2="112" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="115" font-size="8.5" font-weight="700" fill="#0f172a">Left Atrium</text>
+              <line x1="210" y1="142" x2="275" y2="148" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="151" font-size="8.5" font-weight="700" fill="#0f172a">Mitral Valve</text>
+              <line x1="212" y1="178" x2="275" y2="184" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="187" font-size="8.5" font-weight="700" fill="#0f172a">Left Ventricle</text>
+              <line x1="178" y1="205" x2="275" y2="216" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="219" font-size="8.5" font-weight="700" fill="#881337">Septum</text>
             </svg>`
           },
           {
-            label: "Diagram 2 of 4: Great Vessels (Aorta & Vena Cava)",
-            voice: "Great vessels of the heart: Superior and Inferior Vena Cava bring deoxygenated blood to Right Atrium; Pulmonary Artery carries blood to lungs; Aorta distributes oxygenated blood to body.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <rect x="65" y="25" width="18" height="55" rx="4" fill="#3b82f6"/>
-              <rect x="65" y="130" width="18" height="45" rx="4" fill="#3b82f6"/>
-              <path d="M135 75 C135 20 185 20 185 65 L185 95" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
-              <path d="M115 78 L115 35 L155 25" fill="none" stroke="#6366f1" stroke-width="10" stroke-linecap="round"/>
-              <circle cx="125" cy="108" r="46" fill="#fecdd3" stroke="#e11d48" stroke-width="3"/>
-              <text x="12" y="45" font-size="9" font-weight="bold" fill="#1d4ed8">Sup. Vena Cava</text>
-              <text x="195" y="45" font-size="9" font-weight="bold" fill="#b91c1c">Aortic Arch</text>
-              <text x="92" y="20" font-size="9" font-weight="bold" fill="#4338ca">Pulmonary Trunk</text>
-              <text x="10" y="162" font-size="9" font-weight="bold" fill="#1d4ed8">Inf. Vena Cava</text>
+            label: "Fig 2 of 4: External Anterior View & Coronary Arteries",
+            voice: "External anterior surface of Heart showing Right and Left Coronary Arteries, Left Anterior Descending branch, Apex of Heart, and Great Vessels.",
+            svg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+              <rect x="130" y="16" width="20" height="50" rx="3" fill="#3b82f6"/>
+              <path d="M175 68 C175 18 225 18 225 65" fill="none" stroke="#dc2626" stroke-width="16" stroke-linecap="round"/>
+              <path d="M180 205 C112 168 96 98 138 68 C160 54 178 72 180 86 C182 72 200 54 222 68 C264 98 248 168 180 205 Z" fill="#fda4af" stroke="#9f1239" stroke-width="2.5"/>
+              <path d="M165 88 Q145 125 148 165" fill="none" stroke="#dc2626" stroke-width="3"/>
+              <path d="M192 88 Q195 135 182 188" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+              <path d="M192 115 L225 135" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="148" y1="130" x2="88" y2="130" stroke="#334155" stroke-width="1"/>
+              <text x="4" y="133" font-size="8.5" font-weight="700" fill="#991b1b">Right Coronary Art.</text>
+              <line x1="192" y1="145" x2="265" y2="145" stroke="#334155" stroke-width="1"/>
+              <text x="268" y="148" font-size="8.5" font-weight="700" fill="#991b1b">LAD Artery</text>
+              <line x1="180" y1="205" x2="265" y2="205" stroke="#334155" stroke-width="1"/>
+              <text x="268" y="208" font-size="8.5" font-weight="700" fill="#0f172a">Apex of Heart</text>
             </svg>`
           },
           {
-            label: "Diagram 3 of 4: Conducting System (SA & AV Node)",
-            voice: "Cardiac conducting system: SA Node pacemaker in Right Atrium sends impulse to AV Node, Bundle of His, bundle branches, and Purkinje fibers.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <path d="M130 170 C65 130 50 70 90 45 C110 35 130 52 130 65 C130 52 150 35 170 45 C210 70 195 130 130 170 Z" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5"/>
-              <circle cx="88" cy="68" r="7" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
-              <circle cx="122" cy="96" r="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
-              <path d="M88 68 Q105 82 122 96 L130 115 L100 145 M130 115 L160 145" fill="none" stroke="#d97706" stroke-width="3"/>
-              <text x="22" y="65" font-size="9" font-weight="bold" fill="#b45309">SA Node</text>
-              <text x="134" y="96" font-size="9" font-weight="bold" fill="#b45309">AV Node</text>
-              <text x="136" y="122" font-size="9" font-weight="bold" fill="#b45309">Bundle of His</text>
-              <text x="76" y="162" font-size="9" font-weight="bold" fill="#b45309">Purkinje Fibers</text>
+            label: "Fig 3 of 4: Conducting System (SA Node → Purkinje Fibers)",
+            voice: "Cardiac electrical conduction system: SA Node pacemaker in Right Atrium, Internodal pathways, AV Node, Bundle of His, Right and Left Bundle Branches, and Purkinje Fibers.",
+            svg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+              <path d="M180 202 C112 165 96 95 138 65 C160 51 178 69 180 83 C182 69 200 51 222 65 C264 95 248 165 180 202 Z" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5"/>
+              <circle cx="136" cy="92" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+              <circle cx="172" cy="118" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+              <path d="M136 92 Q152 104 172 118 L180 136 L146 172 M180 136 L214 172" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="136" y1="92" x2="82" y2="85" stroke="#334155" stroke-width="1"/>
+              <text x="6" y="88" font-size="8.5" font-weight="700" fill="#92400e">SA Node (70-75/m)</text>
+              <line x1="172" y1="118" x2="262" y2="112" stroke="#334155" stroke-width="1"/>
+              <text x="265" y="115" font-size="8.5" font-weight="700" fill="#92400e">AV Node</text>
+              <line x1="180" y1="136" x2="262" y2="142" stroke="#334155" stroke-width="1"/>
+              <text x="265" y="145" font-size="8.5" font-weight="700" fill="#92400e">Bundle of His</text>
+              <line x1="214" y1="172" x2="262" y2="176" stroke="#334155" stroke-width="1"/>
+              <text x="265" y="179" font-size="8.5" font-weight="700" fill="#92400e">Purkinje Fibers</text>
             </svg>`
           },
           {
-            label: "Diagram 4 of 4: Cardiac Cycle (0.8 Sec Wheel)",
-            voice: "Cardiac cycle lasts 0.8 seconds at 75 beats per minute: Atrial Systole 0.1 second, Ventricular Systole 0.3 second, and Joint Diastole 0.4 second.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <circle cx="130" cy="95" r="62" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-              <path d="M130 95 L130 33 A62 62 0 0 1 174 51 Z" fill="#fb7185"/>
-              <path d="M130 95 L174 51 A62 62 0 0 1 130 157 Z" fill="#38bdf8"/>
-              <path d="M130 95 L130 157 A62 62 0 0 1 130 33 Z" fill="#34d399"/>
-              <text x="148" y="34" font-size="9" font-weight="bold" fill="#be123c">Atrial Systole (0.1s)</text>
-              <text x="178" y="112" font-size="9" font-weight="bold" fill="#0369a1">Vent. Systole (0.3s)</text>
-              <text x="12" y="100" font-size="9" font-weight="bold" fill="#047857">Joint Diastole (0.4s)</text>
+            label: "Fig 4 of 4: Cardiac Cycle Timing Wheel (0.8 Seconds)",
+            voice: "Cardiac cycle lasts 0.8 seconds: Atrial Systole 0.1 second, Ventricular Systole 0.3 second, and Joint Diastole 0.4 second.",
+            svg: `<svg viewBox="0 0 360 210" class="w-full h-auto">
+              <circle cx="180" cy="105" r="72" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M180 105 L180 33 A72 72 0 0 1 231 54 Z" fill="#fb7185"/>
+              <path d="M180 105 L231 54 A72 72 0 0 1 180 177 Z" fill="#38bdf8"/>
+              <path d="M180 105 L180 177 A72 72 0 0 1 180 33 Z" fill="#34d399"/>
+              <text x="225" y="34" font-size="9" font-weight="700" fill="#be123c">Atrial Systole (0.1s)</text>
+              <text x="256" y="122" font-size="9" font-weight="700" fill="#0369a1">Vent. Systole (0.3s)</text>
+              <text x="10" y="108" font-size="9" font-weight="700" fill="#047857">Joint Diastole (0.4s)</text>
             </svg>`
           }
         ],
@@ -692,42 +811,49 @@
         ],
         diagrams: [
           {
-            label: "Diagram 1 of 3: Complete Structure of Nephron",
-            voice: "Structure of Nephron showing Glomerulus inside Bowman's capsule, Proximal Convoluted Tubule, Loop of Henle, Distal Convoluted Tubule, and Collecting Duct.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <circle cx="52" cy="58" r="22" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
-              <circle cx="52" cy="58" r="12" fill="#ef4444"/>
-              <path d="M74 58 L112 58 L112 158 C112 174 140 174 140 158 L140 58 L185 58 L185 172" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
-              <text x="14" y="28" font-size="9" font-weight="bold" fill="#b45309">Bowman's &amp; Glomerulus</text>
-              <text x="82" y="48" font-size="9" font-weight="bold" fill="#0369a1">PCT</text>
-              <text x="92" y="184" font-size="9" font-weight="bold" fill="#0369a1">Loop of Henle</text>
-              <text x="150" y="48" font-size="9" font-weight="bold" fill="#0369a1">DCT &amp; Collecting Duct</text>
+            label: "Fig 1 of 3: Detailed Structure of Nephron",
+            voice: "Textbook Nephron diagram showing Glomerulus inside Bowman's capsule, Proximal Convoluted Tubule, Descending and Ascending Loop of Henle, Distal Convoluted Tubule, and Collecting Duct.",
+            svg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+              <circle cx="88" cy="65" r="26" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+              <circle cx="88" cy="65" r="14" fill="#ef4444"/>
+              <path d="M114 65 L155 65 L155 175 C155 194 188 194 188 175 L188 65 L235 65 L235 190" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+              <line x1="88" y1="39" x2="88" y2="22" stroke="#334155" stroke-width="1"/>
+              <text x="28" y="18" font-size="8.5" font-weight="700" fill="#92400e">Glomerulus &amp; Bowman's</text>
+              <text x="125" y="52" font-size="8.5" font-weight="700" fill="#0369a1">PCT</text>
+              <text x="132" y="208" font-size="8.5" font-weight="700" fill="#0369a1">Loop of Henle</text>
+              <text x="202" y="52" font-size="8.5" font-weight="700" fill="#0369a1">DCT</text>
+              <line x1="235" y1="120" x2="268" y2="120" stroke="#334155" stroke-width="1"/>
+              <text x="272" y="123" font-size="8.5" font-weight="700" fill="#0369a1">Collecting Duct</text>
             </svg>`
           },
           {
-            label: "Diagram 2 of 3: Longitudinal Section of Kidney",
+            label: "Fig 2 of 3: Longitudinal Section of Kidney",
             voice: "Longitudinal section of Kidney showing outer Renal Cortex, inner Renal Medulla with Renal Pyramids, Renal Pelvis, and Ureter.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <path d="M135 22 C75 22 55 65 55 95 C55 125 75 168 135 168 C165 168 175 135 155 112 C145 100 145 90 155 78 C175 55 165 22 135 22 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/>
-              <polygon points="85,65 115,82 85,95" fill="#dc2626"/>
-              <polygon points="85,102 115,105 85,128" fill="#dc2626"/>
-              <path d="M148 95 L205 115" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
-              <text x="68" y="45" font-size="9" font-weight="bold" fill="#7f1d1d">Renal Cortex</text>
-              <text x="66" y="148" font-size="9" font-weight="bold" fill="#7f1d1d">Medulla Pyramids</text>
-              <text x="172" y="96" font-size="9" font-weight="bold" fill="#a16207">Renal Pelvis &amp; Ureter</text>
+            svg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+              <path d="M175 26 C105 26 82 75 82 110 C82 145 105 194 175 194 C210 194 222 155 198 128 C186 115 186 105 198 92 C222 65 210 26 175 26 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/>
+              <polygon points="118,72 152,92 118,106" fill="#dc2626"/>
+              <polygon points="118,116 152,120 118,148" fill="#dc2626"/>
+              <path d="M190 110 L265 135" stroke="#eab308" stroke-width="10" stroke-linecap="round"/>
+              <line x1="115" y1="52" x2="65" y2="52" stroke="#334155" stroke-width="1"/>
+              <text x="6" y="55" font-size="8.5" font-weight="700" fill="#7f1d1d">Renal Cortex</text>
+              <line x1="128" y1="135" x2="65" y2="145" stroke="#334155" stroke-width="1"/>
+              <text x="6" y="148" font-size="8.5" font-weight="700" fill="#7f1d1d">Renal Medulla</text>
+              <line x1="235" y1="125" x2="275" y2="105" stroke="#334155" stroke-width="1"/>
+              <text x="278" y="108" font-size="8.5" font-weight="700" fill="#a16207">Renal Pelvis</text>
+              <text x="278" y="145" font-size="8.5" font-weight="700" fill="#a16207">Ureter</text>
             </svg>`
           },
           {
-            label: "Diagram 3 of 3: Glomerular Filtration Pressures",
-            voice: "Glomerular filtration: Afferent arteriole brings blood at 60 mmHg hydrostatic pressure, opposed by capsular and colloid osmotic pressures giving Net Filtration Pressure of 10 mmHg.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <path d="M25 65 L95 65" stroke="#ef4444" stroke-width="8"/>
-              <circle cx="130" cy="95" r="42" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-              <circle cx="130" cy="95" r="24" fill="#f87171"/>
-              <path d="M165 65 L235 65" stroke="#ef4444" stroke-width="5"/>
-              <text x="15" y="52" font-size="9" font-weight="bold" fill="#b91c1c">Afferent (Wide)</text>
-              <text x="172" y="52" font-size="9" font-weight="bold" fill="#b91c1c">Efferent (Narrow)</text>
-              <text x="82" y="158" font-size="10" font-weight="bold" fill="#047857">Net Filtration = 10 mmHg (GFR 125 ml/min)</text>
+            label: "Fig 3 of 3: Glomerular Filtration Pressures",
+            voice: "Glomerular filtration: Afferent arteriole brings blood at 60 mmHg hydrostatic pressure, giving Net Filtration Pressure of 10 mmHg.",
+            svg: `<svg viewBox="0 0 360 210" class="w-full h-auto">
+              <path d="M45 75 L135 75" stroke="#ef4444" stroke-width="10"/>
+              <circle cx="180" cy="108" r="46" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <circle cx="180" cy="108" r="26" fill="#f87171"/>
+              <path d="M225 75 L315 75" stroke="#ef4444" stroke-width="6"/>
+              <text x="25" y="58" font-size="9" font-weight="700" fill="#b91c1c">Afferent Arteriole</text>
+              <text x="232" y="58" font-size="9" font-weight="700" fill="#b91c1c">Efferent Arteriole</text>
+              <text x="95" y="182" font-size="9.5" font-weight="700" fill="#047857">Net Filtration = 10 mmHg (GFR 125 ml/min)</text>
             </svg>`
           }
         ],
@@ -748,37 +874,40 @@
         ],
         diagrams: [
           {
-            label: "Diagram 1 of 3: Eukaryotic Animal Cell & Organelles",
-            voice: "Structure of human cell showing Plasma Membrane, Cytoplasm, central Nucleus, Mitochondria, Endoplasmic Reticulum, and Golgi Apparatus.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <ellipse cx="130" cy="95" rx="95" ry="70" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
-              <circle cx="125" cy="92" r="26" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.5"/>
-              <circle cx="125" cy="92" r="9" fill="#5b21b6"/>
-              <ellipse cx="178" cy="75" rx="16" ry="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
-              <ellipse cx="82" cy="122" rx="16" ry="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
-              <text x="104" y="60" font-size="9" font-weight="bold" fill="#5b21b6">Nucleus</text>
-              <text x="160" y="58" font-size="9" font-weight="bold" fill="#b91c1c">Mitochondria</text>
-              <text x="58" y="178" font-size="9" font-weight="bold" fill="#1d4ed8">Plasma Membrane &amp; Cytoplasm</text>
+            label: "Fig 1 of 3: Eukaryotic Human Cell & Organelles",
+            voice: "Structure of human cell showing Plasma Membrane, Cytoplasm, central Nucleus, Nucleolus, Mitochondria, Endoplasmic Reticulum, and Golgi Apparatus.",
+            svg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+              <ellipse cx="180" cy="110" rx="108" ry="78" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+              <circle cx="175" cy="108" r="30" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="175" cy="108" r="10" fill="#5b21b6"/>
+              <ellipse cx="235" cy="85" rx="18" ry="9" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+              <ellipse cx="122" cy="142" rx="18" ry="9" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+              <line x1="175" y1="78" x2="115" y2="55" stroke="#334155" stroke-width="1"/>
+              <text x="65" y="55" font-size="8.5" font-weight="700" fill="#5b21b6">Nucleus</text>
+              <line x1="235" y1="85" x2="290" y2="75" stroke="#334155" stroke-width="1"/>
+              <text x="292" y="78" font-size="8.5" font-weight="700" fill="#b91c1c">Mitochondria</text>
+              <line x1="275" y1="145" x2="295" y2="155" stroke="#334155" stroke-width="1"/>
+              <text x="282" y="168" font-size="8.5" font-weight="700" fill="#1d4ed8">Cell Membrane</text>
             </svg>`
           },
           {
-            label: "Diagram 2 of 3: Fluid Mosaic Plasma Membrane",
-            voice: "Fluid mosaic model of plasma membrane showing hydrophilic phosphate heads, hydrophobic lipid tails, and integral transport proteins.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <rect x="30" y="65" width="200" height="60" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
-              <rect x="115" y="52" width="30" height="86" rx="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
-              <text x="35" y="52" font-size="9" font-weight="bold" fill="#854d0e">Phospholipid Bilayer</text>
-              <text x="95" y="158" font-size="9" font-weight="bold" fill="#0369a1">Channel Protein</text>
+            label: "Fig 2 of 3: Fluid Mosaic Plasma Membrane",
+            voice: "Fluid mosaic model of plasma membrane showing hydrophilic phosphate heads, hydrophobic lipid tails, and integral channel proteins.",
+            svg: `<svg viewBox="0 0 360 200" class="w-full h-auto">
+              <rect x="65" y="70" width="230" height="65" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <rect x="162" y="55" width="36" height="95" rx="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <text x="75" y="55" font-size="9" font-weight="700" fill="#854d0e">Phospholipid Bilayer</text>
+              <text x="135" y="172" font-size="9" font-weight="700" fill="#0369a1">Integral Channel Protein</text>
             </svg>`
           },
           {
-            label: "Diagram 3 of 3: Mitochondria (Powerhouse of Cell)",
+            label: "Fig 3 of 3: Mitochondria (Cristae & Matrix)",
             voice: "Structure of Mitochondria showing smooth outer membrane, folded inner membrane forming cristae, and central matrix where ATP is generated.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <ellipse cx="130" cy="95" rx="85" ry="45" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
-              <path d="M65 95 Q85 65 100 95 T135 95 T170 95 T195 95" fill="none" stroke="#991b1b" stroke-width="3"/>
-              <text x="82" y="40" font-size="9" font-weight="bold" fill="#991b1b">Outer &amp; Inner Membrane (Cristae)</text>
-              <text x="92" y="158" font-size="10" font-weight="bold" fill="#b91c1c">ATP Synthesis Site</text>
+            svg: `<svg viewBox="0 0 360 200" class="w-full h-auto">
+              <ellipse cx="180" cy="100" rx="100" ry="50" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+              <path d="M100 100 Q122 68 140 100 T180 100 T220 100 T258 100" fill="none" stroke="#991b1b" stroke-width="3.5"/>
+              <text x="115" y="38" font-size="9" font-weight="700" fill="#991b1b">Outer &amp; Inner Membrane (Cristae)</text>
+              <text x="132" y="172" font-size="9.5" font-weight="700" fill="#b91c1c">ATP Synthesis Site</text>
             </svg>`
           }
         ],
@@ -799,39 +928,40 @@
         ],
         diagrams: [
           {
-            label: "Diagram 1 of 3: Trachea, Bronchi & Right/Left Lungs",
+            label: "Fig 1 of 3: Trachea, Bronchi & Right/Left Lungs",
             voice: "Respiratory tract showing Trachea, Right and Left Primary Bronchi, Right Lung with 3 lobes, and Left Lung with 2 lobes.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <rect x="122" y="18" width="16" height="48" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-              <path d="M115 55 C70 55 55 110 60 155 L118 155 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
-              <path d="M145 55 C190 55 205 110 200 155 L142 155 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
-              <line x1="65" y1="95" x2="118" y2="100" stroke="#be185d" stroke-width="2"/>
-              <line x1="62" y1="125" x2="118" y2="128" stroke="#be185d" stroke-width="2"/>
-              <line x1="142" y1="112" x2="198" y2="118" stroke="#be185d" stroke-width="2"/>
-              <text x="58" y="46" font-size="9" font-weight="bold" fill="#9d174d">Right Lung (3 Lobes)</text>
-              <text x="152" y="46" font-size="9" font-weight="bold" fill="#9d174d">Left Lung (2 Lobes)</text>
+            svg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+              <rect x="170" y="18" width="20" height="55" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <path d="M162 62 C108 62 90 125 96 180 L165 180 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+              <path d="M198 62 C252 62 270 125 264 180 L195 180 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+              <line x1="102" y1="108" x2="165" y2="114" stroke="#be185d" stroke-width="2"/>
+              <line x1="98" y1="142" x2="165" y2="146" stroke="#be185d" stroke-width="2"/>
+              <line x1="195" y1="128" x2="262" y2="134" stroke="#be185d" stroke-width="2"/>
+              <text x="58" y="52" font-size="9" font-weight="700" fill="#9d174d">Right Lung (3 Lobes)</text>
+              <text x="215" y="52" font-size="9" font-weight="700" fill="#9d174d">Left Lung (2 Lobes)</text>
+              <text x="162" y="12" font-size="9" font-weight="700" fill="#334155">Trachea</text>
             </svg>`
           },
           {
-            label: "Diagram 2 of 3: Alveoli & Capillary Gas Exchange",
+            label: "Fig 2 of 3: Alveoli & Capillary Gas Exchange",
             voice: "Alveolar-capillary membrane where Oxygen diffuses from alveoli into blood and Carbon Dioxide diffuses from blood into alveoli.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <circle cx="130" cy="85" r="48" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-              <path d="M45 145 Q130 128 215 145" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
-              <text x="98" y="85" font-size="10" font-weight="bold" fill="#92400e">Alveolus (O₂)</text>
-              <text x="82" y="172" font-size="9" font-weight="bold" fill="#b91c1c">Pulmonary Capillary (CO₂ → O₂)</text>
+            svg: `<svg viewBox="0 0 360 200" class="w-full h-auto">
+              <circle cx="180" cy="90" r="52" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <path d="M75 155 Q180 135 285 155" fill="none" stroke="#ef4444" stroke-width="11" stroke-linecap="round"/>
+              <text x="144" y="92" font-size="10" font-weight="700" fill="#92400e">Alveolus (O₂)</text>
+              <text x="112" y="182" font-size="9" font-weight="700" fill="#b91c1c">Pulmonary Capillary (CO₂ → O₂)</text>
             </svg>`
           },
           {
-            label: "Diagram 3 of 3: Mechanism of Inspiration & Expiration",
+            label: "Fig 3 of 3: Mechanism of Inspiration & Expiration",
             voice: "During inspiration, diaphragm contracts and flattens, increasing thoracic volume; during expiration, diaphragm relaxes and domes upward.",
-            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
-              <rect x="45" y="35" width="70" height="105" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-              <path d="M45 130 Q80 138 115 130" fill="none" stroke="#0369a1" stroke-width="3"/>
-              <text x="46" y="26" font-size="9" font-weight="bold" fill="#0369a1">Inspiration (Flat)</text>
-              <rect x="145" y="35" width="70" height="105" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
-              <path d="M145 130 Q180 105 215 130" fill="none" stroke="#be185d" stroke-width="3"/>
-              <text x="144" y="26" font-size="9" font-weight="bold" fill="#be185d">Expiration (Dome)</text>
+            svg: `<svg viewBox="0 0 360 200" class="w-full h-auto">
+              <rect x="75" y="40" width="80" height="115" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <path d="M75 144 Q115 154 155 144" fill="none" stroke="#0369a1" stroke-width="3"/>
+              <text x="72" y="28" font-size="9" font-weight="700" fill="#0369a1">Inspiration (Flat)</text>
+              <rect x="205" y="40" width="80" height="115" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+              <path d="M205 144 Q245 115 285 144" fill="none" stroke="#be185d" stroke-width="3"/>
+              <text x="200" y="28" font-size="9" font-weight="700" fill="#be185d">Expiration (Dome)</text>
             </svg>`
           }
         ],
@@ -843,6 +973,194 @@
       }
     };
 
+
+    /* ==========================================================================
+       3B. LIVE GEMINI API ENGINE (ANY TOPIC -> DIAGRAMS + NOTES + MCQ/5M/15M)
+       ========================================================================== */
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function buildDynamicFallbackTopic(rawTopic) {
+      const cleanTitle = (rawTopic || "Topic").trim();
+      const lower = cleanTitle.toLowerCase();
+      const subjLabel =
+        lower.includes("sociolog") || lower.includes("family") || lower.includes("marriage") || lower.includes("culture") || lower.includes("social")
+          ? "Applied Sociology (RUHS Sem 1)"
+          : lower.includes("psycholog") || lower.includes("maslow") || lower.includes("stress") || lower.includes("memory") || lower.includes("learning")
+          ? "Applied Psychology (RUHS Sem 1)"
+          : lower.includes("vital") || lower.includes("hygiene") || lower.includes("bed") || lower.includes("nursing") || lower.includes("infection")
+          ? "Nursing Foundation I (RUHS Sem 1)"
+          : "Applied Anatomy & Physiology (RUHS Sem 1)";
+
+      return {
+        title: `${cleanTitle} (RUHS Sem 1)`,
+        subject: subjLabel,
+        notes: [
+          {
+            heading: `1. Introduction & Definition of ${cleanTitle}`,
+            text: `${cleanTitle} is an important topic in ${subjLabel}. State a concise, exam-ready definition first, followed by classification, key mechanisms/components, and relevance to nursing practice.`
+          },
+          {
+            heading: `2. Core Key Points & Nursing Application`,
+            text: `• Main Components / Concepts: Break ${cleanTitle} into 3–4 clear subheadings with bullet points.
+• Diagram in Exam: Draw neat labeled boxes/structures showing relationships in ${cleanTitle}.
+• Nursing Care / Implication: Highlight patient observation, safety, communication, or clinical care linked to ${cleanTitle}.`
+          }
+        ],
+        diagrams: [
+          {
+            label: `Fig 1 of 3: Concept & Structure Map — ${cleanTitle}`,
+            voice: `Concept structure diagram of ${cleanTitle} showing core unit, key sub-parts, and nursing application.`,
+            svg: `<svg viewBox="0 0 360 200" class="w-full h-auto">
+              <rect x="20" y="24" width="320" height="156" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <rect x="36" y="46" width="92" height="52" rx="10" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+              <text x="82" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#881337">Definition &amp;</text>
+              <text x="82" y="81" text-anchor="middle" font-size="9" font-weight="700" fill="#881337">Classification</text>
+              <line x1="128" y1="72" x2="152" y2="72" stroke="#e11d48" stroke-width="2"/>
+              <rect x="152" y="46" width="92" height="52" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="198" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Key Structure /</text>
+              <text x="198" y="81" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Mechanism</text>
+              <line x1="198" y1="98" x2="198" y2="120" stroke="#0284c7" stroke-width="2"/>
+              <rect x="134" y="120" width="128" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="198" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">Nursing Role &amp;</text>
+              <text x="198" y="153" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">Clinical Care</text>
+            </svg>`
+          },
+          {
+            label: `Fig 2 of 3: Step-by-Step Process — ${cleanTitle}`,
+            voice: `Step by step process diagram for ${cleanTitle}: Step 1 Assessment, Step 2 Process or Action, Step 3 Outcome and Evaluation.`,
+            svg: `<svg viewBox="0 0 360 180" class="w-full h-auto">
+              <rect x="20" y="62" width="92" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="66" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">1. Assessment</text>
+              <text x="66" y="96" text-anchor="middle" font-size="8" fill="#78350f">&amp; Etiology</text>
+              <path d="M112 86 L134 86" stroke="#d97706" stroke-width="2.5"/>
+              <rect x="134" y="62" width="92" height="48" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="180" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="#3730a3">2. Mechanism</text>
+              <text x="180" y="96" text-anchor="middle" font-size="8" fill="#312e81">Pathway / Steps</text>
+              <path d="M226 86 L248 86" stroke="#4f46e5" stroke-width="2.5"/>
+              <rect x="248" y="62" width="92" height="48" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+              <text x="294" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="#9d174d">3. Outcome</text>
+              <text x="294" y="96" text-anchor="middle" font-size="8" fill="#831843">Care &amp; Follow-up</text>
+            </svg>`
+          },
+          {
+            label: `Fig 3 of 3: Exam Answer Structure (15M) — ${cleanTitle}`,
+            voice: `Fifteen mark exam answer blueprint for ${cleanTitle}: Introduction, Labeled Diagram, Detailed Explanation, and Nursing Care Plan.`,
+            svg: `<svg viewBox="0 0 360 180" class="w-full h-auto">
+              <rect x="40" y="22" width="280" height="32" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+              <text x="180" y="42" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Intro &amp; Definition (2M)  →  Labeled Diagram (4M)</text>
+              <rect x="40" y="68" width="280" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="180" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Core Mechanism / Classification / Factors (5M)</text>
+              <rect x="40" y="114" width="280" height="32" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="180" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">Nursing Management &amp; Conclusion (4M)</text>
+            </svg>`
+          }
+        ],
+        mcqs: [
+          {
+            q: `1. In RUHS B.Sc. Nursing Sem 1 exam, what is the best way to structure an answer on "${cleanTitle}"?`,
+            options: [
+              "A) Definition + Labeled Diagram + Subheadings + Nursing Care",
+              "B) Single short paragraph without headings",
+              "C) Skipping clinical/nursing application",
+              "D) Only listing book title"
+            ],
+            ans: `Correct: A — Clear headings, labeled diagram, and nursing application score highest marks on ${cleanTitle}.`
+          }
+        ],
+        short5m: `Short Note on "${cleanTitle}" (5 Marks):
+• Definition: Clear 2-line definition of ${cleanTitle}.
+• Key Points: 3–4 structured points or classification.
+• Diagram: Neat labeled schematic diagram.
+• Nursing Implication: Practical care/observation point.`,
+        long15m: `Long Essay Blueprint on "${cleanTitle}" (15 Marks):
+1. Introduction & Definition (2M)
+2. Neat Labeled Diagram & Structure/Overview (4M)
+3. Detailed Explanation / Mechanism / Types (5M)
+4. Clinical / Practical Nursing Management (4M)`
+      };
+    }
+
+    async function fetchTopicFromGeminiIfConfigured(rawTopic) {
+      const clean = (rawTopic || "").trim();
+      if (!clean) return null;
+      const cacheKey = clean.toLowerCase();
+
+      if (state.geminiTopicCache[cacheKey]) {
+        return state.geminiTopicCache[cacheKey];
+      }
+      if (!state.geminiApiKey) {
+        return null;
+      }
+
+      const prompt = `You are a B.Sc. Nursing 1st Semester (RUHS) tutor. For the topic "${clean}", return ONLY valid JSON (no markdown fences) with exact keys:
+{
+  "title": "${clean}",
+  "subject": "RUHS B.Sc. Nursing Sem 1",
+  "notes": [{"heading": "...", "text": "..."}],
+  "diagramLabels": [
+    {"label": "Fig 1: ...", "voice": "...", "boxes": ["Box A", "Box B", "Box C"]},
+    {"label": "Fig 2: ...", "voice": "...", "boxes": ["Step 1", "Step 2", "Step 3"]}
+  ],
+  "mcqs": [{"q": "...", "options": ["A) ...", "B) ...", "C) ...", "D) ..."], "ans": "..."}],
+  "short5m": "...",
+  "long15m": "..."
+}`;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error("Gemini API request failed");
+      }
+
+      const json = await res.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const parsed = JSON.parse(rawText);
+
+      const diagrams = (parsed.diagramLabels || []).map((d, idx) => {
+        const b = Array.isArray(d.boxes) && d.boxes.length >= 3 ? d.boxes : ["Part 1", "Part 2", "Part 3"];
+        return {
+          label: d.label || `Fig ${idx + 1}: ${clean}`,
+          voice: d.voice || `${clean} diagram showing ${b.join(", ")}.`,
+          svg: `<svg viewBox="0 0 360 190" class="w-full h-auto">
+            <rect x="18" y="20" width="324" height="150" rx="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+            <rect x="30" y="64" width="90" height="46" rx="10" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <text x="75" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#881337">${escapeAttr(b[0])}</text>
+            <line x1="120" y1="87" x2="136" y2="87" stroke="#be123c" stroke-width="2"/>
+            <rect x="136" y="64" width="90" height="46" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="181" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369a1">${escapeAttr(b[1])}</text>
+            <line x1="226" y1="87" x2="242" y2="87" stroke="#0284c7" stroke-width="2"/>
+            <rect x="242" y="64" width="90" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="287" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">${escapeAttr(b[2])}</text>
+          </svg>`
+        };
+      });
+
+      const formatted = {
+        title: parsed.title || clean,
+        subject: parsed.subject || "RUHS B.Sc. Nursing Sem 1 • Gemini AI",
+        notes: Array.isArray(parsed.notes) && parsed.notes.length ? parsed.notes : buildDynamicFallbackTopic(clean).notes,
+        diagrams: diagrams.length ? diagrams : buildDynamicFallbackTopic(clean).diagrams,
+        mcqs: Array.isArray(parsed.mcqs) && parsed.mcqs.length ? parsed.mcqs : buildDynamicFallbackTopic(clean).mcqs,
+        short5m: parsed.short5m || buildDynamicFallbackTopic(clean).short5m,
+        long15m: parsed.long15m || buildDynamicFallbackTopic(clean).long15m,
+        fromGemini: true
+      };
+
+      state.geminiTopicCache[cacheKey] = formatted;
+      localStorage.setItem("ruhs_gemini_topic_cache", JSON.stringify(state.geminiTopicCache));
+      return formatted;
+    }
+
     function resolveTopicData(rawTopic) {
       const q = (rawTopic || "Heart").trim().toLowerCase();
       if (q.includes("heart") || q.includes("cardiac") || q.includes("hriday")) return topicKnowledgeBase.heart;
@@ -850,64 +1168,78 @@
       if (q.includes("cell") || q.includes("mitochondria") || q.includes("organelle")) return topicKnowledgeBase.cell;
       if (q.includes("lung") || q.includes("respirat") || q.includes("alveol") || q.includes("pleura")) return topicKnowledgeBase.lungs;
 
-      const cleanTitle = (rawTopic || "Topic").trim();
-      return {
-        title: `${cleanTitle} (RUHS Sem 1 Complete Guide)`,
-        subject: "RUHS B.Sc. Nursing Sem 1",
-        notes: [
-          { heading: `1. Definition & Overview of ${cleanTitle}`, text: `${cleanTitle} is an essential core topic in RUHS B.Sc. Nursing 1st Semester. Begin your exam answer with a clear definition, anatomical/theoretical classification, and physiological or behavioral significance.` },
-          { heading: `2. Key Structural / Theoretical Points`, text: `• Point A: Describe primary components, stages, or types of ${cleanTitle}.\n• Point B: Draw 2 neat labeled pencil diagrams to illustrate structure and mechanism.\n• Point C: Mention applied nursing implications and patient assessment.` }
-        ],
-        diagrams: [
-          {
-            label: `Diagram 1 of 3: Structural Overview of ${cleanTitle}`,
-            voice: `Structural overview diagram of ${cleanTitle} showing primary components and clinical landmarks.`,
-            svg: `<svg viewBox="0 0 260 175" class="w-full max-w-[260px] h-40">
-              <rect x="30" y="25" width="200" height="125" rx="18" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5"/>
-              <circle cx="95" cy="88" r="32" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
-              <rect x="145" y="60" width="65" height="55" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-              <text x="68" y="92" font-size="9" font-weight="bold" fill="#881337">Part A</text>
-              <text x="158" y="92" font-size="9" font-weight="bold" fill="#0369a1">Part B</text>
-              <text x="58" y="166" font-size="9" font-weight="bold" fill="#475569">Fig 1: ${cleanTitle} Schematic</text>
-            </svg>`
-          },
-          {
-            label: `Diagram 2 of 3: Functional Flowchart of ${cleanTitle}`,
-            voice: `Functional mechanism flowchart of ${cleanTitle} from stimulus to physiological response and nursing intervention.`,
-            svg: `<svg viewBox="0 0 260 175" class="w-full max-w-[260px] h-40">
-              <rect x="20" y="65" width="62" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <path d="M82 86 L102 86" stroke="#d97706" stroke-width="2.5"/>
-              <rect x="102" y="65" width="62" height="42" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-              <path d="M164 86 L184 86" stroke="#16a34a" stroke-width="2.5"/>
-              <rect x="184" y="65" width="62" height="42" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
-              <text x="32" y="90" font-size="9" font-weight="bold" fill="#92400e">Stage 1</text>
-              <text x="114" y="90" font-size="9" font-weight="bold" fill="#166534">Stage 2</text>
-              <text x="196" y="90" font-size="9" font-weight="bold" fill="#3730a3">Stage 3</text>
-              <text x="60" y="140" font-size="9" font-weight="bold" fill="#475569">Fig 2: ${cleanTitle} Mechanism</text>
-            </svg>`
-          },
-          {
-            label: `Diagram 3 of 3: Clinical Nursing Correlation`,
-            voice: `Nursing care cycle for ${cleanTitle}: Assessment, Diagnosis, Planning, Implementation, and Evaluation.`,
-            svg: `<svg viewBox="0 0 260 175" class="w-full max-w-[260px] h-40">
-              <circle cx="130" cy="85" r="54" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4"/>
-              <text x="95" y="82" font-size="10" font-weight="bold" fill="#15803d">Nursing Care</text>
-              <text x="86" y="98" font-size="9" font-weight="bold" fill="#166534">ADPIE Protocol</text>
-              <text x="58" y="162" font-size="9" font-weight="bold" fill="#475569">Fig 3: Applied Nursing Care</text>
-            </svg>`
-          }
-        ],
-        mcqs: [
-          { q: `1. Which of the following is the primary clinical significance of ${cleanTitle} in RUHS Sem 1 syllabus?`, options: [`A) Core physiological/behavioral homeostasis in ${cleanTitle}`, `B) Unrelated artifact`, `C) Non-functional vestige`, `D) None of the above`], ans: `Correct: A — Core physiological/behavioral homeostasis in ${cleanTitle}.` }
-        ],
-        short5m: `Write a Short Note on "${cleanTitle}" (5 Marks):\n• Definition & Classification (1.5M)\n• Labeled Diagram & Key Features (2M)\n• Nursing Implications (1.5M)`,
-        long15m: `Describe "${cleanTitle}" in detail with Diagrams & Nursing Care (15 Marks):\n1. Introduction & Definition (2M)\n2. Detailed Structure / Classification + Labeled Diagrams (5M)\n3. Mechanism / Functions / Stages (5M)\n4. Clinical Correlation & Nursing Management (3M)`
-      };
+      const cached = state.geminiTopicCache[(rawTopic || "").trim().toLowerCase()];
+      if (cached) return cached;
+      return buildDynamicFallbackTopic(rawTopic);
     }
 
     /* ==========================================================================
-       4. SYNC USER ROLE & ADMIN UI
+       4. REAL GOOGLE VERIFIED USER SYNC & UPI PAYMENT UI SYNC
        ========================================================================== */
+    function registerRealVerifiedUser(userObj) {
+      if (!userObj || !userObj.email) return;
+      const cleanEmail = userObj.email.trim().toLowerCase();
+      const idx = state.verifiedStudents.findIndex((s) => s.email.toLowerCase() === cleanEmail);
+      const record = {
+        uid: userObj.uid || "google_" + cleanEmail,
+        name: userObj.displayName || cleanEmail.split("@")[0],
+        handle: makeUsername(userObj.displayName, cleanEmail),
+        email: cleanEmail,
+        photoURL: userObj.photoURL || "",
+        role: checkIsOwnerAdmin(cleanEmail) ? "👑 Admin" : "Verified Student",
+        verifiedAt: new Date().toISOString()
+      };
+
+      if (idx >= 0) {
+        state.verifiedStudents[idx] = { ...state.verifiedStudents[idx], ...record };
+      } else {
+        state.verifiedStudents.unshift(record);
+      }
+      localStorage.setItem("ruhs_real_verified_users", JSON.stringify(state.verifiedStudents));
+
+      if (fbDb) {
+        setDoc(doc(fbDb, "verified_students", cleanEmail), record, { merge: true }).catch(() => {});
+      }
+    }
+
+    function syncSelectedPlanAmounts() {
+      const amt = state.selectedPlan.amount;
+      const planName = state.selectedPlan.name;
+      document.getElementById("selectedPlanBadge").textContent = `₹${amt} Selected`;
+      document.getElementById("upiAmountInlineText").textContent = `₹${amt}`;
+      document.getElementById("btnAmtPhonepe").textContent = `Pay ₹${amt}`;
+      document.getElementById("btnAmtPaytm").textContent = `Pay ₹${amt}`;
+      document.getElementById("btnAmtGpay").textContent = `Pay ₹${amt}`;
+      document.getElementById("toggleQrDrawerBtn").textContent = `Show QR Code (₹${amt})`;
+      document.getElementById("qrExactAmountLabel").textContent = `₹${amt}`;
+      document.getElementById("qrPlanNameLabel").textContent = planName;
+      document.getElementById("submitUtrBtn").textContent = `Verify ₹${amt} Payment & Unlock Pro`;
+    }
+
+    function launchDirectUpiApp(appKey) {
+      const amt = state.selectedPlan.amount;
+      const planName = encodeURIComponent(`RUHS Pro ${state.selectedPlan.name}`);
+      const pa = encodeURIComponent(state.merchantUpi || "ruhspro@ybl");
+      const pn = encodeURIComponent("RUHS Nursing Pro");
+
+      let deepLink = `upi://pay?pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${planName}`;
+      if (appKey === "phonepe") {
+        deepLink = `phonepe://pay?pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${planName}`;
+      } else if (appKey === "paytm") {
+        deepLink = `paytmmp://pay?pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${planName}`;
+      } else if (appKey === "gpay") {
+        deepLink = `tez://upi/pay?pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${planName}`;
+      }
+
+      const appLabel = appKey === "phonepe" ? "PhonePe" : appKey === "paytm" ? "Paytm" : "Google Pay";
+      showToast(`🚀 Opening ${appLabel} with exact ₹${amt}...`);
+
+      window.location.href = deepLink;
+      setTimeout(() => {
+        window.location.href = `upi://pay?pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${planName}`;
+      }, 900);
+    }
+
     function syncUserRoleUI() {
       const email = state.user?.email || "";
       state.isAdmin = checkIsOwnerAdmin(email);
@@ -939,13 +1271,30 @@
       const planPillHome = document.getElementById("planPillHome");
       const subscriptionStatusBadge = document.getElementById("subscriptionStatusBadge");
 
+      document.getElementById("followersCountEl").textContent = state.realFollowers.length.toString();
+      document.getElementById("postsCountEl").textContent = state.stories.length.toString();
+      const isFollowing = state.user && state.realFollowers.includes(email.toLowerCase());
+      document.getElementById("followingCountEl").textContent = isFollowing ? "1" : "0";
+
+      const followBtn = document.getElementById("followToggleBtn");
+      if (isFollowing) {
+        followBtn.textContent = "Following ✓";
+        followBtn.className = "py-2 rounded-xl bg-slate-200 text-slate-900 font-extrabold text-xs";
+      } else {
+        followBtn.textContent = "+ Follow Hub";
+        followBtn.className = "py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm active:scale-95 transition";
+      }
+
       if (state.user) {
         const handle = makeUsername(state.user.displayName, email);
         authStatusLine.textContent = state.user.displayName || email;
         googleAuthBtnText.textContent = "Sign Out";
-        profileDisplayName.textContent = state.user.displayName || "RUHS Student";
+        profileDisplayName.textContent = state.user.displayName || "Verified Student";
         profileHandleText.textContent = handle;
-        profileEmailText.textContent = email;
+        profileEmailText.textContent = `✓ Verified Google: ${email}`;
+        if (state.user.photoURL) {
+          document.getElementById("profileAvatarImg").src = state.user.photoURL;
+        }
 
         if (state.isAdmin) {
           authRoleLine.textContent = "👑 Verified Owner Admin (Unlimited Pro)";
@@ -966,27 +1315,28 @@
             planPillHome.textContent = `👑 Pro (${state.proDaysLeft}d)`;
             subscriptionStatusBadge.textContent = `Pro (${state.proDaysLeft}d Left)`;
           } else {
-            authRoleLine.textContent = "Verified Gmail • Free Tier";
-            profileRoleBadge.textContent = "Student";
-            profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700";
+            authRoleLine.textContent = "✓ Google OAuth Verified • Free Tier";
+            profileRoleBadge.textContent = "Verified Student";
+            profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
             planPillHome.textContent = "Free Plan";
             subscriptionStatusBadge.textContent = "Free Tier";
           }
         }
       } else {
-        authStatusLine.textContent = "Sign in with your Gmail to sync Pro & Notes";
-        authRoleLine.textContent = "Verified Google Account Required";
-        googleAuthBtnText.textContent = "Google Login";
+        authStatusLine.textContent = "Sign in with real Google OAuth";
+        authRoleLine.textContent = "Fake Gmail blocked • Real Google Account Only";
+        googleAuthBtnText.textContent = "Google Sign-In";
         headerAdminBtn.classList.add("hidden");
         adminPanelCard.classList.add("hidden");
         profileDisplayName.textContent = "RUHS Nursing Pro";
         profileHandleText.textContent = "@ruhs_nursing_pro";
         profileEmailText.textContent = "Not signed in yet";
-        profileRoleBadge.textContent = "Student";
+        profileRoleBadge.textContent = "Guest";
         planPillHome.textContent = "Free Plan";
         subscriptionStatusBadge.textContent = "Free";
       }
 
+      syncSelectedPlanAmounts();
       renderAllInOneTopic();
       renderPodcastList();
       renderPaymentLists();
@@ -994,7 +1344,7 @@
     }
 
     /* ==========================================================================
-       5. RENDER ALL-IN-ONE TOPIC RESULT (MULTIPLE DIAGRAMS + NOTES + QUESTIONS)
+       5. RENDER ALL-IN-ONE TOPIC RESULT
        ========================================================================== */
     const subjectTopics = {
       anatomy: ["Heart", "Nephron", "Cell", "Lungs", "Stomach", "Brain"],
@@ -1027,6 +1377,10 @@
 
     function renderAllInOneTopic() {
       const container = document.getElementById("allInOneTopicContainer");
+      if (state.loadingTopic) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-sky-50 border border-sky-200 text-center text-xs font-extrabold text-sky-800">🤖 Gemini AI is generating diagrams, notes &amp; exam questions for "${escapeAttr(state.currentTopic)}"...</div>`;
+        return;
+      }
       const data = resolveTopicData(state.currentTopic);
       const mode = state.selectedQType;
 
@@ -1035,7 +1389,7 @@
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">${data.subject}</span>
             <h2 class="font-extrabold text-base mt-1">${data.title}</h2>
-            <p class="text-[11px] text-white/90">${data.diagrams.length} Labeled Diagrams • Complete Notes • 1M/5M/15M Questions</p>
+            <p class="text-[11px] text-white/90">${data.diagrams.length} Textbook Diagrams • Complete Notes • 1M/5M/15M Questions</p>
           </div>
           <button id="speakFullTopicBtn" class="px-3 py-2 rounded-xl bg-white text-rose-600 text-xs font-extrabold shadow shrink-0 active:scale-95">
             🔊 Listen
@@ -1047,8 +1401,8 @@
         html += `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-sm text-slate-900">🫀 Labeled Diagrams (${data.diagrams.length} Views)</h3>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Tap Voice</span>
+              <h3 class="font-extrabold text-sm text-slate-900">🫀 Detailed Textbook Diagrams (${data.diagrams.length} Views)</h3>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Medical Atlas</span>
             </div>
             <div class="space-y-3">
               ${data.diagrams.map((d) => `
@@ -1057,7 +1411,7 @@
                     <span class="text-xs font-extrabold text-rose-700">${d.label}</span>
                     <button data-dvoice="${d.voice.replace(/"/g, '&quot;')}" class="speak-diag-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Explain</button>
                   </div>
-                  <div class="flex justify-center bg-white rounded-xl p-2 border border-slate-100">
+                  <div class="flex justify-center bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-2xs">
                     ${d.svg}
                   </div>
                   <p class="text-[11px] text-slate-600 leading-relaxed">${d.voice}</p>
@@ -1179,7 +1533,7 @@
             <span class="text-xs font-extrabold text-rose-700">${d.label}</span>
             <button data-dvoice="${d.voice.replace(/"/g, '&quot;')}" class="atlas-speak-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Speak</button>
           </div>
-          <div class="flex justify-center bg-white rounded-xl p-2 border border-slate-100">${d.svg}</div>
+          <div class="flex justify-center bg-white rounded-xl p-2.5 border border-slate-100">${d.svg}</div>
           <p class="text-xs text-slate-700 leading-relaxed">${d.voice}</p>
         </div>
       `).join("");
@@ -1234,7 +1588,7 @@
     }
 
     /* ==========================================================================
-       7. STORIES, HIGHLIGHTS, DIRECTORY (@USERNAME SEARCH) & INDIVIDUAL 1-ON-1 DM
+       7. STORIES, HIGHLIGHTS & 100% REAL STUDENT DIRECTORY (NO FAKE ACCOUNTS)
        ========================================================================== */
     function renderStories() {
       const row = document.getElementById("storiesRow");
@@ -1261,7 +1615,7 @@
           document.getElementById("adminStoryTitle").focus();
           showToast("👑 Post a live story from your Admin Panel below!");
         } else {
-          showToast("Only verified Admin can broadcast public stories.");
+          showToast("Only verified Owner Admin can broadcast public stories.");
         }
       };
 
@@ -1296,74 +1650,91 @@
       });
     }
 
-    function getAllStudentsList() {
-      const list = [...defaultStudents];
-      if (state.user && state.user.email) {
-        const exists = list.some((s) => s.email?.toLowerCase() === state.user.email.toLowerCase());
-        if (!exists) {
-          list.unshift({
-            id: "stu_" + state.user.email.toLowerCase(),
-            name: state.user.displayName || "Student",
-            handle: makeUsername(state.user.displayName, state.user.email),
-            email: state.user.email,
-            role: state.isAdmin ? "👑 Admin" : (state.isPro ? "Pro" : "Sem 1"),
-            college: "RUHS B.Sc. Nursing"
-          });
-        }
-      }
-      return list;
-    }
-
-    function buildStudentCardsHtml(filtered, query) {
+    function buildRealStudentCardsHtml(filtered, query) {
       if (filtered.length === 0) {
-        return `<p class="text-xs text-slate-500 text-center py-3">No student found matching "${query}". Try searching @anjali or Rohit.</p>`;
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-1">
+            <p class="text-xs font-bold text-slate-700">${query ? `No verified student found for "${query}".` : "No verified students signed in yet."}</p>
+            <p class="text-[11px] text-slate-500">All fake accounts have been deleted. Only real students who verify via Google OAuth appear here.</p>
+          </div>
+        `;
       }
       return filtered.map((stu) => {
         const initials = (stu.name || "S").slice(0, 1).toUpperCase();
+        const delBtn = state.isAdmin && !checkIsOwnerAdmin(stu.email)
+          ? `<button data-delmail="${stu.email}" class="admin-del-user-btn px-2 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-[10px] font-extrabold">🗑️</button>`
+          : "";
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-full insta-gradient text-white font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>
+              ${stu.photoURL
+                ? `<img src="${stu.photoURL}" class="w-9 h-9 rounded-full object-cover shrink-0" />`
+                : `<div class="w-9 h-9 rounded-full insta-gradient text-white font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>`
+              }
               <div class="min-w-0">
                 <div class="flex items-center gap-1">
                   <p class="text-xs font-extrabold text-slate-900 truncate">${stu.name}</p>
-                  <span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-700 shrink-0">${stu.role}</span>
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-700 shrink-0">✓ ${stu.role}</span>
                 </div>
                 <p class="text-[11px] font-bold text-sky-700 truncate">${stu.handle}</p>
-                <p class="text-[10px] text-slate-500 truncate">${stu.college || "RUHS Sem 1"}</p>
               </div>
             </div>
-            <button data-stuid="${stu.id}" class="open-peer-dm-btn px-3 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-extrabold shadow-xs active:scale-95 shrink-0">
-              💬 Message
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-stuemail="${stu.email}" class="open-peer-dm-btn px-3 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-extrabold shadow-xs active:scale-95">
+                💬 Message
+              </button>
+              ${delBtn}
+            </div>
           </div>
         `;
       }).join("");
     }
 
+    function bindDirectoryActions(container, list) {
+      container.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
+        btn.onclick = () => {
+          if (!state.user) {
+            showToast("🔐 Please sign in with your real Google account first to message students.");
+            document.getElementById("authModal").classList.remove("hidden");
+            return;
+          }
+          const peer = list.find((s) => s.email === btn.dataset.stuemail);
+          if (peer) openPeerDmModal(peer);
+        };
+      });
+      container.querySelectorAll(".admin-del-user-btn").forEach((btn) => {
+        btn.onclick = () => {
+          if (!state.isAdmin) return;
+          const targetMail = btn.dataset.delmail;
+          state.verifiedStudents = state.verifiedStudents.filter((s) => s.email !== targetMail);
+          localStorage.setItem("ruhs_real_verified_users", JSON.stringify(state.verifiedStudents));
+          if (fbDb) {
+            deleteDoc(doc(fbDb, "verified_students", targetMail)).catch(() => {});
+          }
+          renderStudentDirectory();
+          showToast("🗑️ Removed account from directory.");
+        };
+      });
+    }
+
     function renderStudentDirectory() {
-      const all = getAllStudentsList();
+      const all = state.verifiedStudents;
 
       const homeQ = (document.getElementById("homeUserSearchInput")?.value || "").trim().toLowerCase();
       const homeClear = document.getElementById("clearHomeUserSearchBtn");
       if (homeClear) homeClear.classList.toggle("hidden", !homeQ);
 
       const homeFiltered = homeQ
-        ? all.filter((s) => s.name.toLowerCase().includes(homeQ) || s.handle.toLowerCase().includes(homeQ) || (s.college && s.college.toLowerCase().includes(homeQ)))
+        ? all.filter((s) => s.name.toLowerCase().includes(homeQ) || s.handle.toLowerCase().includes(homeQ))
         : all;
 
       const homeBadge = document.getElementById("homeDirectoryCountBadge");
-      if (homeBadge) homeBadge.textContent = `${homeFiltered.length} Found`;
+      if (homeBadge) homeBadge.textContent = `${homeFiltered.length} Verified`;
 
       const homeMount = document.getElementById("homeStudentDirectoryList");
       if (homeMount) {
-        homeMount.innerHTML = buildStudentCardsHtml(homeFiltered, homeQ);
-        homeMount.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
-          btn.onclick = () => {
-            const peer = all.find((s) => s.id === btn.dataset.stuid);
-            if (peer) openPeerDmModal(peer);
-          };
-        });
+        homeMount.innerHTML = buildRealStudentCardsHtml(homeFiltered, homeQ);
+        bindDirectoryActions(homeMount, all);
       }
 
       const profQ = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
@@ -1371,21 +1742,16 @@
       if (profClear) profClear.classList.toggle("hidden", !profQ);
 
       const profFiltered = profQ
-        ? all.filter((s) => s.name.toLowerCase().includes(profQ) || s.handle.toLowerCase().includes(profQ) || (s.college && s.college.toLowerCase().includes(profQ)))
+        ? all.filter((s) => s.name.toLowerCase().includes(profQ) || s.handle.toLowerCase().includes(profQ))
         : all;
 
       const profBadge = document.getElementById("directoryCountBadge");
-      if (profBadge) profBadge.textContent = `${profFiltered.length} Found`;
+      if (profBadge) profBadge.textContent = `${profFiltered.length} Verified`;
 
       const profMount = document.getElementById("studentDirectoryList");
       if (profMount) {
-        profMount.innerHTML = buildStudentCardsHtml(profFiltered, profQ);
-        profMount.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
-          btn.onclick = () => {
-            const peer = all.find((s) => s.id === btn.dataset.stuid);
-            if (peer) openPeerDmModal(peer);
-          };
-        });
+        profMount.innerHTML = buildRealStudentCardsHtml(profFiltered, profQ);
+        bindDirectoryActions(profMount, all);
       }
     }
 
@@ -1393,15 +1759,10 @@
       state.activeDmPeer = peer;
       document.getElementById("dmRecipientAvatar").textContent = (peer.name || "S").slice(0, 1).toUpperCase();
       document.getElementById("dmRecipientName").textContent = peer.name;
-      document.getElementById("dmRecipientHandle").textContent = `${peer.handle} • Direct Chat`;
+      document.getElementById("dmRecipientHandle").textContent = `${peer.handle} • Verified Google User`;
 
-      if (!state.dmThreads[peer.id]) {
-        state.dmThreads[peer.id] = [
-          {
-            sender: "peer",
-            text: `Hi! Main ${peer.name} (${peer.handle}) hoon. RUHS Sem 1 notes ya study discussion ke liye message karein!`
-          }
-        ];
+      if (!state.dmThreads[peer.email]) {
+        state.dmThreads[peer.email] = [];
       }
       renderDmMessages();
       document.getElementById("dmModal").classList.remove("hidden");
@@ -1409,8 +1770,12 @@
 
     function renderDmMessages() {
       const box = document.getElementById("dmMessagesBox");
-      const peerId = state.activeDmPeer?.id || "admin_hub";
-      const msgs = state.dmThreads[peerId] || [];
+      const peerKey = state.activeDmPeer?.email || ADMIN_EMAIL;
+      const msgs = state.dmThreads[peerKey] || [];
+      if (msgs.length === 0) {
+        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Start a real 1-on-1 message with ${state.activeDmPeer?.name || "Admin"}.</p>`;
+        return;
+      }
       box.innerHTML = msgs.map((m) => `
         <div class="flex ${m.sender === "me" ? "justify-end" : "justify-start"}">
           <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
@@ -1438,30 +1803,55 @@
 
     function getBotReply(rawQ) {
       const q = rawQ.toLowerCase();
-      if (q.includes("pro") || q.includes("unlock") || q.includes("qr") || q.includes("utr") || q.includes("pay") || q.includes("199")) {
-        return "👑 Pro Unlock Guide:\n1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.\n2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.\n3. Payment ke baad apna 12-digit UTR number submit karein—Admin approve karte hi aapka Pro unlock ho jayega!";
+      if (q.includes("pro") || q.includes("pay") || q.includes("phonepe") || q.includes("paytm") || q.includes("gpay") || q.includes("utr")) {
+        return "💳 PhonePe, Paytm & Google Pay Payment Guide:\n1. Profile tab mein 'Upgrade to Pro' par jayein aur ₹199, ₹259 ya ₹399 plan chunein.\n2. Apne UPI app (PhonePe, Paytm ya Google Pay) par tap karein—exact amount pehle se bhara hua aayega!\n3. Payment ke baad 12-digit UTR submit karein.";
       }
-      if (q.includes("message") || q.includes("dm") || q.includes("student") || q.includes("username")) {
-        return "💬 Alag-Alag Student ko Message kaise karein:\n1. Home screen par neeche '2. Student Profile Search' box mein jayein.\n2. @username ya naam (jaise @anjali, Rohit) search karein.\n3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
+      if (q.includes("google") || q.includes("login") || q.includes("fake")) {
+        return "🔐 Anti-Fake Login Policy:\nApp mein manual fake Gmail type karna band kar diya gaya hai. Sirf real Google Account popup (OAuth 2.0) se hi login, follow aur message allowed hai.";
       }
       if (q.includes("heart") || q.includes("cardiac")) {
-        return "❤️ Heart ke 4 Diagrams aur Full Notes dekhne ke liye upar Search Bar mein 'Heart' likhkar Search dabayein!";
+        return "❤️ Heart ke 4 detailed textbook diagrams aur notes dekhne ke liye upar Search Bar mein 'Heart' likhkar Search dabayein!";
       }
       if (q.includes("pattern") || q.includes("exam") || q.includes("ruhs")) {
         return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:\n• Applied Anatomy & Physiology (75 Marks combined)\n• Applied Sociology & Psychology (75 Marks combined)\n• Long Essay = 15 Marks, Short Notes = 5 Marks, MCQ = 1 Mark.";
       }
-      return `✅ "${rawQ}" ke 3–4 diagrams, full notes aur exam questions ek saath dekhne ke liye Home screen ke upar wale Search Bar mein "${rawQ}" likhkar Search dabayein!`;
+      return `✅ "${rawQ}" ke detailed textbook diagrams, full notes aur exam questions ek saath dekhne ke liye Home screen ke upar wale Search Bar mein "${rawQ}" likhkar Search dabayein!`;
     }
 
-    function sendBotQuery(text) {
+    async function sendBotQuery(text) {
       const q = (text || "").trim();
       if (!q) return;
       state.botHistory.push({ sender: "user", text: q });
       renderBotMessages();
+
+      if (state.geminiApiKey) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{ text: `You are a concise, helpful RUHS B.Sc. Nursing Sem 1 assistant in Hinglish/English. Answer clearly: ${q}` }]
+              }]
+            })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            const reply = j?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (reply) {
+              state.botHistory.push({ sender: "bot", text: reply });
+              renderBotMessages();
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
       setTimeout(() => {
         state.botHistory.push({ sender: "bot", text: getBotReply(q) });
         renderBotMessages();
-      }, 300);
+      }, 250);
     }
 
     /* ==========================================================================
@@ -1469,7 +1859,7 @@
        ========================================================================== */
     function handleUtrSubmit() {
       if (!state.user) {
-        showToast("⚠️ Please sign in with your Gmail first!");
+        showToast("🔐 Please sign in with your real Google account first!");
         document.getElementById("authModal").classList.remove("hidden");
         return;
       }
@@ -1577,7 +1967,7 @@
     }
 
     /* ==========================================================================
-       10. NAVIGATION & EVENT LISTENERS
+       10. NAVIGATION, UPI APP BUTTONS & REAL GOOGLE OAUTH EVENT LISTENERS
        ========================================================================== */
     function switchTab(tabName, scrollToPay = false) {
       document.querySelectorAll(".tab-view").forEach((sec) => sec.classList.add("hidden"));
@@ -1616,7 +2006,7 @@
     const topSearchInp = document.getElementById("topTopicSearchInput");
     const clearTopBtn = document.getElementById("clearTopSearchBtn");
 
-    function runTopTopicSearch() {
+    async function runTopTopicSearch() {
       const val = topSearchInp.value.trim();
       if (!val) {
         showToast("Type any topic name to search!");
@@ -1625,8 +2015,20 @@
       state.currentTopic = val;
       clearTopBtn.classList.remove("hidden");
       renderQuickChips();
+      if (state.geminiApiKey && !state.geminiTopicCache[val.toLowerCase()]) {
+        state.loadingTopic = true;
+        renderAllInOneTopic();
+        showToast(`🤖 Fetching "${val}" from Gemini AI...`);
+        try {
+          await fetchTopicFromGeminiIfConfigured(val);
+        } catch (e) {
+          showToast("⚠️ Gemini fetch failed; showing local RUHS guide.");
+        } finally {
+          state.loadingTopic = false;
+        }
+      }
       renderAllInOneTopic();
-      showToast(`✨ Showing Diagrams + Notes + Questions for "${val}"`);
+      showToast(`✨ Showing Diagrams + Notes + Qs for "${val}"`);
     }
 
     document.getElementById("topSearchGoBtn").onclick = runTopTopicSearch;
@@ -1676,10 +2078,12 @@
       renderStudentDirectory();
     };
 
-    document.getElementById("googleAuthBtn").onclick = () => {
+    // Real Google OAuth Sign-In / Sign-Out
+    document.getElementById("googleAuthBtn").onclick = async () => {
       if (state.user) {
+        if (fbAuth) await signOut(fbAuth).catch(() => {});
         state.user = null;
-        localStorage.removeItem("ruhs_user");
+        localStorage.removeItem("ruhs_verified_session");
         syncUserRoleUI();
         showToast("Signed out.");
       } else {
@@ -1687,41 +2091,75 @@
       }
     };
     document.getElementById("closeAuthModalBtn").onclick = () => document.getElementById("authModal").classList.add("hidden");
-    document.getElementById("confirmLoginBtn").onclick = () => {
-      const name = document.getElementById("loginNameInput").value.trim() || "Student";
-      const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
-      if (!email || !email.includes("@")) {
-        showToast("⚠️ Please enter a valid Gmail address.");
+
+    document.getElementById("realGooglePopupBtn").onclick = async () => {
+      if (!fbAuth || !fbProvider) {
+        document.getElementById("authModal").classList.add("hidden");
+        document.getElementById("firebaseModal").classList.remove("hidden");
+        showToast("⚙️ Paste your Firebase Web Config first to activate real Google OAuth Sign-In.");
         return;
       }
-      state.user = { displayName: name, email };
-      localStorage.setItem("ruhs_user", JSON.stringify(state.user));
-      document.getElementById("authModal").classList.add("hidden");
-      syncUserRoleUI();
-      showToast(checkIsOwnerAdmin(email) ? "👑 Welcome Owner Admin!" : `✅ Logged in as ${name}`);
+      try {
+        const result = await signInWithPopup(fbAuth, fbProvider);
+        const u = result.user;
+        if (!u || !u.emailVerified) {
+          showToast("⚠️ Only Google-verified accounts are permitted.");
+          return;
+        }
+        state.user = {
+          uid: u.uid,
+          displayName: u.displayName || u.email.split("@")[0],
+          email: u.email.toLowerCase(),
+          photoURL: u.photoURL || ""
+        };
+        localStorage.setItem("ruhs_verified_session", JSON.stringify(state.user));
+        registerRealVerifiedUser(state.user);
+        document.getElementById("authModal").classList.add("hidden");
+        syncUserRoleUI();
+        showToast(checkIsOwnerAdmin(state.user.email) ? "👑 Welcome Verified Owner Admin!" : `✅ Verified Google Sign-In: ${state.user.displayName}`);
+      } catch (err) {
+        showToast("❌ Google Sign-In cancelled or domain not authorized in Firebase Console.");
+      }
     };
 
-    document.getElementById("openAdminDmBtn").onclick = () => openPeerDmModal(defaultStudents[0]);
+    document.getElementById("followToggleBtn").onclick = () => {
+      if (!state.user) {
+        showToast("🔐 Sign in with your real Google account to follow!");
+        document.getElementById("authModal").classList.remove("hidden");
+        return;
+      }
+      const mail = state.user.email.toLowerCase();
+      const idx = state.realFollowers.indexOf(mail);
+      if (idx >= 0) {
+        state.realFollowers.splice(idx, 1);
+        showToast("Unfollowed.");
+      } else {
+        state.realFollowers.push(mail);
+        showToast("✅ Followed with your verified Google account!");
+      }
+      localStorage.setItem("ruhs_real_followers", JSON.stringify(state.realFollowers));
+      syncUserRoleUI();
+    };
+
+    document.getElementById("openAdminDmBtn").onclick = () => {
+      if (!state.user) {
+        showToast("🔐 Sign in with Google first to message Admin!");
+        document.getElementById("authModal").classList.remove("hidden");
+        return;
+      }
+      openPeerDmModal({ name: "RUHS Owner Admin", handle: "@ruhs_admin", email: ADMIN_EMAIL });
+    };
     document.getElementById("closeDmModalBtn").onclick = () => document.getElementById("dmModal").classList.add("hidden");
     document.getElementById("sendDmBtn").onclick = () => {
       const inp = document.getElementById("dmInput");
       const txt = inp.value.trim();
-      if (!txt) return;
-      const peer = state.activeDmPeer || defaultStudents[0];
-      if (!state.dmThreads[peer.id]) state.dmThreads[peer.id] = [];
-      state.dmThreads[peer.id].push({ sender: "me", text: txt });
+      if (!txt || !state.user) return;
+      const peerMail = state.activeDmPeer?.email || ADMIN_EMAIL;
+      if (!state.dmThreads[peerMail]) state.dmThreads[peerMail] = [];
+      state.dmThreads[peerMail].push({ sender: "me", text: txt });
       inp.value = "";
       localStorage.setItem("ruhs_dm_threads", JSON.stringify(state.dmThreads));
       renderDmMessages();
-
-      setTimeout(() => {
-        state.dmThreads[peer.id].push({
-          sender: "peer",
-          text: `Message received by ${peer.name} (${peer.handle})! Main jald hi reply karunga.`
-        });
-        localStorage.setItem("ruhs_dm_threads", JSON.stringify(state.dmThreads));
-        renderDmMessages();
-      }, 600);
     };
 
     function openHelpBot() {
@@ -1750,16 +2188,6 @@
     document.getElementById("playPodcastBtn").onclick = () => speakText(`${activePodcast.title}. ${activePodcast.summary}`);
     document.getElementById("pausePodcastBtn").onclick = () => window.speechSynthesis && window.speechSynthesis.cancel();
 
-    document.getElementById("followToggleBtn").onclick = () => {
-      state.following = !state.following;
-      state.followersCount += state.following ? 1 : -1;
-      document.getElementById("followersCountEl").textContent = state.followersCount.toLocaleString();
-      const btn = document.getElementById("followToggleBtn");
-      btn.textContent = state.following ? "Following ✓" : "+ Follow";
-      btn.className = state.following
-        ? "py-2 rounded-xl bg-slate-200 text-slate-900 font-extrabold text-xs"
-        : "py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm";
-    };
     document.getElementById("closeStoryModalBtn").onclick = () => {
       document.getElementById("storyModal").classList.add("hidden");
       window.speechSynthesis && window.speechSynthesis.cancel();
@@ -1768,6 +2196,7 @@
       speakText(document.getElementById("storyModalBody").textContent);
     };
 
+    // Plan Cards -> Dynamically Update PhonePe, Paytm, GPay & UTR Button Amounts!
     document.querySelectorAll(".plan-card-btn").forEach((btn) => {
       btn.onclick = () => {
         state.selectedPlan = { name: btn.dataset.plan, amount: Number(btn.dataset.amount), days: Number(btn.dataset.days) };
@@ -1777,9 +2206,24 @@
             ? "plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition"
             : "plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition";
         });
-        document.getElementById("selectedPlanLabel").textContent = `Selected: ${state.selectedPlan.name} Plan — ₹${state.selectedPlan.amount}`;
+        syncSelectedPlanAmounts();
       };
     });
+
+    // Direct UPI App Buttons (PhonePe / Paytm / Google Pay)
+    document.querySelectorAll(".upi-direct-btn").forEach((btn) => {
+      btn.onclick = () => launchDirectUpiApp(btn.dataset.upiapp);
+    });
+
+    // Optional Collapsible QR Drawer
+    document.getElementById("toggleQrDrawerBtn").onclick = () => {
+      const drawer = document.getElementById("qrScannerDrawer");
+      const isHidden = drawer.classList.toggle("hidden");
+      document.getElementById("toggleQrDrawerBtn").textContent = isHidden
+        ? `Show QR Code (₹${state.selectedPlan.amount})`
+        : "Hide QR Code";
+    };
+
     document.getElementById("submitUtrBtn").onclick = handleUtrSubmit;
 
     document.getElementById("adminPostStoryBtn").onclick = () => {
@@ -1793,27 +2237,75 @@
       state.stories.unshift({ title, text, author: "RUHS Nursing Pro • Admin" });
       localStorage.setItem("ruhs_stories", JSON.stringify(state.stories));
       renderStories();
+      syncUserRoleUI();
       document.getElementById("adminStoryTitle").value = "";
       document.getElementById("adminStoryBody").value = "";
       showToast("📢 Live Story published to all students!");
     };
 
-    document.getElementById("openFirebaseSetupBtn").onclick = () => document.getElementById("firebaseModal").classList.remove("hidden");
+    document.getElementById("openFirebaseSetupBtn").onclick = () => {
+      document.getElementById("merchantUpiInput").value = state.merchantUpi;
+      document.getElementById("geminiApiKeyInput").value = state.geminiApiKey;
+      document.getElementById("firebaseModal").classList.remove("hidden");
+    };
     document.getElementById("closeFirebaseModalBtn").onclick = () => document.getElementById("firebaseModal").classList.add("hidden");
     document.getElementById("saveFirebaseConfigBtn").onclick = () => {
-      try {
-        const parsed = JSON.parse(document.getElementById("firebaseConfigJson").value);
-        localStorage.setItem("ruhs_fb_config", JSON.stringify(parsed));
-        showToast("✅ Config saved! Reloading...");
-        setTimeout(() => location.reload(), 800);
-      } catch (e) {
-        showToast("❌ Invalid JSON format.");
+      const newGeminiKey = document.getElementById("geminiApiKeyInput").value.trim();
+      state.geminiApiKey = newGeminiKey;
+      localStorage.setItem("ruhs_gemini_api_key", newGeminiKey);
+
+      const newUpi = document.getElementById("merchantUpiInput").value.trim();
+      if (newUpi && newUpi.includes("@")) {
+        state.merchantUpi = newUpi;
+        localStorage.setItem("ruhs_merchant_upi", newUpi);
       }
+      const rawJson = document.getElementById("firebaseConfigJson").value.trim();
+      if (rawJson) {
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (!parsed.apiKey) throw new Error("Missing apiKey");
+          localStorage.setItem("ruhs_fb_config", JSON.stringify(parsed));
+        } catch (e) {
+          showToast("❌ Invalid Firebase JSON config.");
+          return;
+        }
+      }
+      showToast("✅ Settings saved! Reloading...");
+      setTimeout(() => location.reload(), 800);
     };
 
     /* ==========================================================================
-       11. INITIAL BOOT
+       11. INITIAL BOOT & AUTH LISTENER
        ========================================================================== */
+    if (fbAuth) {
+      onAuthStateChanged(fbAuth, (firebaseUser) => {
+        if (firebaseUser && firebaseUser.emailVerified) {
+          state.user = {
+            uid: firebaseUser.uid,
+            displayName: firebaseUser.displayName || firebaseUser.email.split("@")[0],
+            email: firebaseUser.email.toLowerCase(),
+            photoURL: firebaseUser.photoURL || ""
+          };
+          registerRealVerifiedUser(state.user);
+        } else {
+          state.user = null;
+        }
+        syncUserRoleUI();
+      });
+    }
+
+    if (fbDb) {
+      onSnapshot(collection(fbDb, "verified_students"), (snap) => {
+        const arr = [];
+        snap.forEach((d) => arr.push(d.data()));
+        if (arr.length > 0) {
+          state.verifiedStudents = arr;
+          localStorage.setItem("ruhs_real_verified_users", JSON.stringify(arr));
+          renderStudentDirectory();
+        }
+      }, () => {});
+    }
+
     renderStories();
     renderHighlights();
     renderQuickChips();
