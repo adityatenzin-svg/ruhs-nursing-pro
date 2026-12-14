@@ -8,24 +8,22 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="RUHS Pro" />
   <title>RUHS Nursing Pro • B.Sc. Nursing Sem 1</title>
-  <!-- Exact App Icon Binding for Home Screen & Browser Tab -->
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
   <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
   </script>
-  
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-  body {
+    body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #fafafa;
+      background-color: #f1f5f9;
       color: #111827;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -55,51 +53,48 @@
     .phonepe-purple {
       background-color: #5f259f;
     }
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-    .animate-pulse-soft {
-      animation: pulseRing 2.4s infinite ease-in-out;
-    }
   </style>
 </head>
 <body class="bg-slate-100 min-h-screen flex justify-center">
-  <!-- Mobile App Shell -->
   <div id="appShell" class="w-full max-w-md bg-white min-h-screen shadow-2xl flex flex-col relative overflow-x-hidden">
 
     <!-- Top Sticky Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <img src="icon.png" alt="RUHS Pro" onerror="this.src='https://placehold.co/80x80/dc2743/ffffff?text=RP'" class="w-9 h-9 rounded-xl object-cover shadow-sm border border-pink-200 shrink-0" />
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 py-2.5 flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="icon.png" alt="RUHS Pro" onerror="this.src='https://placehold.co/80x80/dc2743/ffffff?text=RP'" class="w-8 h-8 rounded-xl object-cover shadow-sm border border-pink-200 shrink-0" />
         <div class="truncate">
           <div class="flex items-center gap-1">
-            <h1 class="font-extrabold text-base tracking-tight insta-text truncate">RUHS Nursing Pro</h1>
-            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-bold shrink-0">✓</span>
+            <h1 class="font-extrabold text-sm tracking-tight insta-text truncate">RUHS Nursing Pro</h1>
+            <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-sky-500 text-white text-[9px] font-bold shrink-0">✓</span>
           </div>
-          <p id="headerSub" class="text-[11px] text-slate-500 font-medium truncate">B.Sc. Nursing Sem 1 • Jaipur</p>
+          <p id="headerSub" class="text-[10px] text-slate-500 font-medium truncate">B.Sc. Nursing Sem 1 • Jaipur</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Admin Quick Badge (Visible ONLY when aditaytenzin@gmail.com logs in) -->
-        <button id="headerAdminBtn" class="hidden px-2.5 py-1.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold shadow-sm active:scale-95 transition">
+      <div class="flex items-center gap-1 shrink-0">
+        <!-- Admin Quick Badge (Visible ONLY when adityatenzin@gmail.com logs in) -->
+        <button id="headerAdminBtn" class="hidden px-2 py-1 rounded-full bg-amber-500 text-white text-[10px] font-extrabold shadow-sm active:scale-95 transition">
           👑 Admin
         </button>
 
+        <!-- Help Chatbot Quick Button -->
+        <button id="openHelpBotBtn" class="px-2 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-extrabold active:scale-95 transition">
+          🤖 Help
+        </button>
+
         <!-- Direct Go Pro Quick Button -->
-        <button id="headerProBtn" class="px-2.5 py-1.5 rounded-full insta-gradient text-white text-[11px] font-extrabold shadow-sm active:scale-95 transition">
-          👑 Pro ₹199
+        <button id="headerProBtn" class="px-2 py-1 rounded-full insta-gradient text-white text-[10px] font-extrabold shadow-sm active:scale-95 transition">
+          👑 Pro
         </button>
 
         <!-- Bilingual HI / EN Toggle -->
-        <button id="langToggleBtn" class="px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold border border-slate-200 active:scale-95 transition">
-          हिंदी / EN
+        <button id="langToggleBtn" class="px-2 py-1 rounded-full bg-slate-100 text-slate-800 text-[10px] font-bold border border-slate-200 active:scale-95 transition">
+          HI/EN
         </button>
       </div>
     </header>
 
-    <!-- Verified Auth Banner (Sign In with Google) -->
+    <!-- Verified Auth Banner -->
     <div id="authStrip" class="bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 border-b border-pink-100 px-3.5 py-2 flex items-center justify-between gap-2">
       <div class="min-w-0">
         <p id="authStatusLine" class="text-xs font-semibold text-slate-800 truncate">Sign in with your Gmail to sync Pro &amp; Notes</p>
@@ -114,44 +109,44 @@
     <!-- Main Scrollable Viewport -->
     <main class="flex-1 pb-24 overflow-y-auto">
 
-      <!-- ==================== TAB 1: HOME & QUESTIONS ==================== -->
-      <section id="tab-home" class="tab-view space-y-4">
+      <!-- ==================== TAB 1: HOME & TOP TOPIC SEARCH ==================== -->
+      <section id="tab-home" class="tab-view space-y-3.5">
+        <!-- TOP STICKY TOPIC SEARCH BAR -->
+        <div class="bg-white border-b border-slate-200 px-3.5 pt-3 pb-3 shadow-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">🔍 Quick Topic Search (RUHS Sem 1)</span>
+            <span id="planPillHome" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Free Plan</span>
+          </div>
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <input id="topTopicSearchInput" type="search" placeholder="Search topic (Heart, Cell, Nephron, Stress, Family)..." class="w-full rounded-xl border-2 border-rose-200 bg-rose-50/30 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-rose-500 focus:bg-white transition" />
+              <button id="clearTopSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
+            </div>
+            <button id="topSearchGoBtn" class="px-4 py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition shrink-0">
+              Search
+            </button>
+          </div>
+          <!-- Quick Topic Chips -->
+          <div id="quickTopicChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+        </div>
+
         <!-- Instagram-Style Stories Bar -->
-        <div class="bg-white border-b border-slate-100 pt-3 pb-2.5 px-3">
+        <div class="bg-white border-b border-slate-100 py-2.5 px-3">
           <div id="storiesRow" class="flex items-center gap-3 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- Subject Filter & Dynamic Exam Question Generator -->
+        <!-- Subject Filter & Question Type Switcher -->
         <div class="px-3.5 space-y-3">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-700" data-i18n="ruhs_badge">RUHS Sem 1 Blueprint</span>
-                <h2 class="font-extrabold text-base text-slate-900 mt-1" data-i18n="qgen_title">Topic Exam Question Generator</h2>
-              </div>
-              <span id="planPillHome" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Free Plan</span>
-            </div>
-
-            <!-- Subject Selector -->
-            <div class="grid grid-cols-1 gap-2">
-              <select id="subjectSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-rose-500">
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <select id="subjectSelect" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-rose-500">
                 <option value="anatomy">🦴 Applied Anatomy (Sem 1)</option>
                 <option value="physiology">❤️ Applied Physiology (Sem 1)</option>
                 <option value="sociology">🌍 Applied Sociology (Sem 1)</option>
                 <option value="psychology">🧠 Applied Psychology (Sem 1)</option>
                 <option value="nursing">🩺 Nursing Foundation I (Sem 1)</option>
               </select>
-
-              <div class="flex gap-2">
-                <input id="topicSearchInput" type="text" placeholder="Enter topic (e.g., Heart, Cell, Nephron, Socialization)..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium focus:outline-none focus:border-rose-500" />
-                <button id="generateQuestionsBtn" class="px-4 py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition shrink-0" data-i18n="btn_generate">
-                  Generate
-                </button>
-              </div>
             </div>
-
-            <!-- Quick Topic Chips -->
-            <div id="quickTopicChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
 
             <!-- Question Type Tabs (MCQ / Short 5M / Long 15M) -->
             <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
@@ -171,18 +166,16 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-extrabold text-base text-slate-900" data-i18n="diag_title">Voice Anatomy Diagrams</h2>
-              <p class="text-xs text-slate-500" data-i18n="diag_sub">Tap any labeled part to hear Hindi + English explanation</p>
+              <h2 class="font-extrabold text-base text-slate-900">Voice Anatomy Diagrams</h2>
+              <p class="text-xs text-slate-500">Tap any labeled part to hear Hindi + English explanation</p>
             </div>
             <button id="stopSpeechBtn" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold border border-rose-200">
               🔇 Stop
             </button>
           </div>
 
-          <!-- Diagram Selector Pills -->
           <div id="diagramSelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-          <!-- Interactive SVG Diagram Stage -->
           <div id="diagramCanvasBox" class="bg-gradient-to-b from-slate-50 to-pink-50/40 rounded-2xl border border-slate-200 p-3 flex flex-col items-center">
             <div id="svgDiagramMount" class="w-full max-w-[300px] flex justify-center"></div>
             <div id="voiceReadoutCard" class="w-full mt-3 bg-white rounded-xl p-3 border border-pink-200 shadow-sm">
@@ -194,7 +187,6 @@
             </div>
           </div>
 
-          <!-- Clickable Part Buttons -->
           <div id="diagramPartsGrid" class="grid grid-cols-2 gap-2"></div>
         </div>
       </section>
@@ -204,17 +196,16 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-extrabold text-base text-slate-900" data-i18n="pod_title">Bilingual Revision Podcasts</h2>
-              <p class="text-xs text-slate-500" data-i18n="pod_sub">Listen to 5-min exam summaries while commuting</p>
+              <h2 class="font-extrabold text-base text-slate-900">Bilingual Revision Podcasts</h2>
+              <p class="text-xs text-slate-500">Listen to 5-min exam summaries while commuting</p>
             </div>
             <span class="text-lg">🎧</span>
           </div>
 
-          <!-- Active Podcast Player Card -->
           <div class="rounded-2xl insta-gradient p-4 text-white shadow-md space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Now Playing</span>
-              <span id="podLangBadge" class="text-[10px] font-bold bg-black/25 px-2 py-0.5 rounded-full">Hindi + English</span>
+              <span class="text-[10px] font-bold bg-black/25 px-2 py-0.5 rounded-full">Hindi + English</span>
             </div>
             <h3 id="activePodTitle" class="font-extrabold text-sm">Ep 1: Cardiac Cycle &amp; Heart Sounds (0.8 sec)</h3>
             <p id="activePodSummary" class="text-xs text-white/90 leading-relaxed">Complete breakdown of Atrial Systole, Ventricular Systole, Joint Diastole, and Lub-Dub sounds for 15-mark answers.</p>
@@ -228,12 +219,11 @@
             </div>
           </div>
 
-          <!-- Episode List -->
           <div id="podcastList" class="space-y-2.5"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 4 (FAR RIGHT): INSTAGRAM PROFILE + QR PAY + ADMIN ==================== -->
+      <!-- ==================== TAB 4: PROFILE + USERNAME SEARCH + 1-ON-1 DM + ADMIN ==================== -->
       <section id="tab-profile" class="tab-view hidden px-3.5 pt-3.5 space-y-4">
         <!-- Instagram-Style Profile Header Card -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -242,10 +232,10 @@
               <img src="icon.png" alt="Profile" onerror="this.src='https://placehold.co/120x120/dc2743/ffffff?text=RUHS'" class="w-16 h-16 rounded-full object-cover bg-white border-2 border-white" />
             </div>
             <div class="flex-1 grid grid-cols-3 text-center">
-              <button id="statPostsBtn" class="py-1 active:opacity-70">
+              <div class="py-1">
                 <span class="block font-extrabold text-sm text-slate-900">48</span>
                 <span class="block text-[11px] text-slate-500">Posts</span>
-              </button>
+              </div>
               <button id="statFollowersBtn" class="py-1 active:opacity-70">
                 <span id="followersCountEl" class="block font-extrabold text-sm text-slate-900">1,248</span>
                 <span class="block text-[11px] text-slate-500">Followers</span>
@@ -264,20 +254,21 @@
               <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-bold">✓</span>
               <span id="profileRoleBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Student</span>
             </div>
+            <p id="profileHandleText" class="text-[11px] font-bold text-slate-500">@ruhs_nursing_pro</p>
             <p id="profileEmailText" class="text-[11px] font-medium text-rose-600">Not signed in yet</p>
-            <p class="text-xs text-slate-600 leading-snug">
+            <p class="text-xs text-slate-600 leading-snug pt-0.5">
               🎓 RUHS B.Sc. Nursing 1st Semester Official Hub<br />
               📚 Hindi + English Notes • Voice Anatomy • 15M Blueprints
             </p>
           </div>
 
-          <!-- Follow & Direct Message (DM) Action Buttons -->
+          <!-- Action Buttons -->
           <div class="grid grid-cols-2 gap-2 mt-3.5">
             <button id="followToggleBtn" class="py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm active:scale-95 transition">
               + Follow
             </button>
-            <button id="openDmBtn" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-200 active:scale-95 transition">
-              💬 Message (DM)
+            <button id="openAdminDmBtn" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-200 active:scale-95 transition">
+              💬 Message Admin
             </button>
           </div>
 
@@ -288,8 +279,8 @@
           </div>
         </div>
 
-        <!-- EXCLUSIVE OWNER ADMIN PANEL (Rendered ONLY when aditaytenzin@gmail.com logs in) -->
-        <div id="adminPanelCard" class="hidden bg-amber-50/90 rounded-2xl p-4 border-2 border-amber-400 shadow-md space-y-3.5">
+        <!-- EXCLUSIVE OWNER ADMIN PANEL (Rendered ONLY when adityatenzin@gmail.com logs in) -->
+        <div id="adminPanelCard" class="hidden bg-amber-50/95 rounded-2xl p-4 border-2 border-amber-400 shadow-md space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-white">Owner Verified</span>
@@ -301,7 +292,7 @@
           </div>
 
           <p class="text-xs text-slate-700">
-            Locked strictly to <strong>aditaytenzin@gmail.com</strong>. Approve student UTRs below to unlock their Pro subscription instantly.
+            Locked strictly to <strong>adityatenzin@gmail.com</strong>. Approve student UTRs below to unlock their Pro subscription instantly.
           </p>
 
           <!-- Admin Quick Broadcast Story -->
@@ -334,7 +325,6 @@
             <span id="subscriptionStatusBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Free</span>
           </div>
 
-          <!-- Plan Selector Cards -->
           <div id="planCardsGrid" class="grid grid-cols-3 gap-2">
             <button data-plan="1 Month" data-amount="199" data-days="30" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
               <span class="block text-[11px] font-bold text-slate-600">1 Month</span>
@@ -342,10 +332,10 @@
               <span class="block text-[10px] text-slate-400">30 Days</span>
             </button>
             <button data-plan="2 Months" data-amount="259" data-days="60" class="plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition">
-              <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full insta-gradient text-white text-[8px] font-extrabold uppercase">Popular</span>
+              <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full insta-gradient text-white text-[9px] font-extrabold">POPULAR</span>
               <span class="block text-[11px] font-bold text-rose-700">2 Months</span>
-              <span class="block text-base font-black text-rose-600 mt-0.5">₹259</span>
-              <span class="block text-[10px] text-rose-500">60 Days</span>
+              <span class="block text-base font-black text-slate-900 mt-0.5">₹259</span>
+              <span class="block text-[10px] text-slate-500">60 Days</span>
             </button>
             <button data-plan="4 Months" data-amount="399" data-days="120" class="plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition">
               <span class="block text-[11px] font-bold text-slate-600">4 Months</span>
@@ -354,257 +344,263 @@
             </button>
           </div>
 
-          <!-- Exact PhonePe QR Scanner Box (qr.jpg) -->
-          <div class="rounded-2xl border-2 border-purple-200 bg-white overflow-hidden shadow-sm">
-            <div class="phonepe-purple text-white py-2.5 px-4 flex items-center justify-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-white text-[#5f259f] font-black text-sm flex items-center justify-center">पे</span>
-              <span class="font-extrabold text-sm tracking-wide">PhonePe • ACCEPTED HERE</span>
+          <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/40 overflow-hidden">
+            <div class="phonepe-purple text-white px-3.5 py-2 flex items-center justify-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-white text-[#5f259f] font-black text-xs flex items-center justify-center">पे</span>
+              <span class="font-extrabold text-xs tracking-wide">PhonePe • ACCEPTED HERE</span>
             </div>
-            <div class="p-4 flex flex-col items-center text-center bg-gradient-to-b from-purple-50/40 to-white">
-              <p class="text-xs font-bold text-slate-700 mb-2">Scan &amp; Pay Using Any UPI / PhonePe App</p>
-              <div class="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                <img id="phonepeQrImg" src="qr.jpg" alt="PhonePe QR Priya ." onerror="this.src='https://placehold.co/240x240/5f259f/ffffff?text=Upload+qr.jpg'" class="w-48 h-48 object-contain rounded-lg" />
+            <div class="p-4 flex flex-col items-center text-center space-y-2">
+              <p class="text-xs font-bold text-slate-700">Scan &amp; Pay Using Any UPI / PhonePe App</p>
+              <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200">
+                <img src="qr.jpg" alt="PhonePe Payment QR" onerror="this.src='https://placehold.co/220x220/5f259f/ffffff?text=Upload+qr.jpg'" class="w-48 h-48 object-contain rounded-xl" />
               </div>
-              <p class="mt-2.5 font-extrabold text-sm text-slate-900">Priya .</p>
-              <p id="selectedPlanLabel" class="text-xs font-bold text-purple-700 mt-0.5">Selected: 2 Months Plan — ₹259</p>
+              <p id="selectedPlanLabel" class="text-xs font-extrabold text-purple-900">Selected: 2 Months Plan — ₹259</p>
             </div>
           </div>
 
-          <!-- 12-Digit UTR Submission Form -->
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2.5">
-            <p class="text-xs font-extrabold text-slate-800">Step 2: Submit 12-Digit UTR / Transaction ID</p>
-            <input id="utrStudentName" type="text" placeholder="Your Full Name (e.g., Anjali Sharma)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium" />
-            <input id="utrNumberInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR number (e.g., 412345678901)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold tracking-wider" />
-            <button id="submitUtrBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold shadow active:scale-95 transition">
-              ✅ Submit UTR for Instant Activation
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5">
+            <p class="text-xs font-extrabold text-slate-800">Submit 12-Digit UTR After Payment</p>
+            <input id="utrStudentName" type="text" placeholder="Your Full Name (e.g., Rahul Sharma)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-purple-600" />
+            <input id="utrNumberInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-Digit UTR / Ref No." class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-mono font-bold tracking-wider focus:outline-none focus:border-purple-600" />
+            <button id="submitUtrBtn" class="w-full py-2.5 rounded-xl phonepe-purple text-white font-extrabold text-xs shadow active:scale-95 transition">
+              Verify Payment &amp; Request Pro Access
             </button>
           </div>
 
-          <!-- Student's Own UTR History -->
           <div id="studentUtrHistory" class="space-y-2"></div>
+        </div>
+
+        <!-- DOWN SIDE: STUDENT DIRECTORY & @USERNAME SEARCH + INDIVIDUAL DM -->
+        <div id="studentDirectorySection" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900">👥 Find Students &amp; Message</h3>
+              <p class="text-xs text-slate-500">Search by @username or name to chat 1-on-1</p>
+            </div>
+            <span id="directoryCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">6 Online</span>
+          </div>
+
+          <!-- Username Search Bar (Down Side) -->
+          <div class="relative">
+            <input id="userSearchInput" type="search" placeholder="Search @username or student name (e.g. @anjali, Rohit)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
+            <button id="clearUserSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
+          </div>
+
+          <!-- Filtered Students List -->
+          <div id="studentDirectoryList" class="space-y-2"></div>
         </div>
       </section>
     </main>
 
-    <!-- Bottom Navigation Bar (Profile on Far Right) -->
-    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 py-1.5 z-40">
+    <!-- Floating Help Chatbot Button -->
+    <button id="floatingBotBtn" class="fixed bottom-20 right-4 z-40 w-12 h-12 rounded-full insta-gradient text-white shadow-xl flex items-center justify-center text-xl border-2 border-white active:scale-90 transition" title="App Help & Study Chatbot">
+      🤖
+    </button>
+
+    <!-- Bottom 4-Tab Navigation -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 grid grid-cols-4 z-40">
       <button data-tab="home" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-rose-600 font-extrabold">
         <span class="text-lg leading-none">🏠</span>
-        <span class="text-[10px] mt-1" data-i18n="nav_home">Home</span>
+        <span class="text-[10px] mt-1">Home</span>
       </button>
       <button data-tab="diagrams" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
         <span class="text-lg leading-none">🫀</span>
-        <span class="text-[10px] mt-1" data-i18n="nav_diagrams">Diagrams</span>
+        <span class="text-[10px] mt-1">Diagrams</span>
       </button>
       <button data-tab="podcasts" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
         <span class="text-lg leading-none">🎧</span>
-        <span class="text-[10px] mt-1" data-i18n="nav_podcasts">Podcasts</span>
+        <span class="text-[10px] mt-1">Podcasts</span>
       </button>
       <button data-tab="profile" class="nav-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold">
         <span class="text-lg leading-none">👤</span>
-        <span class="text-[10px] mt-1" data-i18n="nav_profile">Profile</span>
+        <span class="text-[10px] mt-1">Profile</span>
       </button>
     </nav>
+  </div>
 
-    <!-- ==================== MODAL: STORY VIEWER ==================== -->
-    <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
-      <div class="w-full max-w-sm rounded-3xl insta-gradient p-1 shadow-2xl">
-        <div class="bg-slate-950 text-white rounded-[22px] p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <img src="icon.png" alt="RUHS" onerror="this.style.display='none'" class="w-7 h-7 rounded-full object-cover" />
-              <div>
-                <p id="storyModalAuthor" class="text-xs font-extrabold">RUHS Nursing Pro</p>
-                <p id="storyModalTime" class="text-[10px] text-slate-400">Exam Flashcard</p>
-              </div>
-            </div>
-            <button id="closeStoryModalBtn" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
-          </div>
-          <div class="py-6 px-3 bg-white/5 rounded-2xl border border-white/10 text-center space-y-2">
-            <h3 id="storyModalTitle" class="text-lg font-extrabold text-amber-300">Title</h3>
-            <p id="storyModalBody" class="text-sm text-slate-100 leading-relaxed">Content</p>
-          </div>
-          <button id="speakStoryBtn" class="w-full py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs">
-            🔊 Listen Flashcard
-          </button>
+  <!-- ==================== MODAL 1: GOOGLE LOGIN / PROFILE SETUP ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-slate-900">Sign In with Gmail</h3>
+        <button id="closeAuthModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">Enter your Gmail address &amp; full name to create your verified student profile and sync notes.</p>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
+          <input id="loginNameInput" type="text" placeholder="e.g., Aditya" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Gmail Address</label>
+          <input id="loginEmailInput" type="email" placeholder="e.g., adityatenzin@gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
         </div>
       </div>
+      <button id="confirmLoginBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white font-extrabold text-xs shadow">
+        Continue with Gmail
+      </button>
     </div>
+  </div>
 
-    <!-- ==================== MODAL: DIRECT MESSAGE (DM) CHAT ==================== -->
-    <div id="dmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
-      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-4 shadow-2xl flex flex-col max-h-[82vh]">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-          <div class="flex items-center gap-2.5">
-            <img src="icon.png" alt="Admin" onerror="this.style.display='none'" class="w-8 h-8 rounded-full object-cover" />
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900">RUHS Nursing Pro • Direct Chat</h3>
-              <p class="text-[10px] text-emerald-600 font-bold">● Online • Admin Support</p>
-            </div>
+  <!-- ==================== MODAL 2: INDIVIDUAL 1-ON-1 DIRECT MESSAGE (DM) ==================== -->
+  <div id="dmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-3xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="dmRecipientAvatar" class="w-9 h-9 rounded-full insta-gradient text-white font-extrabold text-xs flex items-center justify-center shrink-0">A</div>
+          <div class="truncate">
+            <h3 id="dmRecipientName" class="font-extrabold text-sm text-slate-900 truncate">Student Name</h3>
+            <p id="dmRecipientHandle" class="text-[11px] font-semibold text-rose-600 truncate">@username</p>
           </div>
-          <button id="closeDmModalBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold">✕</button>
         </div>
-        <div id="dmMessagesBox" class="flex-1 overflow-y-auto py-3 space-y-2.5 min-h-[220px]"></div>
-        <div class="pt-2 border-t border-slate-200 flex gap-2">
-          <input id="dmInput" type="text" placeholder="Ask doubt or share UTR query..." class="flex-1 rounded-full border border-slate-300 px-3.5 py-2 text-xs" />
-          <button id="sendDmBtn" class="px-4 py-2 rounded-full insta-gradient text-white text-xs font-extrabold">Send</button>
-        </div>
+        <button id="closeDmModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs shrink-0">✕</button>
+      </div>
+      <div id="dmMessagesBox" class="h-64 overflow-y-auto space-y-2 p-2.5 bg-slate-50 rounded-2xl border border-slate-100"></div>
+      <div class="flex gap-2">
+        <input id="dmInput" type="text" placeholder="Type personal message..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:outline-none focus:border-rose-500" />
+        <button id="sendDmBtn" class="px-4 py-2 rounded-xl insta-gradient text-white font-extrabold text-xs shadow-sm active:scale-95">Send</button>
       </div>
     </div>
+  </div>
 
-    <!-- ==================== MODAL: FOLLOWERS / FOLLOWING LIST ==================== -->
-    <div id="followModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-      <div class="w-full max-w-sm bg-white rounded-2xl p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h3 id="followModalTitle" class="text-sm font-extrabold text-slate-900">Followers</h3>
-          <button id="closeFollowModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-xs font-bold">✕</button>
+  <!-- ==================== MODAL 3: APP HELP & NURSING STUDY CHATBOT ==================== -->
+  <div id="helpBotModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-3xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full insta-gradient text-white flex items-center justify-center text-base">🤖</span>
+          <div>
+            <h3 class="font-extrabold text-sm text-slate-900">RUHS Pro Help Chatbot</h3>
+            <p class="text-[10px] text-emerald-600 font-bold">● Online • App Guide &amp; Sem 1 Doubt Assistant</p>
+          </div>
         </div>
-        <div id="followListMount" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        <button id="closeHelpBotBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
+      </div>
+
+      <!-- Quick Help Chips -->
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-botq="How to unlock Pro?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 text-[10px] font-bold">👑 How to unlock Pro?</button>
+        <button data-botq="Heart 15M important points" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">❤️ Heart 15M Notes</button>
+        <button data-botq="How to message students?" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">💬 Message Students</button>
+        <button data-botq="RUHS Sem 1 Exam Pattern" class="bot-chip shrink-0 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">📋 Exam Pattern</button>
+      </div>
+
+      <div id="botMessagesBox" class="h-60 overflow-y-auto space-y-2 p-2.5 bg-slate-50 rounded-2xl border border-slate-100"></div>
+
+      <div class="flex gap-2">
+        <input id="botInput" type="text" placeholder="Ask anything about app or Sem 1 topics..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:outline-none focus:border-sky-500" />
+        <button id="sendBotBtn" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-xs shadow-sm active:scale-95">Ask</button>
       </div>
     </div>
+  </div>
 
-    <!-- ==================== MODAL: FIREBASE CONFIG SETUP (ADMIN ONLY) ==================== -->
-    <div id="firebaseModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-      <div class="w-full max-w-sm bg-white rounded-2xl p-4 shadow-2xl space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-slate-900">⚙️ Connect Live Firebase Project</h3>
-          <button id="closeFirebaseModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-xs font-bold">✕</button>
+  <!-- ==================== MODAL 4: STORY VIEWER ==================== -->
+  <div id="storyModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl">
+      <div class="insta-gradient p-4 text-white flex items-center justify-between">
+        <div>
+          <h3 id="storyModalTitle" class="font-extrabold text-sm">Story Title</h3>
+          <p id="storyModalAuthor" class="text-[11px] text-white/85">RUHS Nursing Pro</p>
         </div>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          Paste your Firebase Web Config JSON (from Firebase Console → Project Settings) to enable live cross-device Google Sign-In &amp; UTR sync:
-        </p>
-        <textarea id="firebaseConfigJsonInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full rounded-xl border border-slate-300 p-2.5 text-[11px] font-mono"></textarea>
-        <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold">
-          Save &amp; Connect Firebase
+        <button id="closeStoryModalBtn" class="w-7 h-7 rounded-full bg-white/20 text-white font-bold text-xs">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="storyModalBody" class="text-xs text-slate-700 leading-relaxed"></p>
+        <button id="speakStoryBtn" class="w-full py-2 rounded-xl bg-rose-50 text-rose-700 font-extrabold text-xs border border-rose-200">
+          🔊 Listen to Notice
         </button>
       </div>
     </div>
-
-    <!-- Non-Blocking Toast Notification -->
-    <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg transition"></div>
   </div>
 
-  <!-- Firebase v10 Modular SDK + Application Logic -->
+  <!-- ==================== MODAL 5: FIREBASE KEYS SETUP (ADMIN) ==================== -->
+  <div id="firebaseModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-sm text-slate-900">⚙️ Firebase Live Sync Config</h3>
+        <button id="closeFirebaseModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-600">Paste your Firebase Web Config JSON to enable real-time cross-device UTR approvals and student DMs.</p>
+      <textarea id="firebaseConfigJson" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl border border-slate-300 p-2.5 text-[11px] font-mono"></textarea>
+      <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs">Save &amp; Reload</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl max-w-[90%] text-center"></div>
+
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    /* ==========================================================================
+       1. OWNER ADMIN SECURITY & APP STATE (LOCKED TO adityatenzin@gmail.com)
+       ========================================================================== */
+    const ADMIN_EMAIL = "adityatenzin@gmail.com";
 
-    /* =====================================================================
-       1. STRICT OWNER ADMIN LOCK & FIREBASE CONFIGURATION
-       ===================================================================== */
-    const ADMIN_EMAIL = "aditaytenzin@gmail.com";
-
-    // Paste your Firebase Web App config keys here for permanent multi-device sync
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    function getActiveFirebaseConfig() {
-      try {
-        const saved = localStorage.getItem("ruhs_fb_config");
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return DEFAULT_FIREBASE_CONFIG;
+    function checkIsOwnerAdmin(email) {
+      if (!email) return false;
+      return email.trim().toLowerCase() === ADMIN_EMAIL;
     }
 
-    const fbConfig = getActiveFirebaseConfig();
-    const isFirebaseConfigured = fbConfig && fbConfig.apiKey && fbConfig.apiKey !== "YOUR_FIREBASE_API_KEY";
-
-    let auth = null;
-    let db = null;
-    let googleProvider = null;
-
-    if (isFirebaseConfigured) {
-      try {
-        const app = initializeApp(fbConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        googleProvider = new GoogleAuthProvider();
-        googleProvider.setCustomParameters({ prompt: "select_account" });
-      } catch (err) {
-        console.error("Firebase init error:", err);
-      }
+    function makeUsername(name, email) {
+      const base = (email ? email.split("@")[0] : name || "nurse_ruhs")
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, "");
+      return "@" + (base || "ruhs_student");
     }
 
-    /* =====================================================================
-       2. APP STATE & BILINGUAL DICTIONARY
-       ===================================================================== */
+    const defaultStudents = [
+      { id: "admin_aditya", name: "Aditya (Owner Admin)", handle: "@adityatenzin", email: "adityatenzin@gmail.com", role: "👑 Admin", college: "RUHS Hub • Mandrella" },
+      { id: "stu_anjali", name: "Anjali Sharma", handle: "@anjali_bsc_ruhs", email: "anjali.ruhs@gmail.com", role: "Pro", college: "SMS Nursing College, Jaipur" },
+      { id: "stu_rohit", name: "Rohit Meena", handle: "@rohit_nursing_jpr", email: "rohit.meena@gmail.com", role: "Sem 1", college: "RUHS College of Nursing" },
+      { id: "stu_priya", name: "Priya Rathore", handle: "@priya_ruhs_pro", email: "priya.rathore@gmail.com", role: "Mentor", college: "Bijarnia Nursing College" },
+      { id: "stu_kavita", name: "Kavita Choudhary", handle: "@kavita_sms_nurse", email: "kavita.c@gmail.com", role: "Sem 1", college: "Govt. Nursing College, Sikar" },
+      { id: "stu_vikram", name: "Vikram Singh", handle: "@vikram_anatomy_pro", email: "vikram.s@gmail.com", role: "Pro", college: "JLN Nursing College, Ajmer" }
+    ];
+
     const state = {
       lang: "en",
-      user: null, // { uid, email, displayName }
+      user: JSON.parse(localStorage.getItem("ruhs_user") || "null"),
       isAdmin: false,
       isPro: false,
       proDaysLeft: 0,
-      selectedPlan: { name: "2 Months", amount: 259, days: 60 },
       selectedSubject: "anatomy",
-      selectedQType: "mcq",
       currentTopic: "Heart",
+      selectedQType: "mcq",
+      selectedPlan: { name: "2 Months", amount: 259, days: 60 },
       following: false,
       followersCount: 1248,
-      stories: [
-        { id: "s1", title: "Cranial Nerves Trick", author: "RUHS Pro", time: "2h ago", text: "On Old Olympus Towering Tops A Finn And German Viewed Some Hops — All 12 Cranial Nerves in sequence!" },
-        { id: "s2", title: "Normal Vital Signs", author: "Anatomy Hub", time: "4h ago", text: "Temp: 98.6°F (37°C) | Pulse: 72 bpm | Resp: 16/min | BP: 120/80 mmHg | SpO2: 98-100%." },
-        { id: "s3", title: "Cell Organelles 5M", author: "RUHS Pro", time: "6h ago", text: "Mitochondria = Powerhouse (ATP). Ribosome = Protein Factory. Lysosome = Suicidal Bag." },
-        { id: "s4", title: "15M Answer Rule", author: "Exam Topper", time: "1d ago", text: "Always draw a neat pencil-labeled diagram on the right side for 15-mark Anatomy & Physiology questions!" }
-      ],
+      activeDmPeer: defaultStudents[0],
+      dmThreads: JSON.parse(localStorage.getItem("ruhs_dm_threads") || "{}"),
+      paymentRequests: JSON.parse(localStorage.getItem("ruhs_payment_requests") || "[]"),
+      stories: JSON.parse(localStorage.getItem("ruhs_stories") || JSON.stringify([
+        { title: "RUHS Sem 1 Blueprint", author: "Aditya • Admin", text: "Focus on Heart, Nephron, Cell, Socialization & Maslow Hierarchy for 15-mark long questions in RUHS Semester 1 exams." },
+        { title: "Anatomy Viva Tips", author: "RUHS Nursing Pro", text: "Always draw labeled neat diagrams in Anatomy & Physiology 5M and 15M answers to score 75%+ marks." },
+        { title: "Pro Offer ₹199", author: "Official Notice", text: "Unlock all 15-mark exam blueprints, voice anatomy diagrams, and audio revision podcasts starting at ₹199." }
+      ])),
       highlights: [
-        { title: "Anatomy", icon: "🦴", text: "Total 206 bones: 80 Axial + 126 Appendicular. Femur is the longest & strongest bone." },
-        { title: "Physio", icon: "❤️", text: "Cardiac Output = Stroke Volume (70 mL) × Heart Rate (72 bpm) = ~5 Liters/min." },
-        { title: "Socio", icon: "🌍", text: "Socialization is the lifelong process of learning culture, norms & social roles." },
-        { title: "Psych", icon: "🧠", text: "Maslow's Hierarchy: Physiological → Safety → Love/Belonging → Esteem → Self-Actualization." }
+        { icon: "🦴", title: "Anatomy", text: "Key 15M topics: Heart chambers & valves, Lungs & Pleura, Stomach, Kidney & Nephron, Brain & Cranial Nerves." },
+        { icon: "❤️", title: "Physio", text: "Key 15M topics: Cardiac Cycle (0.8s), Blood Coagulation, Urine Formation, Mechanism of Respiration." },
+        { icon: "🌍", title: "Socio", text: "Key 15M topics: Socialization agencies, Types of Family & Marriage, Culture & Health, Social Stratification." },
+        { icon: "🧠", title: "Psych", text: "Key 15M topics: Maslow's Hierarchy of Needs, Stress & Adaptation, Defense Mechanisms, Learning & Memory." }
       ],
-      paymentRequests: [],
-      dmMessages: [
-        { sender: "admin", text: "Namaste! Welcome to RUHS Nursing Pro. Ask any Sem 1 doubt or submit your 12-digit UTR for instant Pro activation." }
+      botHistory: [
+        { sender: "bot", text: "Namaste! Main RUHS Nursing Pro Assistant hoon 🤖. Aap mujhse app features (Pro unlock, DM, login) ya B.Sc. Nursing Sem 1 ke kisi bhi topic ke baare mein pooch sakte hain!" }
       ]
     };
 
-    const i18n = {
-      en: {
-        ruhs_badge: "RUHS Sem 1 Blueprint",
-        qgen_title: "Topic Exam Question Generator",
-        btn_generate: "Generate",
-        diag_title: "Voice Anatomy Diagrams",
-        diag_sub: "Tap any labeled part to hear Hindi + English explanation",
-        pod_title: "Bilingual Revision Podcasts",
-        pod_sub: "Listen to 5-min exam summaries while commuting",
-        nav_home: "Home",
-        nav_diagrams: "Diagrams",
-        nav_podcasts: "Podcasts",
-        nav_profile: "Profile"
-      },
-      hi: {
-        ruhs_badge: "RUHS सेमेस्टर 1 ब्लूप्रिंट",
-        qgen_title: "टॉपिक परीक्षा प्रश्न जेनरेटर",
-        btn_generate: "प्रश्न बनाएं",
-        diag_title: "बोलने वाले एनाटॉमी डायग्राम",
-        diag_sub: "किसी भी भाग पर टैप करें और हिंदी + अंग्रेजी में समझें",
-        pod_title: "हिंदी + अंग्रेजी रिवीजन पॉडकास्ट",
-        pod_sub: "5 मिनट में पूरे अध्याय का ऑडियो रिवीजन सुनें",
-        nav_home: "होम",
-        nav_diagrams: "डायग्राम",
-        nav_podcasts: "पॉडकास्ट",
-        nav_profile: "प्रोफ़ाइल"
-      }
-    };
-
+    /* ==========================================================================
+       2. HELPERS & TOAST & SPEECH
+       ========================================================================== */
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       box.textContent = msg;
       box.classList.remove("hidden");
-      clearTimeout(box._timer);
-      box._timer = setTimeout(() => box.classList.add("hidden"), 3000);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3000);
     }
 
     function speakText(text) {
       if (!("speechSynthesis" in window)) {
-        showToast("Voice audio not supported on this browser.");
+        showToast("Voice speech not supported on this browser.");
         return;
       }
       window.speechSynthesis.cancel();
@@ -614,20 +610,26 @@
       window.speechSynthesis.speak(utter);
     }
 
-    /* =====================================================================
-       3. ROLE & ADMIN SECURITY CHECK (STRICTLY LOCKED TO aditaytenzin@gmail.com)
-       ===================================================================== */
-    function checkIsOwnerAdmin(email) {
-      if (!email) return false;
-      return email.trim().toLowerCase() === ADMIN_EMAIL;
-    }
-
+    /* ==========================================================================
+       3. SYNC USER ROLE & ADMIN UI
+       ========================================================================== */
     function syncUserRoleUI() {
       const email = state.user?.email || "";
       state.isAdmin = checkIsOwnerAdmin(email);
+
+      const approvedReq = state.paymentRequests.find(
+        (r) => r.email?.toLowerCase() === email.toLowerCase() && r.status === "Approved"
+      );
+
       if (state.isAdmin) {
         state.isPro = true;
         state.proDaysLeft = 9999;
+      } else if (approvedReq) {
+        state.isPro = true;
+        state.proDaysLeft = approvedReq.days || 30;
+      } else {
+        state.isPro = false;
+        state.proDaysLeft = 0;
       }
 
       const authStatusLine = document.getElementById("authStatusLine");
@@ -636,15 +638,18 @@
       const headerAdminBtn = document.getElementById("headerAdminBtn");
       const adminPanelCard = document.getElementById("adminPanelCard");
       const profileDisplayName = document.getElementById("profileDisplayName");
+      const profileHandleText = document.getElementById("profileHandleText");
       const profileEmailText = document.getElementById("profileEmailText");
       const profileRoleBadge = document.getElementById("profileRoleBadge");
       const planPillHome = document.getElementById("planPillHome");
       const subscriptionStatusBadge = document.getElementById("subscriptionStatusBadge");
 
       if (state.user) {
+        const handle = makeUsername(state.user.displayName, email);
         authStatusLine.textContent = state.user.displayName || email;
         googleAuthBtnText.textContent = "Sign Out";
         profileDisplayName.textContent = state.user.displayName || "RUHS Student";
+        profileHandleText.textContent = handle;
         profileEmailText.textContent = email;
 
         if (state.isAdmin) {
@@ -652,9 +657,10 @@
           headerAdminBtn.classList.remove("hidden");
           adminPanelCard.classList.remove("hidden");
           profileRoleBadge.textContent = "👑 Owner Admin";
-          profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+          profileRoleBadge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white";
           planPillHome.textContent = "👑 Admin Unlimited";
           subscriptionStatusBadge.textContent = "Owner Unlimited";
+          subscriptionStatusBadge.className = "text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800";
         } else {
           headerAdminBtn.classList.add("hidden");
           adminPanelCard.classList.add("hidden");
@@ -674,407 +680,205 @@
         }
       } else {
         authStatusLine.textContent = "Sign in with your Gmail to sync Pro & Notes";
-        authRoleLine.textContent = isFirebaseConfigured ? "Google Verification Active" : "Tap Google Login to Verify";
+        authRoleLine.textContent = "Verified Google Account Required";
         googleAuthBtnText.textContent = "Google Login";
         headerAdminBtn.classList.add("hidden");
         adminPanelCard.classList.add("hidden");
+        profileDisplayName.textContent = "RUHS Nursing Pro";
+        profileHandleText.textContent = "@ruhs_nursing_pro";
         profileEmailText.textContent = "Not signed in yet";
+        profileRoleBadge.textContent = "Student";
+        planPillHome.textContent = "Free Plan";
+        subscriptionStatusBadge.textContent = "Free";
       }
 
       renderQuestions();
       renderPodcastList();
       renderPaymentLists();
+      renderStudentDirectory();
     }
 
-    /* =====================================================================
-       4. GOOGLE SIGN-IN & FIRESTORE REAL-TIME SYNC
-       ===================================================================== */
-    async function handleGoogleAuthClick() {
-      if (state.user) {
-        if (auth) await signOut(auth);
-        state.user = null;
-        state.isAdmin = false;
-        state.isPro = false;
-        localStorage.removeItem("ruhs_demo_user");
-        syncUserRoleUI();
-        showToast("Signed out safely.");
-        return;
-      }
-
-      if (auth && googleProvider) {
-        try {
-          const result = await signInWithPopup(auth, googleProvider);
-          state.user = {
-            uid: result.user.uid,
-            email: result.user.email,
-            displayName: result.user.displayName
-          };
-          syncUserRoleUI();
-          showToast(`Welcome, ${state.user.displayName}!`);
-        } catch (err) {
-          // Fallback to redirect for mobile WebViews if popup blocked
-          if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-            signInWithRedirect(auth, googleProvider);
-          } else {
-            showToast("Auth notice: " + err.message);
-          }
-        }
-      } else {
-        // Graceful offline/pre-config Gmail verification prompt
-        openGmailFallbackPrompt();
-      }
-    }
-
-    function openGmailFallbackPrompt() {
-      const existing = document.getElementById("fallbackLoginModal");
-      if (existing) existing.remove();
-      const modal = document.createElement("div");
-      modal.id = "fallbackLoginModal";
-      modal.className = "fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4";
-      modal.innerHTML = `
-        <div class="w-full max-w-sm bg-white rounded-2xl p-4 shadow-2xl space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-900">Sign In with Gmail</h3>
-            <button id="closeFbLoginBtn" class="w-7 h-7 rounded-full bg-slate-100 text-xs font-bold">✕</button>
-          </div>
-          <p class="text-xs text-slate-500">Enter your Gmail address to continue (Admin features unlock strictly for <strong>aditaytenzin@gmail.com</strong>).</p>
-          <input id="fbNameInp" type="text" placeholder="Full Name (e.g., Aditya)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-          <input id="fbEmailInp" type="email" placeholder="yourname@gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-          <button id="confirmFbLoginBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold">Continue</button>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      document.getElementById("closeFbLoginBtn").onclick = () => modal.remove();
-      document.getElementById("confirmFbLoginBtn").onclick = () => {
-        const name = document.getElementById("fbNameInp").value.trim() || "RUHS User";
-        const email = document.getElementById("fbEmailInp").value.trim().toLowerCase();
-        if (!email || !email.includes("@")) {
-          showToast("Please enter a valid Gmail address.");
-          return;
-        }
-        state.user = { uid: "local_" + btoa(email).slice(0, 12), email, displayName: name };
-        localStorage.setItem("ruhs_demo_user", JSON.stringify(state.user));
-        modal.remove();
-        syncUserRoleUI();
-        showToast(checkIsOwnerAdmin(email) ? "👑 Owner Admin Verified!" : `Signed in as ${email}`);
-      };
-    }
-
-    function initRealtimeListeners() {
-      const savedLocalUtrs = JSON.parse(localStorage.getItem("ruhs_payment_requests") || "[]");
-      state.paymentRequests = savedLocalUtrs;
-
-      if (db) {
-        // Real-time Firestore listener for payment_requests
-        onSnapshot(collection(db, "payment_requests"), (snap) => {
-          const list = [];
-          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
-          list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-          state.paymentRequests = list;
-
-          // Check if current logged-in student has an approved plan
-          if (state.user && !state.isAdmin) {
-            const approved = list.find(
-              (r) => r.email?.toLowerCase() === state.user.email?.toLowerCase() && r.status === "Approved"
-            );
-            if (approved) {
-              state.isPro = true;
-              state.proDaysLeft = approved.days || 30;
-              syncUserRoleUI();
-            }
-          }
-          renderPaymentLists();
-        }, (err) => console.warn("Firestore read:", err));
-
-        // Real-time Firestore listener for live stories
-        onSnapshot(collection(db, "stories"), (snap) => {
-          if (!snap.empty) {
-            const liveStories = [];
-            snap.forEach((d) => liveStories.push({ id: d.id, ...d.data() }));
-            state.stories = [...liveStories, ...state.stories.slice(0, 4)];
-            renderStories();
-          }
-        });
-      }
-    }
-
-    /* =====================================================================
-       5. DYNAMIC TOPIC-BASED EXAM QUESTION GENERATOR
-       ===================================================================== */
+    /* ==========================================================================
+       4. TOPIC SEARCH & QUESTION BANK (TOP SEARCH BAR)
+       ========================================================================== */
     const subjectTopics = {
-      anatomy: ["Heart", "Cell Structure", "Nephron", "Lungs", "Brain", "Femur & Skeleton"],
-      physiology: ["Cardiac Cycle", "Urine Formation", "Blood Clotting", "Respiration", "Action Potential"],
-      sociology: ["Socialization", "Family & Marriage", "Culture", "Social Stratification", "Community"],
-      psychology: ["Maslow Hierarchy", "Learning Theories", "Memory & Forgetting", "Stress & Coping", "Personality"],
-      nursing: ["Vital Signs", "Infection Control", "Nursing Process", "Communication", "First Aid"]
+      anatomy: ["Heart", "Cell & Tissues", "Nephron", "Lungs", "Stomach", "Brain"],
+      physiology: ["Cardiac Cycle", "Blood Coagulation", "Urine Formation", "Respiration", "Action Potential"],
+      sociology: ["Socialization", "Family & Marriage", "Culture & Health", "Social Stratification"],
+      psychology: ["Maslow Hierarchy", "Stress & Coping", "Defense Mechanisms", "Learning & Memory"],
+      nursing: ["Vital Signs", "Infection Control", "Nursing Process", "Communication"]
     };
 
-    function buildDynamicQuestions(subject, topic, qtype) {
-      const t = topic.trim() || "Human Heart";
-      const subLabel = subject.toUpperCase();
-
-      if (qtype === "mcq") {
-        return [
-          {
-            imp: true,
-            marks: "1 Mark",
-            qEn: `Which statement best describes the primary clinical significance of ${t} in ${subLabel}?`,
-            qHi: `${subLabel} में ${t} के मुख्य नैदानिक महत्व का सबसे सही वर्णन कौन सा है?`,
-            options: [
-              `Maintains physiological homeostasis & normal structural integrity`,
-              `Has no direct role in human body regulation`,
-              `Functions only during embryonic development`,
-              `Inhibits normal cellular metabolism`
-            ],
-            ansIdx: 0,
-            proLocked: false
-          },
-          {
-            imp: true,
-            marks: "1 Mark",
-            qEn: `During RUHS nursing clinical assessment of ${t}, which observation is prioritized first?`,
-            qHi: `${t} के नर्सिंग क्लिनिकल मूल्यांकन के दौरान सबसे पहले क्या देखा जाता है?`,
-            options: [
-              `Baseline vital parameters & anatomical symmetry`,
-              `Dietary preference after 1 week`,
-              `Ward discharge paperwork`,
-              `Non-clinical administrative record`
-            ],
-            ansIdx: 0,
-            proLocked: false
-          },
-          {
-            imp: false,
-            marks: "1 Mark",
-            qEn: `Which regulatory mechanism directly controls the normal functioning of ${t}?`,
-            qHi: `${t} की सामान्य कार्यप्रणाली को कौन सा तंत्र सीधे नियंत्रित करता है?`,
-            options: [
-              `Neuro-endocrine feedback & autonomic regulation`,
-              `External atmospheric pressure only`,
-              `Passive diffusion without enzymes`,
-              `Skeletal muscle contraction alone`
-            ],
-            ansIdx: 0,
-            proLocked: !state.isPro
-          }
-        ];
-      }
-
-      if (qtype === "short") {
-        return [
-          {
-            imp: true,
-            marks: "5 Marks",
-            qEn: `Write a short note on the structure, functions, and clinical importance of ${t}.`,
-            qHi: `${t} की संरचना, कार्य और नैदानिक महत्व पर संक्षिप्त टिप्पणी लिखें।`,
-            ansEn: `1. Definition (1M): ${t} is a vital functional unit in ${subLabel} essential for maintaining normal body equilibrium.\n2. Key Functions (2.5M): Regulates metabolic/physiological pathways, supports tissue perfusion, and responds to internal stimuli.\n3. Nursing & Clinical Note (1.5M): Early recognition of abnormalities in ${t} prevents systemic complications.`,
-            ansHi: `1. परिभाषा (1 अंक): ${t} शरीर के सामान्य संतुलन को बनाए रखने वाली एक महत्वपूर्ण इकाई है।\n2. मुख्य कार्य (2.5 अंक): यह चयापचय और शारीरिक क्रियाओं को नियंत्रित करता है।\n3. नर्सिंग महत्व (1.5 अंक): ${t} में किसी भी असामान्यता की शीघ्र पहचान गंभीर जटिलताओं को रोकती है।`,
-            proLocked: false
-          },
-          {
-            imp: true,
-            marks: "5 Marks",
-            qEn: `Enumerate 5 key nursing responsibilities related to alterations in ${t}.`,
-            qHi: `${t} में होने वाले परिवर्तनों से संबंधित 5 मुख्य नर्सिंग जिम्मेदारियां लिखें।`,
-            ansEn: `• Frequent monitoring of baseline vital signs.\n• Accurate intake-output and symptom charting.\n• Positioning patient for optimal physiological function.\n• Administering prescribed medications safely.\n• Educating patient and family on warning signs.`,
-            ansHi: `• वाइटल साइन्स की नियमित निगरानी करना।\n• लक्षणों और इनटेक-आउटपुट का सटीक चार्ट बनाना।\n• रोगी को आरामदायक और सही स्थिति (Position) देना।\n• डॉक्टर द्वारा दी गई दवाएं सुरक्षित रूप से देना।\n• रोगी व परिवार को खतरे के लक्षणों के प्रति जागरूक करना।`,
-            proLocked: !state.isPro
-          }
-        ];
-      }
-
-      // Long 15 Marks
-      return [
-        {
-          imp: true,
-          marks: "15 Marks",
-          qEn: `Describe ${t} in detail under the following headings: (a) Definition & Classification (3M), (b) Neat Labeled Diagram & Structure (6M), (c) Physiology & Nursing Management (6M).`,
-          qHi: `निम्नलिखित शीर्षकों के अंतर्गत ${t} का विस्तार से वर्णन करें: (अ) परिभाषा व वर्गीकरण (3M), (ब) नामांकित चित्र व संरचना (6M), (स) कार्यप्रणाली व नर्सिंग प्रबंधन (6M)।`,
-          ansEn: `BLUEPRINT FOR 15/15 MARKS:\n• Introduction & Definition (3M): Define ${t} clearly with anatomical position.\n• Diagram & Gross Structure (6M): Draw a neat pencil-labeled diagram on the right half of the page and explain layers/parts.\n• Mechanism & Nursing Care (6M): Explain step-by-step physiology followed by 5 nursing diagnoses & interventions.`,
-          ansHi: `15/15 अंक लाने का ब्लूप्रिंट:\n• परिचय व परिभाषा (3M): ${t} की स्पष्ट परिभाषा और शरीर में इसकी स्थिति लिखें।\n• नामांकित चित्र व संरचना (6M): दाईं ओर पेंसिल से साफ चित्र बनाएं और सभी भागों के नाम लिखें।\n• कार्यप्रणाली व नर्सिंग देखभाल (6M): चरणबद्ध कार्यप्रणाली और 5 नर्सिंग देखभाल बिंदु लिखें।`,
-          proLocked: !state.isPro
-        }
-      ];
-    }
-
     function renderQuickChips() {
-      const mount = document.getElementById("quickTopicChips");
-      const list = subjectTopics[state.selectedSubject] || subjectTopics.anatomy;
-      mount.innerHTML = list
-        .map(
-          (topic) =>
-            `<button class="topic-chip px-2.5 py-1 rounded-full text-[11px] font-bold border ${
-              state.currentTopic.toLowerCase() === topic.toLowerCase()
-                ? "bg-rose-600 text-white border-rose-600"
-                : "bg-slate-50 text-slate-700 border-slate-200"
-            } shrink-0">${topic}</button>`
-        )
-        .join("");
+      const box = document.getElementById("quickTopicChips");
+      const topics = subjectTopics[state.selectedSubject] || subjectTopics.anatomy;
+      box.innerHTML = topics.map((t) => {
+        const active = t.toLowerCase() === state.currentTopic.toLowerCase();
+        return `<button data-topic="${t}" class="topic-chip shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border transition ${
+          active ? "insta-gradient text-white border-transparent shadow-xs" : "bg-slate-50 text-slate-700 border-slate-200"
+        }">${t}</button>`;
+      }).join("");
 
-      mount.querySelectorAll(".topic-chip").forEach((btn) => {
+      box.querySelectorAll(".topic-chip").forEach((btn) => {
         btn.onclick = () => {
-          state.currentTopic = btn.textContent;
-          document.getElementById("topicSearchInput").value = state.currentTopic;
+          state.currentTopic = btn.dataset.topic;
+          document.getElementById("topTopicSearchInput").value = state.currentTopic;
+          document.getElementById("clearTopSearchBtn").classList.remove("hidden");
           renderQuickChips();
           renderQuestions();
         };
       });
     }
 
+    function buildQuestionsForTopic(topic, qtype) {
+      const t = topic || "Heart";
+      if (qtype === "mcq") {
+        return [
+          {
+            q: `1. Which of the following is the primary functional unit / key anatomical feature associated with ${t} in RUHS Sem 1 syllabus?`,
+            options: [
+              `A) Specialized structural & physiological unit of ${t}`,
+              `B) Keratinized stratified squamous layer only`,
+              `C) Non-vascular hyaline cartilage matrix`,
+              `D) None of the above`
+            ],
+            ans: `Correct: A — Specialized structural & physiological unit of ${t}.`,
+            locked: false
+          },
+          {
+            q: `2. During clinical nursing assessment of ${t}, which parameter is monitored first?`,
+            options: [
+              `A) Baseline vital signs & anatomical landmarks of ${t}`,
+              `B) Bone mineral density scan`,
+              `C) Hair follicle biopsy`,
+              `D) Serum amylase only`
+            ],
+            ans: `Correct: A — Baseline vital signs & anatomical landmarks of ${t}.`,
+            locked: false
+          }
+        ];
+      }
+      if (qtype === "short") {
+        return [
+          {
+            q: `Write a Short Note on "${t}" (5 Marks — RUHS Exam Pattern):`,
+            body: `• Definition & Location: Define ${t} clearly in 2 lines with exact anatomical/physiological position.
+• Structure / Classification: Mention 3–4 key parts or types with a neat labeled pencil diagram.
+• Applied Nursing Implication: Write 2 clinical nursing points related to ${t}.`,
+            locked: false
+          }
+        ];
+      }
+      return [
+        {
+          q: `Describe "${t}" in detail. Explain its structure, mechanism/functions, and nursing management. (15 Marks — RUHS Long Essay):`,
+          body: `1. Introduction & Definition (2M)
+2. Gross Structure & Labeled Diagram (4M)
+3. Physiological Mechanism / Types / Stages (5M)
+4. Clinical Correlation & Nursing Care Plan (4M)
+
+[Pro Blueprint includes full Hindi + English step-by-step solved answer for ${t}.]`,
+          locked: !state.isPro
+        }
+      ];
+    }
+
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
-      const items = buildDynamicQuestions(state.selectedSubject, state.currentTopic, state.selectedQType);
+      const list = buildQuestionsForTopic(state.currentTopic, state.selectedQType);
 
-      container.innerHTML = items
-        .map((item, idx) => {
-          const badgeHtml = item.imp
-            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">🔥 MOST IMPORTANT</span>`
-            : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">📘 NORMAL</span>`;
-
-          const qText = state.lang === "hi" ? item.qHi : item.qEn;
-
-          if (item.proLocked) {
-            return `
-              <div class="bg-white rounded-2xl p-4 border border-amber-300 shadow-sm space-y-2 relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  ${badgeHtml}
-                  <span class="text-[11px] font-extrabold text-amber-700">🔒 Pro (${item.marks})</span>
-                </div>
-                <p class="text-xs font-bold text-slate-800 blur-[2px] select-none">${qText}</p>
-                <div class="pt-1 flex items-center justify-between">
-                  <span class="text-[11px] font-semibold text-slate-500">Unlock full 15M answers &amp; diagrams</span>
-                  <button class="unlock-pro-trigger px-3 py-1.5 rounded-full insta-gradient text-white text-[11px] font-extrabold shadow-sm">
-                    Unlock ₹199
-                  </button>
-                </div>
+      container.innerHTML = list.map((item) => {
+        if (item.locked) {
+          return `
+            <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">👑 PRO 15M BLUEPRINT</span>
+                <span class="text-[11px] font-bold text-rose-600">${state.currentTopic}</span>
               </div>
-            `;
-          }
-
-          if (state.selectedQType === "mcq") {
-            return `
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
-                <div class="flex items-center justify-between">
-                  ${badgeHtml}
-                  <span class="text-[11px] font-extrabold text-slate-500">${item.marks}</span>
-                </div>
-                <p class="text-xs font-extrabold text-slate-900 leading-relaxed">Q${idx + 1}. ${qText}</p>
-                <div class="space-y-1.5">
-                  ${item.options
-                    .map(
-                      (opt, oIdx) => `
-                    <button data-qidx="${idx}" data-oidx="${oIdx}" data-ans="${item.ansIdx}" class="mcq-opt-btn w-full text-left px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
-                      ${String.fromCharCode(65 + oIdx)}. ${opt}
-                    </button>
-                  `
-                    )
-                    .join("")}
-                </div>
+              <p class="text-xs font-extrabold text-slate-900">${item.q}</p>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+                🔒 Full solved 15-Mark RUHS answer with labeled diagram steps is reserved for Pro members.
               </div>
-            `;
-          }
+              <button class="unlock-pro-inline w-full py-2 rounded-xl insta-gradient text-white text-xs font-extrabold shadow-sm">
+                Unlock Pro Notes (₹199)
+              </button>
+            </div>
+          `;
+        }
 
-          const ansText = state.lang === "hi" ? item.ansHi : item.ansEn;
+        if (item.options) {
           return `
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
               <div class="flex items-center justify-between">
-                ${badgeHtml}
-                <span class="text-[11px] font-extrabold text-rose-600">${item.marks}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600">RUHS MCQ • ${state.currentTopic}</span>
+                <button data-speak="${item.q} ${item.ans}" class="speak-q-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
               </div>
-              <p class="text-xs font-extrabold text-slate-900 leading-relaxed">Q${idx + 1}. ${qText}</p>
-              <button data-ansid="ansBox_${idx}" class="toggle-ans-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-extrabold">
-                👁️ View Model Answer
-              </button>
-              <div id="ansBox_${idx}" class="hidden bg-rose-50/60 border border-rose-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-line leading-relaxed">
-                ${ansText}
+              <p class="text-xs font-extrabold text-slate-900 leading-relaxed">${item.q}</p>
+              <div class="space-y-1.5">
+                ${item.options.map((op) => `<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">${op}</div>`).join("")}
               </div>
+              <p class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl">${item.ans}</p>
             </div>
           `;
-        })
-        .join("");
+        }
 
-      container.querySelectorAll(".unlock-pro-trigger").forEach((btn) => {
-        btn.onclick = () => switchTab("profile", true);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">${state.selectedQType.toUpperCase()} • ${state.currentTopic}</span>
+              <button data-speak="${item.q} ${item.body}" class="speak-q-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 leading-relaxed">${item.q}</p>
+            <pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed">${item.body}</pre>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".unlock-pro-inline").forEach((b) => {
+        b.onclick = () => switchTab("profile", true);
       });
-
-      container.querySelectorAll(".mcq-opt-btn").forEach((btn) => {
-        btn.onclick = () => {
-          const chosen = Number(btn.dataset.oidx);
-          const correct = Number(btn.dataset.ans);
-          const siblings = btn.parentElement.querySelectorAll(".mcq-opt-btn");
-          siblings.forEach((s, i) => {
-            s.classList.remove("bg-emerald-50", "border-emerald-500", "text-emerald-800", "bg-rose-50", "border-rose-500", "text-rose-800");
-            if (i === correct) s.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-800", "font-bold");
-            else if (i === chosen) s.classList.add("bg-rose-50", "border-rose-500", "text-rose-800");
-          });
-          showToast(chosen === correct ? "✅ Correct Answer! (+1 Mark)" : "❌ Check green highlighted option");
-        };
-      });
-
-      container.querySelectorAll(".toggle-ans-btn").forEach((btn) => {
-        btn.onclick = () => {
-          const box = document.getElementById(btn.dataset.ansid);
-          box.classList.toggle("hidden");
-        };
+      container.querySelectorAll(".speak-q-btn").forEach((b) => {
+        b.onclick = () => speakText(b.dataset.speak);
       });
     }
 
-    /* =====================================================================
-       6. VOICE ANATOMY DIAGRAMS (INTERACTIVE SVG + SPEECH SYNTHESIS)
-       ===================================================================== */
+    /* ==========================================================================
+       5. VOICE ANATOMY DIAGRAMS & PODCASTS
+       ========================================================================== */
     const diagramsData = {
       heart: {
         title: "Human Heart (मानव हृदय)",
         svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
-          <path d="M120 175 C55 130 35 80 65 50 C85 30 110 45 120 65 C130 45 155 30 175 50 C205 80 185 130 120 175 Z" fill="#fda4af" stroke="#be123c" stroke-width="4"/>
-          <path d="M120 65 L120 170" stroke="#881337" stroke-width="3" stroke-dasharray="4 3"/>
-          <path d="M55 95 L185 95" stroke="#881337" stroke-width="3"/>
-          <rect x="95" y="18" width="16" height="35" rx="6" fill="#3b82f6"/>
-          <path d="M125 52 C125 18 158 18 158 45" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="88" cy="76" r="6" fill="#1d4ed8"/><text x="64" y="79" font-size="10" font-weight="bold" fill="#1e3a8a">RA</text>
-          <circle cx="88" cy="122" r="6" fill="#1d4ed8"/><text x="64" y="125" font-size="10" font-weight="bold" fill="#1e3a8a">RV</text>
-          <circle cx="152" cy="76" r="6" fill="#b91c1c"/><text x="162" y="79" font-size="10" font-weight="bold" fill="#7f1d1d">LA</text>
-          <circle cx="152" cy="122" r="6" fill="#b91c1c"/><text x="162" y="125" font-size="10" font-weight="bold" fill="#7f1d1d">LV</text>
+          <path d="M120 175 C60 135 45 75 85 50 C105 38 120 55 120 68 C120 55 135 38 155 50 C195 75 180 135 120 175 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="3"/>
+          <line x1="120" y1="65" x2="120" y2="170" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="65" y1="105" x2="175" y2="105" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="78" y="88" font-size="10" font-weight="bold" fill="#881337">RA</text>
+          <text x="145" y="88" font-size="10" font-weight="bold" fill="#881337">LA</text>
+          <text x="82" y="135" font-size="10" font-weight="bold" fill="#881337">RV</text>
+          <text x="142" y="135" font-size="10" font-weight="bold" fill="#881337">LV</text>
         </svg>`,
         parts: [
-          { name: "Aorta (महाधमनी)", desc: "Largest artery carrying oxygenated blood from Left Ventricle to the whole body. यह शरीर की सबसे बड़ी धमनी है जो शुद्ध रक्त पहुंचाती है।" },
-          { name: "Right Atrium (दायां आलिंद)", desc: "Receives deoxygenated blood from Superior & Inferior Vena Cava. यह पूरे शरीर से अशुद्ध रक्त प्राप्त करता है।" },
-          { name: "Left Ventricle (बायां निलय)", desc: "Thickest heart chamber (3x thicker) that pumps oxygenated blood into the Aorta. यह हृदय का सबसे मजबूत कक्ष है।" },
-          { name: "SA Node (Pacemaker)", desc: "Natural pacemaker located in Right Atrium generating 70-75 impulses/min. इसे हृदय का प्राकृतिक पेसमेकर कहते हैं।" }
+          { name: "Right Atrium (दायां आलिंद)", desc: "Receives deoxygenated blood from Superior & Inferior Vena Cava. Contains SA Node (pacemaker)." },
+          { name: "Left Ventricle (बायां निलय)", desc: "Thickest myocardium; pumps oxygenated blood into Aorta for systemic circulation." },
+          { name: "Mitral / Bicuspid Valve", desc: "Guards left atrioventricular opening and prevents backflow into Left Atrium during systole." },
+          { name: "SA Node (Pacemaker)", desc: "Generates 70–75 impulses per minute to initiate normal sinus rhythm." }
         ]
       },
       nephron: {
-        title: "Kidney Nephron (नेफ्रॉन)",
+        title: "Nephron (वृक्काणु)",
         svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
-          <path d="M55 40 C25 40 25 90 55 90" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="55" cy="65" r="14" fill="#ef4444"/>
-          <path d="M55 90 L95 90 L95 165 C95 182 125 182 125 165 L125 75 L165 75 L165 175" fill="none" stroke="#0ea5e9" stroke-width="8" stroke-linecap="round"/>
-          <text x="20" y="28" font-size="10" font-weight="bold" fill="#b45309">Bowman's</text>
-          <text x="90" y="192" font-size="10" font-weight="bold" fill="#0369a1">Loop of Henle</text>
-          <text x="150" y="65" font-size="10" font-weight="bold" fill="#0369a1">Collecting Duct</text>
+          <circle cx="55" cy="65" r="22" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+          <circle cx="55" cy="65" r="12" fill="#ef4444"/>
+          <path d="M77 65 L110 65 L110 165 C110 180 135 180 135 165 L135 65 L175 65 L175 175" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+          <text x="20" y="32" font-size="10" font-weight="bold" fill="#b45309">Glomerulus</text>
+          <text x="95" y="192" font-size="10" font-weight="bold" fill="#0369a1">Loop of Henle</text>
+          <text x="150" y="55" font-size="10" font-weight="bold" fill="#0369a1">Collecting Duct</text>
         </svg>`,
         parts: [
-          { name: "Glomerulus", desc: "Tuft of capillaries where ultrafiltration occurs at GFR 125 mL/min. यहाँ रक्त छनने (Ultrafiltration) की क्रिया होती है।" },
-          { name: "Bowman's Capsule", desc: "Cup-shaped double-walled sac collecting glomerular filtrate. यह कप के आकार की थैली छने हुए द्रव को एकत्र करती है।" },
-          { name: "PCT & Loop of Henle", desc: "Reabsorbs 99% of water, glucose, and essential electrolytes. यह उपयोगी ग्लूकोज व पानी को पुनः सोखता है।" },
-          { name: "Collecting Duct", desc: "Concentrates final urine under ADH hormone control. यह ADH हार्मोन के नियंत्रण में मूत्र को एकत्र करता है।" }
-        ]
-      },
-      brain: {
-        title: "Human Brain (मानव मस्तिष्क)",
-        svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
-          <path d="M50 115 C40 60 95 30 150 45 C190 55 200 100 175 125 C155 135 120 130 95 125 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/>
-          <ellipse cx="155" cy="140" rx="28" ry="18" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/>
-          <rect x="108" y="125" width="16" height="50" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
-          <text x="95" y="85" font-size="11" font-weight="bold" fill="#9d174d">Cerebrum</text>
-          <text x="136" y="144" font-size="9" font-weight="bold" fill="#5b21b6">Cerebellum</text>
-          <text x="65" y="160" font-size="10" font-weight="bold" fill="#c2410c">Brainstem</text>
-        </svg>`,
-        parts: [
-          { name: "Cerebrum (प्रमस्तिष्क)", desc: "Largest part controlling intelligence, memory, speech & voluntary movement. यह सोचने, याद रखने और बुद्धि का केंद्र है।" },
-          { name: "Cerebellum (अनुमस्तिष्क)", desc: "Maintains body posture, equilibrium & fine motor coordination. यह शरीर का संतुलन बनाए रखता है।" },
-          { name: "Medulla Oblongata", desc: "Vital brainstem center regulating heart rate, BP & respiration. यह हृदय गति और श्वसन को नियंत्रित करता है।" },
-          { name: "Hypothalamus", desc: "Master regulator of body temperature, hunger, thirst & pituitary gland. यह शरीर के तापमान और भूख-प्यास को नियंत्रित करता है।" }
+          { name: "Glomerulus", desc: "Tuft of capillaries where ultrafiltration occurs at GFR 125 ml/min (180 L/day)." },
+          { name: "Bowman's Capsule", desc: "Cup-shaped double-walled sac collecting glomerular filtrate." },
+          { name: "PCT & Loop of Henle", desc: "Reabsorbs 99% of water, glucose, amino acids, and maintains counter-current multiplier." },
+          { name: "Collecting Duct", desc: "Concentrates final urine under ADH (Antidiuretic Hormone) control." }
         ]
       }
     };
@@ -1084,15 +888,12 @@
 
     function renderDiagramsTab() {
       const sel = document.getElementById("diagramSelector");
-      sel.innerHTML = Object.keys(diagramsData)
-        .map(
-          (key) => `
-          <button data-dkey="${key}" class="diag-tab-btn px-3 py-1.5 rounded-full text-xs font-extrabold border ${
-            currentDiagramKey === key ? "insta-gradient text-white border-transparent" : "bg-slate-50 text-slate-700 border-slate-200"
-          } shrink-0">${diagramsData[key].title}</button>
-        `
-        )
-        .join("");
+      sel.innerHTML = Object.keys(diagramsData).map((k) => {
+        const active = k === currentDiagramKey;
+        return `<button data-dkey="${k}" class="diag-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border shrink-0 ${
+          active ? "insta-gradient text-white border-transparent" : "bg-slate-50 text-slate-700 border-slate-200"
+        }">${diagramsData[k].title}</button>`;
+      }).join("");
 
       sel.querySelectorAll(".diag-tab-btn").forEach((btn) => {
         btn.onclick = () => {
@@ -1103,18 +904,13 @@
 
       const activeDiag = diagramsData[currentDiagramKey];
       document.getElementById("svgDiagramMount").innerHTML = activeDiag.svg;
-
       const grid = document.getElementById("diagramPartsGrid");
-      grid.innerHTML = activeDiag.parts
-        .map(
-          (p, i) => `
-          <button data-pidx="${i}" class="part-speak-btn p-2.5 rounded-xl bg-slate-50 hover:bg-pink-50 border border-slate-200 text-left transition active:scale-95">
-            <span class="block text-xs font-extrabold text-slate-900">🔊 ${p.name}</span>
-            <span class="block text-[10px] text-rose-600 font-semibold mt-0.5">Tap to listen</span>
-          </button>
-        `
-        )
-        .join("");
+      grid.innerHTML = activeDiag.parts.map((p, idx) => `
+        <button data-pidx="${idx}" class="part-speak-btn p-2.5 rounded-xl bg-slate-50 hover:bg-pink-50 border border-slate-200 text-left">
+          <span class="block text-xs font-extrabold text-slate-900">🔊 ${p.name}</span>
+          <span class="block text-[10px] text-rose-600 font-semibold mt-0.5">Tap to explain</span>
+        </button>
+      `).join("");
 
       grid.querySelectorAll(".part-speak-btn").forEach((btn) => {
         btn.onclick = () => {
@@ -1127,58 +923,32 @@
       });
     }
 
-    /* =====================================================================
-       7. AUDIO REVISION PODCASTS
-       ===================================================================== */
     const podcastEpisodes = [
-      {
-        title: "Ep 1: Cardiac Cycle & Heart Sounds (0.8 sec)",
-        duration: "04:30",
-        free: true,
-        summary: "Atrial Systole lasts 0.1 second, Ventricular Systole lasts 0.3 second producing Lub sound, and Joint Diastole lasts 0.4 second producing Dub sound."
-      },
-      {
-        title: "Ep 2: Nephron & Urine Formation (15M)",
-        duration: "05:15",
-        free: true,
-        summary: "Three steps of urine formation: Glomerular Filtration at 125 mL per minute, Selective Tubular Reabsorption in PCT, and Tubular Secretion."
-      },
-      {
-        title: "Ep 3: Socialization & Family Types (Sociology)",
-        duration: "04:10",
-        free: false,
-        summary: "Primary agencies of socialization include family and peer groups. Joint vs Nuclear family roles in patient recovery and community health."
-      },
-      {
-        title: "Ep 4: Maslow Hierarchy & Stress (Psychology)",
-        duration: "05:00",
-        free: false,
-        summary: "Five levels of human needs from Physiological to Self-Actualization, plus General Adaptation Syndrome alarm, resistance and exhaustion stages."
-      }
+      { title: "Ep 1: Cardiac Cycle & Heart Sounds (0.8 sec)", duration: "04:30", free: true, summary: "Atrial Systole lasts 0.1 second, Ventricular Systole lasts 0.3 second, and Joint Diastole lasts 0.4 second. Lub is due to AV valve closure; Dub is due to semilunar valve closure." },
+      { title: "Ep 2: Nephron & Urine Formation (15M)", duration: "05:15", free: true, summary: "Three steps of urine formation: Glomerular Filtration at 125 ml per minute, Tubular Reabsorption in PCT, and Tubular Secretion." },
+      { title: "Ep 3: Socialization & Family Types (Sociology)", duration: "04:10", free: false, summary: "Primary agencies of socialization include family and peer group; secondary agencies include school, hospital, and mass media." },
+      { title: "Ep 4: Maslow Hierarchy & Stress (Psychology)", duration: "05:00", free: false, summary: "Five levels of human needs from Physiological to Self-Actualization, plus General Adaptation Syndrome alarm, resistance, and exhaustion stages." }
     ];
-
     let activePodcast = podcastEpisodes[0];
 
     function renderPodcastList() {
       const mount = document.getElementById("podcastList");
-      mount.innerHTML = podcastEpisodes
-        .map((ep, idx) => {
-          const locked = !ep.free && !state.isPro;
-          return `
-            <div data-epidx="${idx}" class="pod-item-row p-3 rounded-xl border ${
-              activePodcast.title === ep.title ? "border-rose-400 bg-rose-50/40" : "border-slate-200 bg-slate-50"
-            } flex items-center justify-between gap-2 cursor-pointer">
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-900 truncate">${locked ? "🔒 " : "🎧 "}${ep.title}</p>
-                <p class="text-[11px] text-slate-500">Duration: ${ep.duration} • ${locked ? "Pro Only" : "Free Access"}</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full ${locked ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-700"} text-[10px] font-extrabold shrink-0">
-                ${locked ? "Unlock" : "Select"}
-              </span>
+      mount.innerHTML = podcastEpisodes.map((ep, idx) => {
+        const locked = !ep.free && !state.isPro;
+        return `
+          <div data-epidx="${idx}" class="pod-item-row p-3 rounded-xl border ${
+            activePodcast.title === ep.title ? "border-rose-400 bg-rose-50/40" : "border-slate-200 bg-white"
+          } flex items-center justify-between gap-2 cursor-pointer">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${locked ? "🔒 " : "🎧 "}${ep.title}</p>
+              <p class="text-[11px] text-slate-500">Duration: ${ep.duration} • ${ep.free ? "Free" : "Pro"}</p>
             </div>
-          `;
-        })
-        .join("");
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${
+              locked ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-700"
+            }">${locked ? "Unlock" : "Select"}</span>
+          </div>
+        `;
+      }).join("");
 
       mount.querySelectorAll(".pod-item-row").forEach((row) => {
         row.onclick = () => {
@@ -1197,34 +967,25 @@
       });
     }
 
-    /* =====================================================================
-       8. STORIES, HIGHLIGHTS, SOCIAL PROFILE & QR PAYMENT + ADMIN APPROVALS
-       ===================================================================== */
+    /* ==========================================================================
+       6. STORIES, HIGHLIGHTS, DIRECTORY (@USERNAME SEARCH) & INDIVIDUAL 1-ON-1 DM
+       ========================================================================== */
     function renderStories() {
       const row = document.getElementById("storiesRow");
       const addStoryHtml = `
         <button id="addStoryBtn" class="flex flex-col items-center gap-1 shrink-0">
-          <div class="w-14 h-14 rounded-full border-2 border-dashed border-rose-400 bg-rose-50 flex items-center justify-center text-rose-600 font-black text-xl relative">
-            +
-          </div>
+          <div class="w-12 h-12 rounded-full border-2 border-dashed border-rose-400 flex items-center justify-center text-rose-600 font-black text-lg">+</div>
           <span class="text-[10px] font-bold text-slate-700">Add Story</span>
         </button>
       `;
-
-      const itemsHtml = state.stories
-        .map(
-          (st, i) => `
-          <button data-sidx="${i}" class="story-circle-btn flex flex-col items-center gap-1 shrink-0 w-16">
-            <div class="insta-ring rounded-full">
-              <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-lg font-black text-rose-600">
-                🩺
-              </div>
-            </div>
-            <span class="text-[10px] font-semibold text-slate-700 truncate w-full text-center">${st.title}</span>
-          </button>
-        `
-        )
-        .join("");
+      const itemsHtml = state.stories.map((st, i) => `
+        <button data-sidx="${i}" class="story-circle-btn flex flex-col items-center gap-1 shrink-0 max-w-[70px]">
+          <div class="insta-ring rounded-full">
+            <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-base">🩺</div>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-700 truncate w-full">${st.title}</span>
+        </button>
+      `).join("");
 
       row.innerHTML = addStoryHtml + itemsHtml;
 
@@ -1234,57 +995,216 @@
           document.getElementById("adminStoryTitle").focus();
           showToast("👑 Post a live story from your Admin Panel below!");
         } else {
-          showToast("Only verified Admin (aditaytenzin@gmail.com) can broadcast public stories.");
+          showToast("Only verified Admin (adityatenzin@gmail.com) can broadcast public stories.");
         }
       };
 
       row.querySelectorAll(".story-circle-btn").forEach((btn) => {
         btn.onclick = () => {
           const st = state.stories[Number(btn.dataset.sidx)];
-          openStoryModal(st);
+          document.getElementById("storyModalTitle").textContent = st.title;
+          document.getElementById("storyModalAuthor").textContent = st.author || "RUHS Nursing Pro";
+          document.getElementById("storyModalBody").textContent = st.text;
+          document.getElementById("storyModal").classList.remove("hidden");
         };
       });
     }
 
     function renderHighlights() {
       const row = document.getElementById("highlightsRow");
-      row.innerHTML = state.highlights
-        .map(
-          (hl, idx) => `
-          <button data-hidx="${idx}" class="hl-btn flex flex-col items-center gap-1 shrink-0">
-            <div class="w-13 h-13 w-12 h-12 rounded-full bg-gradient-to-tr from-amber-100 to-pink-100 border border-pink-300 flex items-center justify-center text-lg shadow-xs">
-              ${hl.icon}
-            </div>
-            <span class="text-[10px] font-bold text-slate-700">${hl.title}</span>
-          </button>
-        `
-        )
-        .join("");
+      row.innerHTML = state.highlights.map((hl, idx) => `
+        <button data-hidx="${idx}" class="hl-btn flex flex-col items-center gap-1 shrink-0">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-100 to-pink-100 border border-pink-200 flex items-center justify-center text-lg">${hl.icon}</div>
+          <span class="text-[10px] font-bold text-slate-700">${hl.title}</span>
+        </button>
+      `).join("");
 
       row.querySelectorAll(".hl-btn").forEach((btn) => {
         btn.onclick = () => {
           const hl = state.highlights[Number(btn.dataset.hidx)];
-          openStoryModal({ title: hl.title + " Highlight", author: "RUHS Nursing Pro", time: "Pinned", text: hl.text });
+          document.getElementById("storyModalTitle").textContent = hl.title + " High-Yield Notes";
+          document.getElementById("storyModalAuthor").textContent = "RUHS Nursing Pro";
+          document.getElementById("storyModalBody").textContent = hl.text;
+          document.getElementById("storyModal").classList.remove("hidden");
         };
       });
     }
 
-    function openStoryModal(st) {
-      document.getElementById("storyModalTitle").textContent = st.title;
-      document.getElementById("storyModalAuthor").textContent = st.author || "RUHS Nursing Pro";
-      document.getElementById("storyModalTime").textContent = st.time || "Flashcard";
-      document.getElementById("storyModalBody").textContent = st.text;
-      document.getElementById("storyModal").classList.remove("hidden");
-      document.getElementById("speakStoryBtn").onclick = () => speakText(`${st.title}. ${st.text}`);
+    /* --- Student Directory (@username Search) & Individual 1-on-1 DM --- */
+    function getAllStudentsList() {
+      const list = [...defaultStudents];
+      if (state.user && state.user.email) {
+        const exists = list.some((s) => s.email?.toLowerCase() === state.user.email.toLowerCase());
+        if (!exists) {
+          list.unshift({
+            id: "stu_" + state.user.email.toLowerCase(),
+            name: state.user.displayName || "Student",
+            handle: makeUsername(state.user.displayName, state.user.email),
+            email: state.user.email,
+            role: state.isAdmin ? "👑 Admin" : (state.isPro ? "Pro" : "Sem 1"),
+            college: "RUHS B.Sc. Nursing"
+          });
+        }
+      }
+      return list;
     }
 
-    async function handleUtrSubmit() {
-      if (!state.user) {
-        showToast("⚠️ Please sign in with your Gmail first!");
-        handleGoogleAuthClick();
+    function renderStudentDirectory() {
+      const query = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
+      const clearBtn = document.getElementById("clearUserSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !query);
+      }
+
+      const all = getAllStudentsList();
+      const filtered = query
+        ? all.filter((s) =>
+            s.name.toLowerCase().includes(query) ||
+            s.handle.toLowerCase().includes(query) ||
+            (s.college && s.college.toLowerCase().includes(query))
+          )
+        : all;
+
+      document.getElementById("directoryCountBadge").textContent = `${filtered.length} Found`;
+
+      const mount = document.getElementById("studentDirectoryList");
+      if (filtered.length === 0) {
+        mount.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">No student found matching "${query}". Try searching @anjali, @rohit, or @adityatenzin.</p>`;
         return;
       }
-      const studentName = document.getElementById("utrStudentName").value.trim() || state.user.displayName || "Student";
+
+      mount.innerHTML = filtered.map((stu) => {
+        const initials = (stu.name || "S").slice(0, 1).toUpperCase();
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full insta-gradient text-white font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1">
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${stu.name}</p>
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-700 shrink-0">${stu.role}</span>
+                </div>
+                <p class="text-[11px] font-bold text-sky-700 truncate">${stu.handle}</p>
+                <p class="text-[10px] text-slate-500 truncate">${stu.college || "RUHS Sem 1"}</p>
+              </div>
+            </div>
+            <button data-stuid="${stu.id}" class="open-peer-dm-btn px-3 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-extrabold shadow-xs active:scale-95 shrink-0">
+              💬 Message
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      mount.querySelectorAll(".open-peer-dm-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const peer = all.find((s) => s.id === btn.dataset.stuid);
+          if (peer) openPeerDmModal(peer);
+        };
+      });
+    }
+
+    function openPeerDmModal(peer) {
+      state.activeDmPeer = peer;
+      document.getElementById("dmRecipientAvatar").textContent = (peer.name || "S").slice(0, 1).toUpperCase();
+      document.getElementById("dmRecipientName").textContent = peer.name;
+      document.getElementById("dmRecipientHandle").textContent = `${peer.handle} • Direct Chat`;
+
+      if (!state.dmThreads[peer.id]) {
+        state.dmThreads[peer.id] = [
+          {
+            sender: "peer",
+            text: `Hi! Main ${peer.name} (${peer.handle}) hoon. RUHS Sem 1 notes ya study discussion ke liye message karein!`
+          }
+        ];
+      }
+      renderDmMessages();
+      document.getElementById("dmModal").classList.remove("hidden");
+    }
+
+    function renderDmMessages() {
+      const box = document.getElementById("dmMessagesBox");
+      const peerId = state.activeDmPeer?.id || "admin_aditya";
+      const msgs = state.dmThreads[peerId] || [];
+      box.innerHTML = msgs.map((m) => `
+        <div class="flex ${m.sender === "me" ? "justify-end" : "justify-start"}">
+          <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
+            m.sender === "me" ? "insta-gradient text-white font-medium" : "bg-white border border-slate-200 text-slate-800"
+          }">${m.text}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* ==========================================================================
+       7. APP HELP CHATBOT (APP GUIDE + RUHS SEM 1 DOUBT SOLVER)
+       ========================================================================== */
+    function renderBotMessages() {
+      const box = document.getElementById("botMessagesBox");
+      box.innerHTML = state.botHistory.map((m) => `
+        <div class="flex ${m.sender === "user" ? "justify-end" : "justify-start"}">
+          <div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs leading-relaxed whitespace-pre-line ${
+            m.sender === "user" ? "bg-sky-600 text-white font-medium" : "bg-white border border-slate-200 text-slate-800"
+          }">${m.text}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(rawQ) {
+      const q = rawQ.toLowerCase();
+      if (q.includes("pro") || q.includes("unlock") || q.includes("qr") || q.includes("utr") || q.includes("pay") || q.includes("199")) {
+        return "👑 Pro Unlock Guide:
+1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.
+2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.
+3. Payment ke baad apna 12-digit UTR number submit karein—Admin (adityatenzin@gmail.com) approve karte hi aapka Pro unlock ho jayega!";
+      }
+      if (q.includes("message") || q.includes("dm") || q.includes("student") || q.includes("username")) {
+        return "💬 Alag-Alag Student ko Message kaise karein:
+1. Neeche Profile tab kholein aur sabse neeche 'Find Students & Message' section mein jayein.
+2. Search bar mein @username ya naam (jaise @anjali, Rohit) search karein.
+3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
+      }
+      if (q.includes("heart") || q.includes("cardiac")) {
+        return "❤️ Heart (15M Important Points):
+• Location: Middle mediastinum, tilted to left (250–300g).
+• 4 Chambers: RA, RV, LA, LV + 4 Valves (Tricuspid, Bicuspid/Mitral, Pulmonary, Aortic).
+• Conducting System: SA Node → AV Node → Bundle of His → Purkinje fibers.
+• Cardiac Cycle = 0.8 sec.";
+      }
+      if (q.includes("pattern") || q.includes("exam") || q.includes("ruhs")) {
+        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:
+• Applied Anatomy & Physiology (75 Marks combined)
+• Applied Sociology & Psychology (75 Marks combined)
+• Long Essay = 15 Marks, Short Notes = 5 Marks, Very Short / MCQ = 1–2 Marks.";
+      }
+      if (q.includes("admin") || q.includes("login")) {
+        return "🔐 Login & Admin Access:
+Upar 'Google Login' par tap karke apna Gmail aur naam dalein. Owner Admin access sirf adityatenzin@gmail.com ke liye reserved hai.";
+      }
+      return `✅ "${rawQ}" ke liye Home tab ke upar wale Topic Search Bar mein "${rawQ}" type karke 'Search' dabayein—aapko turant MCQ, 5M Short Note aur 15M Long Essay blueprint mil jayega!`;
+    }
+
+    function sendBotQuery(text) {
+      const q = (text || "").trim();
+      if (!q) return;
+      state.botHistory.push({ sender: "user", text: q });
+      renderBotMessages();
+      setTimeout(() => {
+        state.botHistory.push({ sender: "bot", text: getBotReply(q) });
+        renderBotMessages();
+      }, 300);
+    }
+
+    /* ==========================================================================
+       8. UTR PAYMENTS & ADMIN APPROVALS
+       ========================================================================== */
+    function handleUtrSubmit() {
+      if (!state.user) {
+        showToast("⚠️ Please sign in with your Gmail first!");
+        document.getElementById("authModal").classList.remove("hidden");
+        return;
+      }
+      const studentName = document.getElementById("utrStudentName").value.trim() || state.user.displayName;
       const utr = document.getElementById("utrNumberInput").value.trim();
 
       if (!/^\d{12}$/.test(utr)) {
@@ -1293,7 +1213,7 @@
       }
 
       const newReq = {
-        uid: state.user.uid,
+        id: "req_" + Date.now(),
         email: state.user.email,
         studentName,
         plan: state.selectedPlan.name,
@@ -1301,56 +1221,34 @@
         days: state.selectedPlan.days,
         utr,
         status: "Pending",
-        createdAtMs: Date.now(),
         dateStr: new Date().toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })
       };
 
-      if (db) {
-        try {
-          await addDoc(collection(db, "payment_requests"), { ...newReq, createdAt: serverTimestamp() });
-          showToast("✅ UTR submitted live to Admin!");
-        } catch (e) {
-          showToast("Saved locally: " + e.message);
-        }
-      } else {
-        newReq.id = "req_" + Date.now();
-        state.paymentRequests.unshift(newReq);
-        localStorage.setItem("ruhs_payment_requests", JSON.stringify(state.paymentRequests));
-        renderPaymentLists();
-        showToast("✅ UTR recorded! Connect Firebase for live cross-device sync.");
-      }
-
+      state.paymentRequests.unshift(newReq);
+      localStorage.setItem("ruhs_payment_requests", JSON.stringify(state.paymentRequests));
       document.getElementById("utrNumberInput").value = "";
+      renderPaymentLists();
+      showToast("✅ UTR submitted! Admin will approve shortly.");
     }
 
-    async function updatePaymentStatus(reqId, newStatus, days) {
+    function updatePaymentStatus(reqId, newStatus) {
       if (!state.isAdmin) {
-        showToast("⛔ Unauthorized: Only aditaytenzin@gmail.com can approve.");
+        showToast("⛔ Unauthorized: Only adityatenzin@gmail.com can approve payments.");
         return;
       }
-
-      if (db) {
-        try {
-          await updateDoc(doc(db, "payment_requests", reqId), { status: newStatus, approvedBy: ADMIN_EMAIL });
-          showToast(`✅ Marked as ${newStatus}!`);
-        } catch (err) {
-          showToast("Error updating: " + err.message);
-        }
-      } else {
-        const target = state.paymentRequests.find((r) => r.id === reqId);
-        if (target) {
-          target.status = newStatus;
-          localStorage.setItem("ruhs_payment_requests", JSON.stringify(state.paymentRequests));
-          renderPaymentLists();
-          showToast(`✅ Marked as ${newStatus}!`);
-        }
+      const target = state.paymentRequests.find((r) => r.id === reqId);
+      if (target) {
+        target.status = newStatus;
+        localStorage.setItem("ruhs_payment_requests", JSON.stringify(state.paymentRequests));
+        syncUserRoleUI();
+        showToast(`✅ Payment marked as ${newStatus}!`);
       }
     }
 
     function renderPaymentLists() {
-      // 1. Admin Queue (Only rendered if state.isAdmin === true)
       const adminList = document.getElementById("adminPaymentList");
       const pendingBadge = document.getElementById("pendingCountBadge");
+
       if (state.isAdmin) {
         const pendingCount = state.paymentRequests.filter((r) => r.status === "Pending").length;
         pendingBadge.textContent = `${pendingCount} Pending`;
@@ -1358,81 +1256,60 @@
         if (state.paymentRequests.length === 0) {
           adminList.innerHTML = `<p class="text-xs text-slate-500 bg-white p-3 rounded-xl border border-amber-200">No UTR requests submitted yet.</p>`;
         } else {
-          adminList.innerHTML = state.paymentRequests
-            .map(
-              (r) => `
-              <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-extrabold text-slate-900">${r.studentName} (${r.plan} • ₹${r.amount})</p>
-                    <p class="text-[11px] text-rose-600 font-semibold">${r.email}</p>
-                    <p class="text-[11px] font-mono font-bold text-slate-700 mt-0.5">UTR: ${r.utr} • ${r.dateStr || ""}</p>
-                  </div>
-                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                    r.status === "Approved"
-                      ? "bg-emerald-100 text-emerald-700"
-                      : r.status === "Rejected"
-                      ? "bg-rose-100 text-rose-700"
-                      : "bg-amber-100 text-amber-800"
-                  }">${r.status}</span>
+          adminList.innerHTML = state.paymentRequests.map((r) => `
+            <div class="bg-white rounded-xl p-3 border border-amber-200 shadow-xs space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-extrabold text-slate-900">${r.studentName} (${r.plan} • ₹${r.amount})</p>
+                  <p class="text-[11px] text-rose-600 font-semibold">${r.email}</p>
+                  <p class="text-[11px] font-mono font-bold text-slate-700 mt-0.5">UTR: ${r.utr} • ${r.dateStr || ""}</p>
                 </div>
-                <div class="flex gap-2">
-                  <button data-id="${r.id}" data-days="${r.days}" class="admin-approve-btn flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">
-                    ✅ Approve (${r.days}d)
-                  </button>
-                  <button data-id="${r.id}" class="admin-reject-btn px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-extrabold">
-                    ✕ Reject
-                  </button>
-                </div>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                  r.status === "Approved" ? "bg-emerald-100 text-emerald-700" : r.status === "Rejected" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-800"
+                }">${r.status}</span>
               </div>
-            `
-            )
-            .join("");
+              <div class="flex gap-2">
+                <button data-id="${r.id}" class="admin-approve-btn flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">✅ Approve (${r.days}d)</button>
+                <button data-id="${r.id}" class="admin-reject-btn px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold">✕ Reject</button>
+              </div>
+            </div>
+          `).join("");
 
           adminList.querySelectorAll(".admin-approve-btn").forEach((btn) => {
-            btn.onclick = () => updatePaymentStatus(btn.dataset.id, "Approved", Number(btn.dataset.days));
+            btn.onclick = () => updatePaymentStatus(btn.dataset.id, "Approved");
           });
           adminList.querySelectorAll(".admin-reject-btn").forEach((btn) => {
-            btn.onclick = () => updatePaymentStatus(btn.dataset.id, "Rejected", 0);
+            btn.onclick = () => updatePaymentStatus(btn.dataset.id, "Rejected");
           });
         }
       }
 
-      // 2. Student's own UTR history
       const histBox = document.getElementById("studentUtrHistory");
       if (!state.user) {
         histBox.innerHTML = "";
         return;
       }
-      const myReqs = state.paymentRequests.filter(
-        (r) => r.email?.toLowerCase() === state.user.email?.toLowerCase()
-      );
+      const myReqs = state.paymentRequests.filter((r) => r.email?.toLowerCase() === state.user.email?.toLowerCase());
       if (myReqs.length === 0) {
         histBox.innerHTML = "";
         return;
       }
-      histBox.innerHTML =
-        `<p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider pt-1">Your Submitted UTRs</p>` +
-        myReqs
-          .map(
-            (r) => `
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-              <div>
-                <p class="font-bold text-slate-800">${r.plan} (₹${r.amount})</p>
-                <p class="text-[10px] font-mono text-slate-500">UTR: ${r.utr}</p>
-              </div>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                r.status === "Approved" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"
-              }">${r.status}</span>
-            </div>
-          `
-          )
-          .join("");
+      histBox.innerHTML = `<p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Your UTR History</p>` + myReqs.map((r) => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+          <div>
+            <p class="font-bold text-slate-800">${r.plan} (₹${r.amount})</p>
+            <p class="text-[10px] font-mono text-slate-500">UTR: ${r.utr}</p>
+          </div>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+            r.status === "Approved" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"
+          }">${r.status}</span>
+        </div>
+      `).join("");
     }
 
-    /* =====================================================================
-       9. NAVIGATION, FOLLOWERS, DM CHAT & EVENT BINDINGS
-       ===================================================================== */
+    /* ==========================================================================
+       9. NAVIGATION & EVENT LISTENERS
+       ========================================================================== */
     function switchTab(tabName, scrollToPay = false) {
       document.querySelectorAll(".tab-view").forEach((sec) => sec.classList.add("hidden"));
       document.getElementById(`tab-${tabName}`).classList.remove("hidden");
@@ -1452,47 +1329,6 @@
       }
     }
 
-    function renderDmMessages() {
-      const box = document.getElementById("dmMessagesBox");
-      box.innerHTML = state.dmMessages
-        .map(
-          (m) => `
-          <div class="flex ${m.sender === "me" ? "justify-end" : "justify-start"}">
-            <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
-              m.sender === "me" ? "insta-gradient text-white font-medium" : "bg-slate-100 text-slate-800"
-            }">${m.text}</div>
-          </div>
-        `
-        )
-        .join("");
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function openFollowListModal(type) {
-      document.getElementById("followModalTitle").textContent = type === "followers" ? "Followers (1,248)" : "Following (184)";
-      const sampleUsers = [
-        { name: "Anjali Sharma", handle: "@anjali_bsc_ruhs", badge: "Sem 1" },
-        { name: "Rohit Meena", handle: "@rohit_nursing_jaipur", badge: "Pro" },
-        { name: "Priya Rathore", handle: "@priya_ruhs_pro", badge: "Mentor" },
-        { name: "Kavita Choudhary", handle: "@kavita_sms_nurse", badge: "Sem 1" }
-      ];
-      document.getElementById("followListMount").innerHTML = sampleUsers
-        .map(
-          (u) => `
-          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
-            <div>
-              <p class="text-xs font-bold text-slate-900">${u.name}</p>
-              <p class="text-[10px] text-slate-500">${u.handle}</p>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">${u.badge}</span>
-          </div>
-        `
-        )
-        .join("");
-      document.getElementById("followModal").classList.remove("hidden");
-    }
-
-    // Bind UI Listeners
     document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
@@ -1500,35 +1336,53 @@
     document.getElementById("headerProBtn").onclick = () => switchTab("profile", true);
     document.getElementById("headerAdminBtn").onclick = () => {
       switchTab("profile");
-      document.getElementById("adminPanelCard").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("adminPanelCard").scrollIntoView({ behavior: "smooth" }), 80);
     };
 
+    // Language toggle
     document.getElementById("langToggleBtn").onclick = () => {
       state.lang = state.lang === "en" ? "hi" : "en";
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (i18n[state.lang][key]) el.textContent = i18n[state.lang][key];
-      });
-      renderQuestions();
-      showToast(state.lang === "hi" ? "🌐 हिंदी भाषा सक्रिय" : "🌐 English Language Active");
+      showToast(state.lang === "hi" ? "🌐 हिंदी मोड सक्रिय" : "🌐 English Mode Active");
     };
 
-    document.getElementById("googleAuthBtn").onclick = handleGoogleAuthClick;
+    // Top Topic Search Bar
+    const topSearchInp = document.getElementById("topTopicSearchInput");
+    const clearTopBtn = document.getElementById("clearTopSearchBtn");
+
+    function runTopTopicSearch() {
+      const val = topSearchInp.value.trim();
+      if (!val) {
+        showToast("Type any topic name to search!");
+        return;
+      }
+      state.currentTopic = val;
+      clearTopBtn.classList.remove("hidden");
+      renderQuickChips();
+      renderQuestions();
+      showToast(`🔍 Showing RUHS questions for "${val}"`);
+    }
+
+    document.getElementById("topSearchGoBtn").onclick = runTopTopicSearch;
+    topSearchInp.oninput = () => {
+      clearTopBtn.classList.toggle("hidden", !topSearchInp.value.trim());
+    };
+    topSearchInp.onkeydown = (e) => {
+      if (e.key === "Enter") runTopTopicSearch();
+    };
+    clearTopBtn.onclick = () => {
+      topSearchInp.value = "";
+      clearTopBtn.classList.add("hidden");
+      state.currentTopic = subjectTopics[state.selectedSubject][0];
+      renderQuickChips();
+      renderQuestions();
+    };
 
     document.getElementById("subjectSelect").onchange = (e) => {
       state.selectedSubject = e.target.value;
       state.currentTopic = subjectTopics[state.selectedSubject][0];
-      document.getElementById("topicSearchInput").value = state.currentTopic;
+      topSearchInp.value = state.currentTopic;
       renderQuickChips();
       renderQuestions();
-    };
-
-    document.getElementById("generateQuestionsBtn").onclick = () => {
-      const val = document.getElementById("topicSearchInput").value.trim();
-      if (val) state.currentTopic = val;
-      renderQuickChips();
-      renderQuestions();
-      showToast(`Generated RUHS questions for "${state.currentTopic}"`);
     };
 
     document.querySelectorAll(".qtype-btn").forEach((btn) => {
@@ -1544,84 +1398,131 @@
       };
     });
 
-    document.getElementById("replayPartBtn").onclick = () => {
-      if (lastSpokenPart) speakText(lastSpokenPart);
-      else showToast("Tap any diagram part button below first.");
-    };
-    document.getElementById("stopSpeechBtn").onclick = () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    };
-
-    document.getElementById("playPodcastBtn").onclick = () => {
-      speakText(`${activePodcast.title}. ${activePodcast.summary}`);
-    };
-    document.getElementById("pausePodcastBtn").onclick = () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    // Down Side User Search Bar
+    document.getElementById("userSearchInput").oninput = renderStudentDirectory;
+    document.getElementById("clearUserSearchBtn").onclick = () => {
+      document.getElementById("userSearchInput").value = "";
+      renderStudentDirectory();
     };
 
-    document.getElementById("followToggleBtn").onclick = () => {
-      state.following = !state.following;
-      const btn = document.getElementById("followToggleBtn");
-      state.followersCount += state.following ? 1 : -1;
-      document.getElementById("followersCountEl").textContent = state.followersCount.toLocaleString();
-      btn.textContent = state.following ? "Following ✓" : "+ Follow";
-      btn.className = state.following
-        ? "py-2 rounded-xl bg-slate-200 text-slate-900 font-extrabold text-xs transition"
-        : "py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm transition";
+    // Auth Modal
+    document.getElementById("googleAuthBtn").onclick = () => {
+      if (state.user) {
+        state.user = null;
+        localStorage.removeItem("ruhs_user");
+        syncUserRoleUI();
+        showToast("Signed out.");
+      } else {
+        document.getElementById("authModal").classList.remove("hidden");
+      }
+    };
+    document.getElementById("closeAuthModalBtn").onclick = () => document.getElementById("authModal").classList.add("hidden");
+    document.getElementById("confirmLoginBtn").onclick = () => {
+      const name = document.getElementById("loginNameInput").value.trim() || "Aditya";
+      const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+      if (!email || !email.includes("@")) {
+        showToast("⚠️ Please enter a valid Gmail address.");
+        return;
+      }
+      state.user = { displayName: name, email };
+      localStorage.setItem("ruhs_user", JSON.stringify(state.user));
+      document.getElementById("authModal").classList.add("hidden");
+      syncUserRoleUI();
+      showToast(checkIsOwnerAdmin(email) ? "👑 Welcome Owner Admin Aditya!" : `✅ Logged in as ${name}`);
     };
 
-    document.getElementById("statFollowersBtn").onclick = () => openFollowListModal("followers");
-    document.getElementById("statFollowingBtn").onclick = () => openFollowListModal("following");
-    document.getElementById("closeFollowModalBtn").onclick = () => document.getElementById("followModal").classList.add("hidden");
-
-    document.getElementById("openDmBtn").onclick = () => {
-      renderDmMessages();
-      document.getElementById("dmModal").classList.remove("hidden");
-    };
+    // Individual 1-on-1 DM Modal
+    document.getElementById("openAdminDmBtn").onclick = () => openPeerDmModal(defaultStudents[0]);
     document.getElementById("closeDmModalBtn").onclick = () => document.getElementById("dmModal").classList.add("hidden");
     document.getElementById("sendDmBtn").onclick = () => {
       const inp = document.getElementById("dmInput");
       const txt = inp.value.trim();
       if (!txt) return;
-      state.dmMessages.push({ sender: "me", text: txt });
+      const peer = state.activeDmPeer || defaultStudents[0];
+      if (!state.dmThreads[peer.id]) state.dmThreads[peer.id] = [];
+      state.dmThreads[peer.id].push({ sender: "me", text: txt });
       inp.value = "";
+      localStorage.setItem("ruhs_dm_threads", JSON.stringify(state.dmThreads));
       renderDmMessages();
+
       setTimeout(() => {
-        state.dmMessages.push({
-          sender: "admin",
-          text: "Thank you! Your message has been received by RUHS Nursing Pro Admin. For UTR activation, make sure your 12-digit UTR is submitted on the Profile screen."
+        state.dmThreads[peer.id].push({
+          sender: "peer",
+          text: `Message received by ${peer.name} (${peer.handle})! Main jald hi reply karunga.`
         });
+        localStorage.setItem("ruhs_dm_threads", JSON.stringify(state.dmThreads));
         renderDmMessages();
       }, 600);
     };
 
+    // Help Chatbot Modal
+    function openHelpBot() {
+      renderBotMessages();
+      document.getElementById("helpBotModal").classList.remove("hidden");
+    }
+    document.getElementById("openHelpBotBtn").onclick = openHelpBot;
+    document.getElementById("floatingBotBtn").onclick = openHelpBot;
+    document.getElementById("closeHelpBotBtn").onclick = () => document.getElementById("helpBotModal").classList.add("hidden");
+    document.getElementById("sendBotBtn").onclick = () => {
+      const inp = document.getElementById("botInput");
+      sendBotQuery(inp.value);
+      inp.value = "";
+    };
+    document.getElementById("botInput").onkeydown = (e) => {
+      if (e.key === "Enter") {
+        sendBotQuery(e.target.value);
+        e.target.value = "";
+      }
+    };
+    document.querySelectorAll(".bot-chip").forEach((c) => {
+      c.onclick = () => sendBotQuery(c.dataset.botq);
+    });
+
+    // Voice & Podcast Controls
+    document.getElementById("replayPartBtn").onclick = () => {
+      if (lastSpokenPart) speakText(lastSpokenPart);
+      else showToast("Tap any diagram part button below first.");
+    };
+    document.getElementById("stopSpeechBtn").onclick = () => window.speechSynthesis && window.speechSynthesis.cancel();
+    document.getElementById("playPodcastBtn").onclick = () => speakText(`${activePodcast.title}. ${activePodcast.summary}`);
+    document.getElementById("pausePodcastBtn").onclick = () => window.speechSynthesis && window.speechSynthesis.cancel();
+
+    // Follow & Story Modals
+    document.getElementById("followToggleBtn").onclick = () => {
+      state.following = !state.following;
+      state.followersCount += state.following ? 1 : -1;
+      document.getElementById("followersCountEl").textContent = state.followersCount.toLocaleString();
+      const btn = document.getElementById("followToggleBtn");
+      btn.textContent = state.following ? "Following ✓" : "+ Follow";
+      btn.className = state.following
+        ? "py-2 rounded-xl bg-slate-200 text-slate-900 font-extrabold text-xs"
+        : "py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-sm";
+    };
     document.getElementById("closeStoryModalBtn").onclick = () => {
       document.getElementById("storyModal").classList.add("hidden");
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      window.speechSynthesis && window.speechSynthesis.cancel();
+    };
+    document.getElementById("speakStoryBtn").onclick = () => {
+      speakText(document.getElementById("storyModalBody").textContent);
     };
 
+    // Plan Cards & UTR Submit
     document.querySelectorAll(".plan-card-btn").forEach((btn) => {
       btn.onclick = () => {
-        state.selectedPlan = {
-          name: btn.dataset.plan,
-          amount: Number(btn.dataset.amount),
-          days: Number(btn.dataset.days)
-        };
+        state.selectedPlan = { name: btn.dataset.plan, amount: Number(btn.dataset.amount), days: Number(btn.dataset.days) };
         document.querySelectorAll(".plan-card-btn").forEach((c) => {
           const sel = c === btn;
           c.className = sel
             ? "plan-card-btn rounded-xl border-2 border-rose-500 bg-rose-50/60 p-2.5 text-center relative transition"
-            : "plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center relative transition";
+            : "plan-card-btn rounded-xl border-2 border-slate-200 p-2.5 text-center transition";
         });
-        document.getElementById("selectedPlanLabel").textContent =
-          `Selected: ${state.selectedPlan.name} Plan — ₹${state.selectedPlan.amount}`;
+        document.getElementById("selectedPlanLabel").textContent = `Selected: ${state.selectedPlan.name} Plan — ₹${state.selectedPlan.amount}`;
       };
     });
-
     document.getElementById("submitUtrBtn").onclick = handleUtrSubmit;
 
     // Admin Broadcast Live Story
-    document.getElementById("adminPostStoryBtn").onclick = async () => {
+    document.getElementById("adminPostStoryBtn").onclick = () => {
       if (!state.isAdmin) return;
       const title = document.getElementById("adminStoryTitle").value.trim();
       const text = document.getElementById("adminStoryBody").value.trim();
@@ -1629,64 +1530,36 @@
         showToast("Enter both Story Title & Notice text.");
         return;
       }
-      const storyObj = { title, text, author: "RUHS Admin", time: "Just now" };
-      if (db) {
-        await addDoc(collection(db, "stories"), { ...storyObj, createdAt: serverTimestamp() });
-      } else {
-        state.stories.unshift(storyObj);
-        renderStories();
-      }
+      state.stories.unshift({ title, text, author: "Aditya • Owner Admin" });
+      localStorage.setItem("ruhs_stories", JSON.stringify(state.stories));
+      renderStories();
       document.getElementById("adminStoryTitle").value = "";
       document.getElementById("adminStoryBody").value = "";
       showToast("📢 Live Story published to all students!");
     };
 
-    // Admin Firebase Config Setup Modal
-    document.getElementById("openFirebaseSetupBtn").onclick = () => {
-      document.getElementById("firebaseModal").classList.remove("hidden");
-    };
-    document.getElementById("closeFirebaseModalBtn").onclick = () => {
-      document.getElementById("firebaseModal").classList.add("hidden");
-    };
+    // Firebase Keys Modal
+    document.getElementById("openFirebaseSetupBtn").onclick = () => document.getElementById("firebaseModal").classList.remove("hidden");
+    document.getElementById("closeFirebaseModalBtn").onclick = () => document.getElementById("firebaseModal").classList.add("hidden");
     document.getElementById("saveFirebaseConfigBtn").onclick = () => {
       try {
-        const parsed = JSON.parse(document.getElementById("firebaseConfigJsonInput").value.trim());
-        if (!parsed.apiKey || !parsed.projectId) throw new Error("Missing apiKey or projectId");
+        const parsed = JSON.parse(document.getElementById("firebaseConfigJson").value);
         localStorage.setItem("ruhs_fb_config", JSON.stringify(parsed));
-        showToast("✅ Firebase Config saved! Reloading...");
-        setTimeout(() => location.reload(), 900);
+        showToast("✅ Config saved! Reloading...");
+        setTimeout(() => location.reload(), 800);
       } catch (e) {
-        showToast("❌ Invalid JSON config: " + e.message);
+        showToast("❌ Invalid JSON format.");
       }
     };
 
-    /* =====================================================================
-       10. INITIAL BOOT & AUTH STATE LISTENER
-       ===================================================================== */
+    /* ==========================================================================
+       10. INITIAL BOOT
+       ========================================================================== */
     renderStories();
     renderHighlights();
     renderQuickChips();
-    renderQuestions();
     renderDiagramsTab();
-    renderPodcastList();
-
-    if (auth) {
-      getRedirectResult(auth).catch(() => {});
-      onAuthStateChanged(auth, (fbUser) => {
-        if (fbUser) {
-          state.user = { uid: fbUser.uid, email: fbUser.email, displayName: fbUser.displayName };
-        }
-        syncUserRoleUI();
-        initRealtimeListeners();
-      });
-    } else {
-      const savedDemo = localStorage.getItem("ruhs_demo_user");
-      if (savedDemo) {
-        try { state.user = JSON.parse(savedDemo); } catch (e) {}
-      }
-      syncUserRoleUI();
-      initRealtimeListeners();
-    }
+    syncUserRoleUI();
   </script>
 </body>
 </html>
