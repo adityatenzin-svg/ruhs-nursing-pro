@@ -72,22 +72,15 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <!-- Admin Quick Badge (Visible ONLY when adityatenzin@gmail.com logs in) -->
         <button id="headerAdminBtn" class="hidden px-2 py-1 rounded-full bg-amber-500 text-white text-[10px] font-extrabold shadow-sm active:scale-95 transition">
           👑 Admin
         </button>
-
-        <!-- Help Chatbot Quick Button -->
         <button id="openHelpBotBtn" class="px-2 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-extrabold active:scale-95 transition">
           🤖 Help
         </button>
-
-        <!-- Direct Go Pro Quick Button -->
         <button id="headerProBtn" class="px-2 py-1 rounded-full insta-gradient text-white text-[10px] font-extrabold shadow-sm active:scale-95 transition">
           👑 Pro
         </button>
-
-        <!-- Bilingual HI / EN Toggle -->
         <button id="langToggleBtn" class="px-2 py-1 rounded-full bg-slate-100 text-slate-800 text-[10px] font-bold border border-slate-200 active:scale-95 transition">
           HI/EN
         </button>
@@ -109,17 +102,17 @@
     <!-- Main Scrollable Viewport -->
     <main class="flex-1 pb-24 overflow-y-auto">
 
-      <!-- ==================== TAB 1: HOME (TOP TOPIC SEARCH + BOTTOM USER SEARCH) ==================== -->
+      <!-- ==================== TAB 1: HOME (ALL-IN-ONE TOPIC SEARCH: DIAGRAMS + NOTES + QUESTIONS + USER SEARCH) ==================== -->
       <section id="tab-home" class="tab-view space-y-3.5">
-        <!-- 1. UPPER SEARCH BAR: QUICK TOPIC SEARCH -->
+        <!-- 1. UPPER SEARCH BAR: ALL-IN-ONE TOPIC SEARCH -->
         <div class="bg-white border-b border-slate-200 px-3.5 pt-3 pb-3 shadow-xs space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">🔍 1. Topic Search (RUHS Sem 1)</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">🔍 1. Search Topic (Diagrams + Notes + Qs)</span>
             <span id="planPillHome" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Free Plan</span>
           </div>
           <div class="flex gap-2">
             <div class="relative flex-1">
-              <input id="topTopicSearchInput" type="search" placeholder="Search topic (Heart, Cell, Nephron, Stress, Family)..." class="w-full rounded-xl border-2 border-rose-200 bg-rose-50/30 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-rose-500 focus:bg-white transition" />
+              <input id="topTopicSearchInput" type="search" placeholder="Search Heart, Nephron, Cell, Lungs, Brain, Stomach, Maslow..." class="w-full rounded-xl border-2 border-rose-200 bg-rose-50/30 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-rose-500 focus:bg-white transition" />
               <button id="clearTopSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
             </div>
             <button id="topSearchGoBtn" class="px-4 py-2.5 rounded-xl insta-gradient text-white text-xs font-extrabold shadow-sm active:scale-95 transition shrink-0">
@@ -134,7 +127,7 @@
           <div id="storiesRow" class="flex items-center gap-3 overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- Subject Filter & Question Type Switcher -->
+        <!-- Subject Filter & Content Mode Switcher -->
         <div class="px-3.5 space-y-3">
           <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -147,15 +140,19 @@
               </select>
             </div>
 
-            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button data-qtype="mcq" class="qtype-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition">MCQ (1M)</button>
-              <button data-qtype="short" class="qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Short (5M)</button>
-              <button data-qtype="long" class="qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Long (15M)</button>
+            <!-- Unified Filter Pills: All-in-One / Diagrams / Notes / MCQ / 5M / 15M -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar bg-slate-100 p-1 rounded-xl">
+              <button data-qtype="all" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition">✨ All (Diagrams+Notes+Qs)</button>
+              <button data-qtype="diagrams" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">🫀 Diagrams (3–4)</button>
+              <button data-qtype="notes" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">📚 Full Notes</button>
+              <button data-qtype="mcq" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">MCQ (1M)</button>
+              <button data-qtype="short" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Short (5M)</button>
+              <button data-qtype="long" class="qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Long (15M)</button>
             </div>
           </div>
 
-          <!-- Generated Questions Container -->
-          <div id="questionsContainer" class="space-y-3"></div>
+          <!-- ALL-IN-ONE RESULTS CONTAINER (MULTIPLE DIAGRAMS + NOTES + QUESTIONS) -->
+          <div id="allInOneTopicContainer" class="space-y-3.5"></div>
 
           <!-- 2. DOWN SIDE SEARCH BAR: @USERNAME / STUDENT DIRECTORY + 1-ON-1 DM -->
           <div id="homeStudentDirectoryCard" class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm space-y-3">
@@ -182,8 +179,8 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-extrabold text-base text-slate-900">Voice Anatomy Diagrams</h2>
-              <p class="text-xs text-slate-500">Tap any labeled part to hear Hindi + English explanation</p>
+              <h2 class="font-extrabold text-base text-slate-900">Voice Anatomy Atlas (All Diagrams)</h2>
+              <p class="text-xs text-slate-500">Tap any diagram view or labeled part for Hindi + English voice</p>
             </div>
             <button id="stopSpeechBtn" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold border border-rose-200">
               🔇 Stop
@@ -191,19 +188,7 @@
           </div>
 
           <div id="diagramSelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-          <div id="diagramCanvasBox" class="bg-gradient-to-b from-slate-50 to-pink-50/40 rounded-2xl border border-slate-200 p-3 flex flex-col items-center">
-            <div id="svgDiagramMount" class="w-full max-w-[300px] flex justify-center"></div>
-            <div id="voiceReadoutCard" class="w-full mt-3 bg-white rounded-xl p-3 border border-pink-200 shadow-sm">
-              <div class="flex items-center justify-between mb-1">
-                <span id="partNameTitle" class="text-xs font-extrabold text-rose-600">Select a part below to speak</span>
-                <button id="replayPartBtn" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">🔊 Speak</button>
-              </div>
-              <p id="partDescText" class="text-xs text-slate-700 leading-relaxed">Tap any anatomical label button below to listen to exam-ready functions in English &amp; Hindi.</p>
-            </div>
-          </div>
-
-          <div id="diagramPartsGrid" class="grid grid-cols-2 gap-2"></div>
+          <div id="diagramAtlasCards" class="space-y-3"></div>
         </div>
       </section>
 
@@ -272,7 +257,7 @@
             <p id="profileEmailText" class="text-[11px] font-medium text-rose-600">Not signed in yet</p>
             <p class="text-xs text-slate-600 leading-snug pt-0.5">
               🎓 RUHS B.Sc. Nursing 1st Semester Official Hub<br />
-              📚 Hindi + English Notes • Voice Anatomy • 15M Blueprints
+              📚 Multi-View Diagrams • Bilingual Notes • 15M Blueprints
             </p>
           </div>
 
@@ -330,7 +315,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-extrabold text-base text-slate-900">👑 Pro &amp; PhonePe QR Pay</h3>
-              <p class="text-xs text-slate-500">Unlock all 15M Notes, Voice Diagrams &amp; Podcasts</p>
+              <p class="text-xs text-slate-500">Unlock all 15M Notes, Multi-Diagrams &amp; Podcasts</p>
             </div>
             <span id="subscriptionStatusBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Free</span>
           </div>
@@ -571,7 +556,7 @@
       proDaysLeft: 0,
       selectedSubject: "anatomy",
       currentTopic: "Heart",
-      selectedQType: "mcq",
+      selectedQType: "all",
       selectedPlan: { name: "2 Months", amount: 259, days: 60 },
       following: false,
       followersCount: 1248,
@@ -579,18 +564,18 @@
       dmThreads: JSON.parse(localStorage.getItem("ruhs_dm_threads") || "{}"),
       paymentRequests: JSON.parse(localStorage.getItem("ruhs_payment_requests") || "[]"),
       stories: JSON.parse(localStorage.getItem("ruhs_stories") || JSON.stringify([
-        { title: "RUHS Sem 1 Blueprint", author: "Aditya • Admin", text: "Focus on Heart, Nephron, Cell, Socialization & Maslow Hierarchy for 15-mark long questions in RUHS Semester 1 exams." },
-        { title: "Anatomy Viva Tips", author: "RUHS Nursing Pro", text: "Always draw labeled neat diagrams in Anatomy & Physiology 5M and 15M answers to score 75%+ marks." },
-        { title: "Pro Offer ₹199", author: "Official Notice", text: "Unlock all 15-mark exam blueprints, voice anatomy diagrams, and audio revision podcasts starting at ₹199." }
+        { title: "RUHS Sem 1 Blueprint", author: "Aditya • Admin", text: "Search any topic like Heart, Nephron, Cell, Lungs, Brain, Stomach or Maslow to get 3–4 diagrams + full notes + 15M questions together!" },
+        { title: "Anatomy Viva Tips", author: "RUHS Nursing Pro", text: "Always draw 2–3 neat labeled diagrams in Anatomy & Physiology 15M long answers to score 75%+ marks." },
+        { title: "Pro Offer ₹199", author: "Official Notice", text: "Unlock all 15-mark solved blueprints, multi-view diagrams, and revision podcasts starting at ₹199." }
       ])),
       highlights: [
-        { icon: "🦴", title: "Anatomy", text: "Key 15M topics: Heart chambers & valves, Lungs & Pleura, Stomach, Kidney & Nephron, Brain & Cranial Nerves." },
+        { icon: "🦴", title: "Anatomy", text: "Key 15M topics: Heart (4 diagrams), Lungs & Pleura, Stomach, Kidney & Nephron, Brain & Cranial Nerves." },
         { icon: "❤️", title: "Physio", text: "Key 15M topics: Cardiac Cycle (0.8s), Blood Coagulation, Urine Formation, Mechanism of Respiration." },
         { icon: "🌍", title: "Socio", text: "Key 15M topics: Socialization agencies, Types of Family & Marriage, Culture & Health, Social Stratification." },
         { icon: "🧠", title: "Psych", text: "Key 15M topics: Maslow's Hierarchy of Needs, Stress & Adaptation, Defense Mechanisms, Learning & Memory." }
       ],
       botHistory: [
-        { sender: "bot", text: "Namaste! Main RUHS Nursing Pro Assistant hoon 🤖. Aap mujhse app features (Pro unlock, DM, login) ya B.Sc. Nursing Sem 1 ke kisi bhi topic ke baare mein pooch sakte hain!" }
+        { sender: "bot", text: "Namaste! Main RUHS Nursing Pro Assistant hoon 🤖. Upar search bar mein kisi bhi topic (jaise Heart, Nephron, Cell, Lungs, Brain) ka naam likhein—ek hi jagah 3–4 diagrams, full notes aur exam questions khul jayenge!" }
       ]
     };
 
@@ -618,7 +603,353 @@
     }
 
     /* ==========================================================================
-       3. SYNC USER ROLE & ADMIN UI
+       3. RICH MULTI-DIAGRAM + NOTES + QUESTIONS KNOWLEDGE BASE (3–4 DIAGRAMS/TOPIC)
+       ========================================================================== */
+    const topicKnowledgeBase = {
+      heart: {
+        title: "Human Heart (मानव हृदय)",
+        subject: "Applied Anatomy & Physiology",
+        notes: [
+          { heading: "1. Definition & Location (परिभाषा व स्थिति)", text: "The heart is a hollow, conical muscular pumping organ located in the middle mediastinum between the lungs, tilted 2/3rd to the left of the midline. Weight: ~300g in males, ~250g in females." },
+          { heading: "2. Coverings & Wall Layers", text: "• Pericardium: Outer fibrous pericardium + inner serous pericardium (parietal & visceral layers with pericardial fluid).
+• 3 Wall Layers: Epicardium (outer), Myocardium (thick cardiac muscle), Endocardium (inner endothelial lining)." },
+          { heading: "3. Chambers & Valves (4 कक्ष व कपाट)", text: "• 4 Chambers: Right Atrium (RA), Right Ventricle (RV), Left Atrium (LA), Left Ventricle (LV).
+• 4 Valves: Tricuspid (RA–RV), Bicuspid/Mitral (LA–LV), Pulmonary semilunar, Aortic semilunar." },
+          { heading: "4. Conducting System & Cardiac Cycle", text: "SA Node (Pacemaker, 70–75/min) → Internodal pathways → AV Node → Bundle of His → Right & Left Bundle Branches → Purkinje Fibers. Cardiac Cycle = 0.8 sec (Atrial Systole 0.1s, Ventricular Systole 0.3s, Joint Diastole 0.4s)." }
+        ],
+        diagrams: [
+          {
+            label: "Diagram 1 of 4: Internal 4 Chambers & Valves",
+            voice: "Internal structure of Human Heart showing Right Atrium, Left Atrium, Right Ventricle, Left Ventricle, Interventricular Septum, Tricuspid and Mitral valves.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <path d="M130 172 C62 132 45 70 88 45 C110 33 130 52 130 66 C130 52 150 33 172 45 C215 70 198 132 130 172 Z" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+              <line x1="130" y1="64" x2="130" y2="168" stroke="#be123c" stroke-width="3"/>
+              <line x1="68" y1="102" x2="192" y2="102" stroke="#be123c" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="82" y="84" font-size="10" font-weight="bold" fill="#881337">Right Atrium</text>
+              <text x="142" y="84" font-size="10" font-weight="bold" fill="#881337">Left Atrium</text>
+              <text x="80" y="132" font-size="10" font-weight="bold" fill="#881337">Right Ventricle</text>
+              <text x="138" y="132" font-size="10" font-weight="bold" fill="#881337">Left Ventricle</text>
+              <text x="92" y="184" font-size="9" font-weight="bold" fill="#475569">4 Chambers &amp; Septum</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 2 of 4: Great Vessels (Aorta & Vena Cava)",
+            voice: "Great vessels of the heart: Superior and Inferior Vena Cava bring deoxygenated blood to Right Atrium; Pulmonary Artery carries blood to lungs; Aorta distributes oxygenated blood to body.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <rect x="65" y="25" width="18" height="55" rx="4" fill="#3b82f6"/>
+              <rect x="65" y="130" width="18" height="45" rx="4" fill="#3b82f6"/>
+              <path d="M135 75 C135 20 185 20 185 65 L185 95" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
+              <path d="M115 78 L115 35 L155 25" fill="none" stroke="#6366f1" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="125" cy="108" r="46" fill="#fecdd3" stroke="#e11d48" stroke-width="3"/>
+              <text x="12" y="45" font-size="9" font-weight="bold" fill="#1d4ed8">Sup. Vena Cava</text>
+              <text x="195" y="45" font-size="9" font-weight="bold" fill="#b91c1c">Aortic Arch</text>
+              <text x="92" y="20" font-size="9" font-weight="bold" fill="#4338ca">Pulmonary Trunk</text>
+              <text x="10" y="162" font-size="9" font-weight="bold" fill="#1d4ed8">Inf. Vena Cava</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 3 of 4: Conducting System (SA & AV Node)",
+            voice: "Cardiac conducting system: SA Node pacemaker in Right Atrium sends impulse to AV Node, Bundle of His, bundle branches, and Purkinje fibers.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <path d="M130 170 C65 130 50 70 90 45 C110 35 130 52 130 65 C130 52 150 35 170 45 C210 70 195 130 130 170 Z" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5"/>
+              <circle cx="88" cy="68" r="7" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <circle cx="122" cy="96" r="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <path d="M88 68 Q105 82 122 96 L130 115 L100 145 M130 115 L160 145" fill="none" stroke="#d97706" stroke-width="3"/>
+              <text x="22" y="65" font-size="9" font-weight="bold" fill="#b45309">SA Node</text>
+              <text x="134" y="96" font-size="9" font-weight="bold" fill="#b45309">AV Node</text>
+              <text x="136" y="122" font-size="9" font-weight="bold" fill="#b45309">Bundle of His</text>
+              <text x="76" y="162" font-size="9" font-weight="bold" fill="#b45309">Purkinje Fibers</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 4 of 4: Cardiac Cycle (0.8 Sec Wheel)",
+            voice: "Cardiac cycle lasts 0.8 seconds at 75 beats per minute: Atrial Systole 0.1 second, Ventricular Systole 0.3 second, and Joint Diastole 0.4 second.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <circle cx="130" cy="95" r="62" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M130 95 L130 33 A62 62 0 0 1 174 51 Z" fill="#fb7185"/>
+              <path d="M130 95 L174 51 A62 62 0 0 1 130 157 Z" fill="#38bdf8"/>
+              <path d="M130 95 L130 157 A62 62 0 0 1 130 33 Z" fill="#34d399"/>
+              <text x="148" y="34" font-size="9" font-weight="bold" fill="#be123c">Atrial Systole (0.1s)</text>
+              <text x="178" y="112" font-size="9" font-weight="bold" fill="#0369a1">Vent. Systole (0.3s)</text>
+              <text x="12" y="100" font-size="9" font-weight="bold" fill="#047857">Joint Diastole (0.4s)</text>
+            </svg>`
+          }
+        ],
+        mcqs: [
+          { q: "1. Which chamber of the heart has the thickest myocardium?", options: ["A) Right Atrium", "B) Left Atrium", "C) Right Ventricle", "D) Left Ventricle"], ans: "Correct: D — Left Ventricle (pumps blood into systemic aorta at high pressure)." },
+          { q: "2. Normal pacemaker of the human heart is:", options: ["A) AV Node", "B) SA Node", "C) Bundle of His", "D) Purkinje Fibers"], ans: "Correct: B — SA Node (located in upper wall of Right Atrium, 70–75 impulses/min)." }
+        ],
+        short5m: "Write a Short Note on Conducting System of Heart (5M):
+• SA Node (Sinoatrial node): Pacemaker in RA near SVC opening.
+• Internodal tracts → AV Node (Atrioventricular node, 0.1s delay).
+• Bundle of His → Right & Left Bundle Branches → Purkinje fibers in ventricular walls.
+• Clinical note: Block causes arrhythmia / heart block seen on ECG.",
+        long15m: "Describe Anatomy & Physiology of Human Heart (15M Blueprint):
+1. Introduction, Location & Weight (2M)
+2. Coverings (Pericardium) & 3 Wall Layers (3M)
+3. Internal Structure: 4 Chambers & 4 Valves with Labeled Diagram (4M)
+4. Conducting System & Cardiac Cycle 0.8s (4M)
+5. Applied Nursing Assessment: Apical Pulse, BP & ECG monitoring (2M)"
+      },
+
+      nephron: {
+        title: "Nephron & Kidney (वृक्काणु व वृक्क)",
+        subject: "Applied Anatomy & Physiology",
+        notes: [
+          { heading: "1. Definition & Number", text: "Nephron is the structural and functional unit of the kidney. Each human kidney contains approximately 1 to 1.2 million nephrons." },
+          { heading: "2. Main Parts of Nephron", text: "• Renal Corpuscle (Malpighian body): Glomerulus + Bowman's Capsule.
+• Renal Tubule: Proximal Convoluted Tubule (PCT), Loop of Henle (descending & ascending limbs), Distal Convoluted Tubule (DCT), and Collecting Duct." },
+          { heading: "3. Physiology of Urine Formation", text: "1. Glomerular Filtration: GFR = 125 ml/min (180 L/day).
+2. Selective Tubular Reabsorption: 99% filtrate reabsorbed (100% glucose & amino acids in PCT).
+3. Tubular Secretion: H+, K+, creatinine, and drugs secreted into DCT." }
+        ],
+        diagrams: [
+          {
+            label: "Diagram 1 of 3: Complete Structure of Nephron",
+            voice: "Structure of Nephron showing Glomerulus inside Bowman's capsule, Proximal Convoluted Tubule, Loop of Henle, Distal Convoluted Tubule, and Collecting Duct.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <circle cx="52" cy="58" r="22" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+              <circle cx="52" cy="58" r="12" fill="#ef4444"/>
+              <path d="M74 58 L112 58 L112 158 C112 174 140 174 140 158 L140 58 L185 58 L185 172" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+              <text x="14" y="28" font-size="9" font-weight="bold" fill="#b45309">Bowman's &amp; Glomerulus</text>
+              <text x="82" y="48" font-size="9" font-weight="bold" fill="#0369a1">PCT</text>
+              <text x="92" y="184" font-size="9" font-weight="bold" fill="#0369a1">Loop of Henle</text>
+              <text x="150" y="48" font-size="9" font-weight="bold" fill="#0369a1">DCT &amp; Collecting Duct</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 2 of 3: Longitudinal Section of Kidney",
+            voice: "Longitudinal section of Kidney showing outer Renal Cortex, inner Renal Medulla with Renal Pyramids, Renal Pelvis, and Ureter.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <path d="M135 22 C75 22 55 65 55 95 C55 125 75 168 135 168 C165 168 175 135 155 112 C145 100 145 90 155 78 C175 55 165 22 135 22 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/>
+              <polygon points="85,65 115,82 85,95" fill="#dc2626"/>
+              <polygon points="85,102 115,105 85,128" fill="#dc2626"/>
+              <path d="M148 95 L205 115" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+              <text x="68" y="45" font-size="9" font-weight="bold" fill="#7f1d1d">Renal Cortex</text>
+              <text x="66" y="148" font-size="9" font-weight="bold" fill="#7f1d1d">Medulla Pyramids</text>
+              <text x="172" y="96" font-size="9" font-weight="bold" fill="#a16207">Renal Pelvis &amp; Ureter</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 3 of 3: Glomerular Filtration Pressures",
+            voice: "Glomerular filtration: Afferent arteriole brings blood at 60 mmHg hydrostatic pressure, opposed by capsular and colloid osmotic pressures giving Net Filtration Pressure of 10 mmHg.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <path d="M25 65 L95 65" stroke="#ef4444" stroke-width="8"/>
+              <circle cx="130" cy="95" r="42" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <circle cx="130" cy="95" r="24" fill="#f87171"/>
+              <path d="M165 65 L235 65" stroke="#ef4444" stroke-width="5"/>
+              <text x="15" y="52" font-size="9" font-weight="bold" fill="#b91c1c">Afferent (Wide)</text>
+              <text x="172" y="52" font-size="9" font-weight="bold" fill="#b91c1c">Efferent (Narrow)</text>
+              <text x="82" y="158" font-size="10" font-weight="bold" fill="#047857">Net Filtration = 10 mmHg (GFR 125 ml/min)</text>
+            </svg>`
+          }
+        ],
+        mcqs: [
+          { q: "1. Normal Glomerular Filtration Rate (GFR) in a healthy adult is:", options: ["A) 50 ml/min", "B) 125 ml/min", "C) 250 ml/min", "D) 500 ml/min"], ans: "Correct: B — 125 ml/min (approx. 180 liters per day)." },
+          { q: "2. Maximum reabsorption of water and glucose takes place in:", options: ["A) PCT", "B) Loop of Henle", "C) DCT", "D) Collecting Duct"], ans: "Correct: A — Proximal Convoluted Tubule (PCT)." }
+        ],
+        short5m: "Short Note on Urine Formation (5M):
+1. Glomerular Filtration (GFR 125 ml/min; NFP = 10 mmHg).
+2. Selective Tubular Reabsorption (99% water, 100% glucose in PCT; ADH acts on DCT/CD).
+3. Tubular Secretion (H+, K+, ammonia to maintain blood pH 7.35–7.45).",
+        long15m: "Describe Structure of Nephron & Physiology of Urine Formation (15M):
+1. Gross Structure of Kidney & Nephron (4M)
+2. Labeled Diagrams of Nephron & Glomerulus (4M)
+3. Three Steps of Urine Formation (5M)
+4. Nursing Assessment of Renal Function & Urine Output (2M)"
+      },
+
+      cell: {
+        title: "Human Cell & Organelles (कोशिका)",
+        subject: "Applied Anatomy & Physiology",
+        notes: [
+          { heading: "1. Definition", text: "Cell is the basic structural, functional, and biological unit of all living organisms." },
+          { heading: "2. Major Cell Organelles", text: "• Plasma Membrane: Fluid mosaic phospholipid bilayer (selective permeability).
+• Nucleus: Control center containing DNA & nucleolus.
+• Mitochondria: Powerhouse of cell (ATP synthesis via Krebs cycle).
+• Ribosomes: Site of protein synthesis.
+• Lysosomes: Suicidal bags containing hydrolytic enzymes." }
+        ],
+        diagrams: [
+          {
+            label: "Diagram 1 of 3: Eukaryotic Animal Cell & Organelles",
+            voice: "Structure of human cell showing Plasma Membrane, Cytoplasm, central Nucleus, Mitochondria, Endoplasmic Reticulum, and Golgi Apparatus.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <ellipse cx="130" cy="95" rx="95" ry="70" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+              <circle cx="125" cy="92" r="26" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="125" cy="92" r="9" fill="#5b21b6"/>
+              <ellipse cx="178" cy="75" rx="16" ry="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+              <ellipse cx="82" cy="122" rx="16" ry="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+              <text x="104" y="60" font-size="9" font-weight="bold" fill="#5b21b6">Nucleus</text>
+              <text x="160" y="58" font-size="9" font-weight="bold" fill="#b91c1c">Mitochondria</text>
+              <text x="58" y="178" font-size="9" font-weight="bold" fill="#1d4ed8">Plasma Membrane &amp; Cytoplasm</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 2 of 3: Fluid Mosaic Plasma Membrane",
+            voice: "Fluid mosaic model of plasma membrane showing hydrophilic phosphate heads, hydrophobic lipid tails, and integral transport proteins.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <rect x="30" y="65" width="200" height="60" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <rect x="115" y="52" width="30" height="86" rx="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <text x="35" y="52" font-size="9" font-weight="bold" fill="#854d0e">Phospholipid Bilayer</text>
+              <text x="95" y="158" font-size="9" font-weight="bold" fill="#0369a1">Channel Protein</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 3 of 3: Mitochondria (Powerhouse of Cell)",
+            voice: "Structure of Mitochondria showing smooth outer membrane, folded inner membrane forming cristae, and central matrix where ATP is generated.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <ellipse cx="130" cy="95" rx="85" ry="45" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+              <path d="M65 95 Q85 65 100 95 T135 95 T170 95 T195 95" fill="none" stroke="#991b1b" stroke-width="3"/>
+              <text x="82" y="40" font-size="9" font-weight="bold" fill="#991b1b">Outer &amp; Inner Membrane (Cristae)</text>
+              <text x="92" y="158" font-size="10" font-weight="bold" fill="#b91c1c">ATP Synthesis Site</text>
+            </svg>`
+          }
+        ],
+        mcqs: [
+          { q: "1. Which organelle is called the 'Powerhouse of the Cell'?", options: ["A) Ribosome", "B) Mitochondria", "C) Lysosome", "D) Golgi Body"], ans: "Correct: B — Mitochondria (produces ATP)." },
+          { q: "2. Protein synthesis occurs in:", options: ["A) Ribosomes", "B) Centrosome", "C) Peroxisome", "D) Vacuole"], ans: "Correct: A — Ribosomes." }
+        ],
+        short5m: "Short Note on Structure & Functions of Cell (5M):
+• Plasma Membrane (transport), Cytoplasm, Nucleus (genetic control), Mitochondria (ATP), RER/SER, Golgi apparatus, Lysosomes.",
+        long15m: "Describe Structure of Human Cell & Functions of Each Organelle (15M):
+1. Definition & Cell Theory (2M)
+2. Labeled Diagram of Animal Cell & Plasma Membrane (5M)
+3. Structure & Functions of 7 Organelles (6M)
+4. Cell Division Overview: Mitosis vs Meiosis (2M)"
+      },
+
+      lungs: {
+        title: "Lungs & Respiratory System (फेफड़े)",
+        subject: "Applied Anatomy & Physiology",
+        notes: [
+          { heading: "1. Gross Anatomy of Lungs", text: "Pair of spongy conical organs in thoracic cavity. Right lung has 3 lobes (Superior, Middle, Inferior) & 2 fissures; Left lung has 2 lobes (Superior, Inferior), 1 oblique fissure & cardiac notch." },
+          { heading: "2. Pleura & Alveoli", text: "Covered by double-layered serous membrane (Visceral & Parietal pleura). Gas exchange occurs in ~300 million alveoli by simple diffusion." }
+        ],
+        diagrams: [
+          {
+            label: "Diagram 1 of 3: Trachea, Bronchi & Right/Left Lungs",
+            voice: "Respiratory tract showing Trachea, Right and Left Primary Bronchi, Right Lung with 3 lobes, and Left Lung with 2 lobes.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <rect x="122" y="18" width="16" height="48" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <path d="M115 55 C70 55 55 110 60 155 L118 155 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+              <path d="M145 55 C190 55 205 110 200 155 L142 155 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+              <line x1="65" y1="95" x2="118" y2="100" stroke="#be185d" stroke-width="2"/>
+              <line x1="62" y1="125" x2="118" y2="128" stroke="#be185d" stroke-width="2"/>
+              <line x1="142" y1="112" x2="198" y2="118" stroke="#be185d" stroke-width="2"/>
+              <text x="58" y="46" font-size="9" font-weight="bold" fill="#9d174d">Right Lung (3 Lobes)</text>
+              <text x="152" y="46" font-size="9" font-weight="bold" fill="#9d174d">Left Lung (2 Lobes)</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 2 of 3: Alveoli & Capillary Gas Exchange",
+            voice: "Alveolar-capillary membrane where Oxygen diffuses from alveoli into blood and Carbon Dioxide diffuses from blood into alveoli.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <circle cx="130" cy="85" r="48" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <path d="M45 145 Q130 128 215 145" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+              <text x="98" y="85" font-size="10" font-weight="bold" fill="#92400e">Alveolus (O₂)</text>
+              <text x="82" y="172" font-size="9" font-weight="bold" fill="#b91c1c">Pulmonary Capillary (CO₂ → O₂)</text>
+            </svg>`
+          },
+          {
+            label: "Diagram 3 of 3: Mechanism of Inspiration & Expiration",
+            voice: "During inspiration, diaphragm contracts and flattens, increasing thoracic volume; during expiration, diaphragm relaxes and domes upward.",
+            svg: `<svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-44">
+              <rect x="45" y="35" width="70" height="105" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <path d="M45 130 Q80 138 115 130" fill="none" stroke="#0369a1" stroke-width="3"/>
+              <text x="46" y="26" font-size="9" font-weight="bold" fill="#0369a1">Inspiration (Flat)</text>
+              <rect x="145" y="35" width="70" height="105" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+              <path d="M145 130 Q180 105 215 130" fill="none" stroke="#be185d" stroke-width="3"/>
+              <text x="144" y="26" font-size="9" font-weight="bold" fill="#be185d">Expiration (Dome)</text>
+            </svg>`
+          }
+        ],
+        mcqs: [
+          { q: "1. How many lobes are present in the Right Lung?", options: ["A) 1", "B) 2", "C) 3", "D) 4"], ans: "Correct: C — 3 lobes (Superior, Middle, Inferior)." }
+        ],
+        short5m: "Short Note on Lungs & Pleura (5M):
+• Right lung (3 lobes, 2 fissures) vs Left lung (2 lobes, 1 fissure, cardiac notch). Covered by visceral & parietal pleura.",
+        long15m: "Describe Gross Anatomy of Lungs & Mechanism of Respiration (15M):
+1. Organs of Respiratory Tract (3M)
+2. Gross Anatomy & Lobes of Lungs + Labeled Diagrams (5M)
+3. Mechanism of Inspiration & Expiration + Lung Volumes (5M)
+4. Nursing Care in Dyspnea & Pulse Oximetry (2M)"
+      }
+    };
+
+    function resolveTopicData(rawTopic) {
+      const q = (rawTopic || "Heart").trim().toLowerCase();
+      if (q.includes("heart") || q.includes("cardiac") || q.includes("hriday")) return topicKnowledgeBase.heart;
+      if (q.includes("nephron") || q.includes("kidney") || q.includes("urine") || q.includes("renal")) return topicKnowledgeBase.nephron;
+      if (q.includes("cell") || q.includes("mitochondria") || q.includes("organelle")) return topicKnowledgeBase.cell;
+      if (q.includes("lung") || q.includes("respirat") || q.includes("alveol") || q.includes("pleura")) return topicKnowledgeBase.lungs;
+
+      const cleanTitle = rawTopic.trim() || "Topic";
+      return {
+        title: `${cleanTitle} (RUHS Sem 1 Complete Guide)`,
+        subject: "RUHS B.Sc. Nursing Sem 1",
+        notes: [
+          { heading: `1. Definition & Overview of ${cleanTitle}`, text: `${cleanTitle} is an essential core topic in RUHS B.Sc. Nursing 1st Semester. Begin your exam answer with a clear definition, anatomical/theoretical classification, and physiological or behavioral significance.` },
+          { heading: `2. Key Structural / Theoretical Points`, text: `• Point A: Describe primary components, stages, or types of ${cleanTitle}.
+• Point B: Draw 2 neat labeled pencil diagrams to illustrate structure and mechanism.
+• Point C: Mention applied nursing implications and patient assessment.` }
+        ],
+        diagrams: [
+          {
+            label: `Diagram 1 of 3: Structural Overview of ${cleanTitle}`,
+            voice: `Structural overview diagram of ${cleanTitle} showing primary components and clinical landmarks.`,
+            svg: `<svg viewBox="0 0 260 175" class="w-full max-w-[260px] h-40">
+              <rect x="30" y="25" width="200" height="125" rx="18" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5"/>
+              <circle cx="95" cy="88" r="32" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+              <rect x="145" y="60" width="65" height="55" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="68" y="92" font-size="9" font-weight="bold" fill="#881337">Part A</text>
+              <text x="158" y="92" font-size="9" font-weight="bold" fill="#0369a1">Part B</text>
+              <text x="58" y="166" font-size="9" font-weight="bold" fill="#475569">Fig 1: ${cleanTitle} Schematic</text>
+            </svg>`
+          },
+          {
+            label: `Diagram 2 of 3: Functional Flowchart of ${cleanTitle}`,
+            voice: `Functional mechanism flowchart of ${cleanTitle} from stimulus to physiological response and nursing intervention.`,
+            svg: `<svg viewBox="0 0 260 175" class="w-full max-w-[260px] h-40">
+              <rect x="20" y="65" width="62" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <path d="M82 86 L102 86" stroke="#d97706" stroke-width="2.5"/>
+              <rect x="102" y="65" width="62" height="42" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <path d="M164 86 L184 86" stroke="#16a34a" stroke-width="2.5"/>
+              <rect x="184" y="65" width="62" height="42" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="32" y="90" font-size="9" font-weight="bold" fill="#92400e">Stage 1</text>
+              <text x="114" y="90" font-size="9" font-weight="bold" fill="#166534">Stage 2</text>
+              <text x="196" y="90" font-size="9" font-weight="bold" fill="#3730a3">Stage 3</text>
+              <text x="60" y="140" font-size="9" font-weight="bold" fill="#475569">Fig 2: ${cleanTitle} Mechanism</text>
+            </svg>`
+          },
+          {
+            label: `Diagram 3 of 3: Clinical Nursing Correlation`,
+            voice: `Nursing care cycle for ${cleanTitle}: Assessment, Diagnosis, Planning, Implementation, and Evaluation.`,
+            svg: `<svg viewBox="0 0 260 175" class="w-full max-w-[260px] h-40">
+              <circle cx="130" cy="85" r="54" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="95" y="82" font-size="10" font-weight="bold" fill="#15803d">Nursing Care</text>
+              <text x="86" y="98" font-size="9" font-weight="bold" fill="#166534">ADPIE Protocol</text>
+              <text x="58" y="162" font-size="9" font-weight="bold" fill="#475569">Fig 3: Applied Nursing Care</text>
+            </svg>`
+          }
+        ],
+        mcqs: [
+          { q: `1. Which of the following is the primary clinical significance of ${cleanTitle} in RUHS Sem 1 syllabus?`, options: [`A) Core physiological/behavioral homeostasis in ${cleanTitle}`, `B) Unrelated artifact`, `C) Non-functional vestige`, `D) None of the above`], ans: `Correct: A — Core physiological/behavioral homeostasis in ${cleanTitle}.` }
+        ],
+        short5m: `Write a Short Note on "${cleanTitle}" (5 Marks):
+• Definition & Classification (1.5M)
+• Labeled Diagram & Key Features (2M)
+• Nursing Implications (1.5M)`,
+        long15m: `Describe "${cleanTitle}" in detail with Diagrams & Nursing Care (15 Marks):
+1. Introduction & Definition (2M)
+2. Detailed Structure / Classification + Labeled Diagrams (5M)
+3. Mechanism / Functions / Stages (5M)
+4. Clinical Correlation & Nursing Management (3M)`
+      };
+    }
+
+    /* ==========================================================================
+       4. SYNC USER ROLE & ADMIN UI
        ========================================================================== */
     function syncUserRoleUI() {
       const email = state.user?.email || "";
@@ -699,18 +1030,18 @@
         subscriptionStatusBadge.textContent = "Free";
       }
 
-      renderQuestions();
+      renderAllInOneTopic();
       renderPodcastList();
       renderPaymentLists();
       renderStudentDirectory();
     }
 
     /* ==========================================================================
-       4. TOPIC SEARCH & QUESTION BANK (TOP SEARCH BAR)
+       5. RENDER ALL-IN-ONE TOPIC RESULT (MULTIPLE DIAGRAMS + NOTES + QUESTIONS)
        ========================================================================== */
     const subjectTopics = {
-      anatomy: ["Heart", "Cell & Tissues", "Nephron", "Lungs", "Stomach", "Brain"],
-      physiology: ["Cardiac Cycle", "Blood Coagulation", "Urine Formation", "Respiration", "Action Potential"],
+      anatomy: ["Heart", "Nephron", "Cell", "Lungs", "Stomach", "Brain"],
+      physiology: ["Cardiac Cycle", "Urine Formation", "Blood Coagulation", "Respiration"],
       sociology: ["Socialization", "Family & Marriage", "Culture & Health", "Social Stratification"],
       psychology: ["Maslow Hierarchy", "Stress & Coping", "Defense Mechanisms", "Learning & Memory"],
       nursing: ["Vital Signs", "Infection Control", "Nursing Process", "Communication"]
@@ -732,194 +1063,177 @@
           document.getElementById("topTopicSearchInput").value = state.currentTopic;
           document.getElementById("clearTopSearchBtn").classList.remove("hidden");
           renderQuickChips();
-          renderQuestions();
+          renderAllInOneTopic();
         };
       });
     }
 
-    function buildQuestionsForTopic(topic, qtype) {
-      const t = topic || "Heart";
-      if (qtype === "mcq") {
-        return [
-          {
-            q: `1. Which of the following is the primary functional unit / key anatomical feature associated with ${t} in RUHS Sem 1 syllabus?`,
-            options: [
-              `A) Specialized structural & physiological unit of ${t}`,
-              `B) Keratinized stratified squamous layer only`,
-              `C) Non-vascular hyaline cartilage matrix`,
-              `D) None of the above`
-            ],
-            ans: `Correct: A — Specialized structural & physiological unit of ${t}.`,
-            locked: false
-          },
-          {
-            q: `2. During clinical nursing assessment of ${t}, which parameter is monitored first?`,
-            options: [
-              `A) Baseline vital signs & anatomical landmarks of ${t}`,
-              `B) Bone mineral density scan`,
-              `C) Hair follicle biopsy`,
-              `D) Serum amylase only`
-            ],
-            ans: `Correct: A — Baseline vital signs & anatomical landmarks of ${t}.`,
-            locked: false
-          }
-        ];
-      }
-      if (qtype === "short") {
-        return [
-          {
-            q: `Write a Short Note on "${t}" (5 Marks — RUHS Exam Pattern):`,
-            body: "• Definition & Location: Define " + t + " clearly in 2 lines with exact anatomical/physiological position.\n• Structure / Classification: Mention 3–4 key parts or types with a neat labeled pencil diagram.\n• Applied Nursing Implication: Write 2 clinical nursing points related to " + t + ".",
-            locked: false
-          }
-        ];
-      }
-      return [
-        {
-          q: `Describe "${t}" in detail. Explain its structure, mechanism/functions, and nursing management. (15 Marks — RUHS Long Essay):`,
-          body: "1. Introduction & Definition (2M)\n2. Gross Structure & Labeled Diagram (4M)\n3. Physiological Mechanism / Types / Stages (5M)\n4. Clinical Correlation & Nursing Care Plan (4M)\n\n[Pro Blueprint includes full Hindi + English step-by-step solved answer for " + t + ".]",
-          locked: !state.isPro
-        }
-      ];
-    }
+    function renderAllInOneTopic() {
+      const container = document.getElementById("allInOneTopicContainer");
+      const data = resolveTopicData(state.currentTopic);
+      const mode = state.selectedQType;
 
-    function renderQuestions() {
-      const container = document.getElementById("questionsContainer");
-      const list = buildQuestionsForTopic(state.currentTopic, state.selectedQType);
+      let html = `
+        <div class="bg-gradient-to-r from-rose-500 to-pink-600 rounded-2xl p-3.5 text-white shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">${data.subject}</span>
+            <h2 class="font-extrabold text-base mt-1">${data.title}</h2>
+            <p class="text-[11px] text-white/90">${data.diagrams.length} Labeled Diagrams • Complete Notes • 1M/5M/15M Questions</p>
+          </div>
+          <button id="speakFullTopicBtn" class="px-3 py-2 rounded-xl bg-white text-rose-600 text-xs font-extrabold shadow shrink-0 active:scale-95">
+            🔊 Listen
+          </button>
+        </div>
+      `;
 
-      container.innerHTML = list.map((item) => {
-        if (item.locked) {
-          return `
-            <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">👑 PRO 15M BLUEPRINT</span>
-                <span class="text-[11px] font-bold text-rose-600">${state.currentTopic}</span>
-              </div>
-              <p class="text-xs font-extrabold text-slate-900">${item.q}</p>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
-                🔒 Full solved 15-Mark RUHS answer with labeled diagram steps is reserved for Pro members.
-              </div>
-              <button class="unlock-pro-inline w-full py-2 rounded-xl insta-gradient text-white text-xs font-extrabold shadow-sm">
-                Unlock Pro Notes (₹199)
-              </button>
-            </div>
-          `;
-        }
-
-        if (item.options) {
-          return `
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600">RUHS MCQ • ${state.currentTopic}</span>
-                <button data-speak="${item.q} ${item.ans}" class="speak-q-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
-              </div>
-              <p class="text-xs font-extrabold text-slate-900 leading-relaxed">${item.q}</p>
-              <div class="space-y-1.5">
-                ${item.options.map((op) => `<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">${op}</div>`).join("")}
-              </div>
-              <p class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl">${item.ans}</p>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+      // A. MULTIPLE DIAGRAMS SECTION (3–4 Diagrams per topic!)
+      if (mode === "all" || mode === "diagrams") {
+        html += `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">${state.selectedQType.toUpperCase()} • ${state.currentTopic}</span>
-              <button data-speak="${item.q} ${item.body}" class="speak-q-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
+              <h3 class="font-extrabold text-sm text-slate-900">🫀 Labeled Diagrams (${data.diagrams.length} Views)</h3>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Tap Voice</span>
             </div>
-            <p class="text-xs font-extrabold text-slate-900 leading-relaxed">${item.q}</p>
-            <pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed">${item.body}</pre>
+            <div class="space-y-3">
+              ${data.diagrams.map((d, idx) => `
+                <div class="rounded-2xl border border-pink-200 bg-gradient-to-b from-slate-50 to-pink-50/30 p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-rose-700">${d.label}</span>
+                    <button data-dvoice="${d.voice}" class="speak-diag-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Explain</button>
+                  </div>
+                  <div class="flex justify-center bg-white rounded-xl p-2 border border-slate-100">
+                    ${d.svg}
+                  </div>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">${d.voice}</p>
+                </div>
+              `).join("")}
+            </div>
           </div>
         `;
-      }).join("");
+      }
 
+      // B. COMPLETE NOTES SECTION
+      if (mode === "all" || mode === "notes") {
+        html += `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm text-slate-900">📚 Complete Exam Notes</h3>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">RUHS High-Yield</span>
+            </div>
+            <div class="space-y-2">
+              ${data.notes.map((n) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                  <p class="text-xs font-extrabold text-slate-900">${n.heading}</p>
+                  <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">${n.text}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // C. MCQ (1M) SECTION
+      if (mode === "all" || mode === "mcq") {
+        html += `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+            <h3 class="font-extrabold text-sm text-slate-900">✅ Important MCQs (1 Mark)</h3>
+            ${data.mcqs.map((m) => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="text-xs font-extrabold text-slate-900">${m.q}</p>
+                <div class="grid grid-cols-1 gap-1">
+                  ${m.options.map((op) => `<div class="text-xs text-slate-700 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">${op}</div>`).join("")}
+                </div>
+                <p class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">${m.ans}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      // D. SHORT NOTE (5M) SECTION
+      if (mode === "all" || mode === "short") {
+        html += `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm text-slate-900">📝 Short Question Answer (5 Marks)</h3>
+              <button data-dvoice="${data.short5m}" class="speak-diag-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed">${data.short5m}</pre>
+          </div>
+        `;
+      }
+
+      // E. LONG ESSAY (15M) SECTION
+      if (mode === "all" || mode === "long") {
+        html += `
+          <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm text-slate-900">👑 Long Essay Blueprint (15 Marks)</h3>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${state.isPro ? "Unlocked" : "Pro"}</span>
+            </div>
+            ${
+              state.isPro
+                ? `<pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-amber-50/40 p-3 rounded-xl border border-amber-200 leading-relaxed">${data.long15m}</pre>`
+                : `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-2">
+                    <p>🔒 Full 15-Mark RUHS solved essay with diagram marking scheme is reserved for Pro members.</p>
+                    <button class="unlock-pro-inline w-full py-2 rounded-xl insta-gradient text-white text-xs font-extrabold">Unlock Pro (₹199)</button>
+                  </div>`
+            }
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      const speakFull = document.getElementById("speakFullTopicBtn");
+      if (speakFull) {
+        speakFull.onclick = () => speakText(`${data.title}. ${data.notes.map((n) => n.text).join(" ")}`);
+      }
+      container.querySelectorAll(".speak-diag-btn").forEach((b) => {
+        b.onclick = () => speakText(b.dataset.dvoice);
+      });
       container.querySelectorAll(".unlock-pro-inline").forEach((b) => {
         b.onclick = () => switchTab("profile", true);
-      });
-      container.querySelectorAll(".speak-q-btn").forEach((b) => {
-        b.onclick = () => speakText(b.dataset.speak);
       });
     }
 
     /* ==========================================================================
-       5. VOICE ANATOMY DIAGRAMS & PODCASTS
+       6. DIAGRAMS ATLAS TAB & PODCASTS
        ========================================================================== */
-    const diagramsData = {
-      heart: {
-        title: "Human Heart (मानव हृदय)",
-        svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
-          <path d="M120 175 C60 135 45 75 85 50 C105 38 120 55 120 68 C120 55 135 38 155 50 C195 75 180 135 120 175 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="3"/>
-          <line x1="120" y1="65" x2="120" y2="170" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
-          <line x1="65" y1="105" x2="175" y2="105" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
-          <text x="78" y="88" font-size="10" font-weight="bold" fill="#881337">RA</text>
-          <text x="145" y="88" font-size="10" font-weight="bold" fill="#881337">LA</text>
-          <text x="82" y="135" font-size="10" font-weight="bold" fill="#881337">RV</text>
-          <text x="142" y="135" font-size="10" font-weight="bold" fill="#881337">LV</text>
-        </svg>`,
-        parts: [
-          { name: "Right Atrium (दायां आलिंद)", desc: "Receives deoxygenated blood from Superior & Inferior Vena Cava. Contains SA Node (pacemaker)." },
-          { name: "Left Ventricle (बायां निलय)", desc: "Thickest myocardium; pumps oxygenated blood into Aorta for systemic circulation." },
-          { name: "Mitral / Bicuspid Valve", desc: "Guards left atrioventricular opening and prevents backflow into Left Atrium during systole." },
-          { name: "SA Node (Pacemaker)", desc: "Generates 70–75 impulses per minute to initiate normal sinus rhythm." }
-        ]
-      },
-      nephron: {
-        title: "Nephron (वृक्काणु)",
-        svg: `<svg viewBox="0 0 240 200" class="w-56 h-48">
-          <circle cx="55" cy="65" r="22" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
-          <circle cx="55" cy="65" r="12" fill="#ef4444"/>
-          <path d="M77 65 L110 65 L110 165 C110 180 135 180 135 165 L135 65 L175 65 L175 175" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
-          <text x="20" y="32" font-size="10" font-weight="bold" fill="#b45309">Glomerulus</text>
-          <text x="95" y="192" font-size="10" font-weight="bold" fill="#0369a1">Loop of Henle</text>
-          <text x="150" y="55" font-size="10" font-weight="bold" fill="#0369a1">Collecting Duct</text>
-        </svg>`,
-        parts: [
-          { name: "Glomerulus", desc: "Tuft of capillaries where ultrafiltration occurs at GFR 125 ml/min (180 L/day)." },
-          { name: "Bowman's Capsule", desc: "Cup-shaped double-walled sac collecting glomerular filtrate." },
-          { name: "PCT & Loop of Henle", desc: "Reabsorbs 99% of water, glucose, amino acids, and maintains counter-current multiplier." },
-          { name: "Collecting Duct", desc: "Concentrates final urine under ADH (Antidiuretic Hormone) control." }
-        ]
-      }
-    };
-
-    let currentDiagramKey = "heart";
-    let lastSpokenPart = "";
+    let currentAtlasKey = "heart";
 
     function renderDiagramsTab() {
       const sel = document.getElementById("diagramSelector");
-      sel.innerHTML = Object.keys(diagramsData).map((k) => {
-        const active = k === currentDiagramKey;
+      const keys = Object.keys(topicKnowledgeBase);
+      sel.innerHTML = keys.map((k) => {
+        const active = k === currentAtlasKey;
         return `<button data-dkey="${k}" class="diag-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border shrink-0 ${
           active ? "insta-gradient text-white border-transparent" : "bg-slate-50 text-slate-700 border-slate-200"
-        }">${diagramsData[k].title}</button>`;
+        }">${topicKnowledgeBase[k].title}</button>`;
       }).join("");
 
       sel.querySelectorAll(".diag-tab-btn").forEach((btn) => {
         btn.onclick = () => {
-          currentDiagramKey = btn.dataset.dkey;
+          currentAtlasKey = btn.dataset.dkey;
           renderDiagramsTab();
         };
       });
 
-      const activeDiag = diagramsData[currentDiagramKey];
-      document.getElementById("svgDiagramMount").innerHTML = activeDiag.svg;
-      const grid = document.getElementById("diagramPartsGrid");
-      grid.innerHTML = activeDiag.parts.map((p, idx) => `
-        <button data-pidx="${idx}" class="part-speak-btn p-2.5 rounded-xl bg-slate-50 hover:bg-pink-50 border border-slate-200 text-left">
-          <span class="block text-xs font-extrabold text-slate-900">🔊 ${p.name}</span>
-          <span class="block text-[10px] text-rose-600 font-semibold mt-0.5">Tap to explain</span>
-        </button>
+      const item = topicKnowledgeBase[currentAtlasKey];
+      const mount = document.getElementById("diagramAtlasCards");
+      mount.innerHTML = item.diagrams.map((d) => `
+        <div class="rounded-2xl border border-pink-200 bg-gradient-to-b from-slate-50 to-pink-50/30 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-rose-700">${d.label}</span>
+            <button data-dvoice="${d.voice}" class="atlas-speak-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Speak</button>
+          </div>
+          <div class="flex justify-center bg-white rounded-xl p-2 border border-slate-100">${d.svg}</div>
+          <p class="text-xs text-slate-700 leading-relaxed">${d.voice}</p>
+        </div>
       `).join("");
 
-      grid.querySelectorAll(".part-speak-btn").forEach((btn) => {
-        btn.onclick = () => {
-          const part = activeDiag.parts[Number(btn.dataset.pidx)];
-          document.getElementById("partNameTitle").textContent = part.name;
-          document.getElementById("partDescText").textContent = part.desc;
-          lastSpokenPart = `${part.name}. ${part.desc}`;
-          speakText(lastSpokenPart);
-        };
+      mount.querySelectorAll(".atlas-speak-btn").forEach((b) => {
+        b.onclick = () => speakText(b.dataset.dvoice);
       });
     }
 
@@ -968,7 +1282,7 @@
     }
 
     /* ==========================================================================
-       6. STORIES, HIGHLIGHTS, DIRECTORY (@USERNAME SEARCH) & INDIVIDUAL 1-ON-1 DM
+       7. STORIES, HIGHLIGHTS, DIRECTORY (@USERNAME SEARCH) & INDIVIDUAL 1-ON-1 DM
        ========================================================================== */
     function renderStories() {
       const row = document.getElementById("storiesRow");
@@ -1078,7 +1392,6 @@
     function renderStudentDirectory() {
       const all = getAllStudentsList();
 
-      // 1. Render Home Tab Down-Side Search
       const homeQ = (document.getElementById("homeUserSearchInput")?.value || "").trim().toLowerCase();
       const homeClear = document.getElementById("clearHomeUserSearchBtn");
       if (homeClear) homeClear.classList.toggle("hidden", !homeQ);
@@ -1101,7 +1414,6 @@
         });
       }
 
-      // 2. Render Profile Tab Search
       const profQ = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
       const profClear = document.getElementById("clearUserSearchBtn");
       if (profClear) profClear.classList.toggle("hidden", !profQ);
@@ -1158,7 +1470,7 @@
     }
 
     /* ==========================================================================
-       7. APP HELP CHATBOT (APP GUIDE + RUHS SEM 1 DOUBT SOLVER)
+       8. APP HELP CHATBOT
        ========================================================================== */
     function renderBotMessages() {
       const box = document.getElementById("botMessagesBox");
@@ -1175,21 +1487,27 @@
     function getBotReply(rawQ) {
       const q = rawQ.toLowerCase();
       if (q.includes("pro") || q.includes("unlock") || q.includes("qr") || q.includes("utr") || q.includes("pay") || q.includes("199")) {
-        return "👑 Pro Unlock Guide:\n1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.\n2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.\n3. Payment ke baad apna 12-digit UTR number submit karein—Admin (adityatenzin@gmail.com) approve karte hi aapka Pro unlock ho jayega!";
+        return "👑 Pro Unlock Guide:
+1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.
+2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.
+3. Payment ke baad apna 12-digit UTR number submit karein—Admin (adityatenzin@gmail.com) approve karte hi aapka Pro unlock ho jayega!";
       }
       if (q.includes("message") || q.includes("dm") || q.includes("student") || q.includes("username")) {
-        return "💬 Alag-Alag Student ko Message kaise karein:\n1. Home screen par neeche (ya Profile tab mein) 'Find by @username & Direct Message' box mein jayein.\n2. @username ya naam (jaise @anjali, Rohit) search karein.\n3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
+        return "💬 Alag-Alag Student ko Message kaise karein:
+1. Home screen par neeche '2. Student Profile Search' box mein jayein.
+2. @username ya naam (jaise @anjali, Rohit) search karein.
+3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
       }
       if (q.includes("heart") || q.includes("cardiac")) {
-        return "❤️ Heart (15M Important Points):\n• Location: Middle mediastinum, tilted to left (250–300g).\n• 4 Chambers: RA, RV, LA, LV + 4 Valves (Tricuspid, Bicuspid/Mitral, Pulmonary, Aortic).\n• Conducting System: SA Node → AV Node → Bundle of His → Purkinje fibers.\n• Cardiac Cycle = 0.8 sec.";
+        return "❤️ Heart ke 4 Diagrams aur Full Notes dekhne ke liye upar Search Bar mein 'Heart' likhkar Search dabayein!";
       }
       if (q.includes("pattern") || q.includes("exam") || q.includes("ruhs")) {
-        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:\n• Applied Anatomy & Physiology (75 Marks combined)\n• Applied Sociology & Psychology (75 Marks combined)\n• Long Essay = 15 Marks, Short Notes = 5 Marks, Very Short / MCQ = 1–2 Marks.";
+        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:
+• Applied Anatomy & Physiology (75 Marks combined)
+• Applied Sociology & Psychology (75 Marks combined)
+• Long Essay = 15 Marks, Short Notes = 5 Marks, MCQ = 1 Mark.";
       }
-      if (q.includes("admin") || q.includes("login")) {
-        return "🔐 Login & Admin Access:\nUpar 'Google Login' par tap karke apna Gmail aur naam dalein. Owner Admin access sirf adityatenzin@gmail.com ke liye reserved hai.";
-      }
-      return `✅ "${rawQ}" ke liye Home tab ke upar wale Topic Search Bar mein "${rawQ}" type karke 'Search' dabayein—aapko turant MCQ, 5M Short Note aur 15M Long Essay blueprint mil jayega!`;
+      return `✅ "${rawQ}" ke 3–4 diagrams, full notes aur exam questions ek saath dekhne ke liye Home screen ke upar wale Search Bar mein "${rawQ}" likhkar Search dabayein!`;
     }
 
     function sendBotQuery(text) {
@@ -1204,7 +1522,7 @@
     }
 
     /* ==========================================================================
-       8. UTR PAYMENTS & ADMIN APPROVALS
+       9. UTR PAYMENTS & ADMIN APPROVALS
        ========================================================================== */
     function handleUtrSubmit() {
       if (!state.user) {
@@ -1316,7 +1634,7 @@
     }
 
     /* ==========================================================================
-       9. NAVIGATION & EVENT LISTENERS
+       10. NAVIGATION & EVENT LISTENERS
        ========================================================================== */
     function switchTab(tabName, scrollToPay = false) {
       document.querySelectorAll(".tab-view").forEach((sec) => sec.classList.add("hidden"));
@@ -1364,8 +1682,8 @@
       state.currentTopic = val;
       clearTopBtn.classList.remove("hidden");
       renderQuickChips();
-      renderQuestions();
-      showToast(`🔍 Showing RUHS questions for "${val}"`);
+      renderAllInOneTopic();
+      showToast(`✨ Showing Diagrams + Notes + Questions for "${val}"`);
     }
 
     document.getElementById("topSearchGoBtn").onclick = runTopTopicSearch;
@@ -1380,7 +1698,7 @@
       clearTopBtn.classList.add("hidden");
       state.currentTopic = subjectTopics[state.selectedSubject][0];
       renderQuickChips();
-      renderQuestions();
+      renderAllInOneTopic();
     };
 
     document.getElementById("subjectSelect").onchange = (e) => {
@@ -1388,7 +1706,7 @@
       state.currentTopic = subjectTopics[state.selectedSubject][0];
       topSearchInp.value = state.currentTopic;
       renderQuickChips();
-      renderQuestions();
+      renderAllInOneTopic();
     };
 
     document.querySelectorAll(".qtype-btn").forEach((btn) => {
@@ -1397,14 +1715,13 @@
         document.querySelectorAll(".qtype-btn").forEach((b) => {
           const active = b.dataset.qtype === state.selectedQType;
           b.className = active
-            ? "qtype-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition"
-            : "qtype-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition";
+            ? "qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-rose-600 shadow-sm transition"
+            : "qtype-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition";
         });
-        renderQuestions();
+        renderAllInOneTopic();
       };
     });
 
-    // Both Home & Profile Down-Side User Search Bars
     document.getElementById("homeUserSearchInput").oninput = renderStudentDirectory;
     document.getElementById("clearHomeUserSearchBtn").onclick = () => {
       document.getElementById("homeUserSearchInput").value = "";
@@ -1416,7 +1733,6 @@
       renderStudentDirectory();
     };
 
-    // Auth Modal
     document.getElementById("googleAuthBtn").onclick = () => {
       if (state.user) {
         state.user = null;
@@ -1442,7 +1758,6 @@
       showToast(checkIsOwnerAdmin(email) ? "👑 Welcome Owner Admin Aditya!" : `✅ Logged in as ${name}`);
     };
 
-    // Individual 1-on-1 DM Modal
     document.getElementById("openAdminDmBtn").onclick = () => openPeerDmModal(defaultStudents[0]);
     document.getElementById("closeDmModalBtn").onclick = () => document.getElementById("dmModal").classList.add("hidden");
     document.getElementById("sendDmBtn").onclick = () => {
@@ -1466,7 +1781,6 @@
       }, 600);
     };
 
-    // Help Chatbot Modal
     function openHelpBot() {
       renderBotMessages();
       document.getElementById("helpBotModal").classList.remove("hidden");
@@ -1489,16 +1803,10 @@
       c.onclick = () => sendBotQuery(c.dataset.botq);
     });
 
-    // Voice & Podcast Controls
-    document.getElementById("replayPartBtn").onclick = () => {
-      if (lastSpokenPart) speakText(lastSpokenPart);
-      else showToast("Tap any diagram part button below first.");
-    };
     document.getElementById("stopSpeechBtn").onclick = () => window.speechSynthesis && window.speechSynthesis.cancel();
     document.getElementById("playPodcastBtn").onclick = () => speakText(`${activePodcast.title}. ${activePodcast.summary}`);
     document.getElementById("pausePodcastBtn").onclick = () => window.speechSynthesis && window.speechSynthesis.cancel();
 
-    // Follow & Story Modals
     document.getElementById("followToggleBtn").onclick = () => {
       state.following = !state.following;
       state.followersCount += state.following ? 1 : -1;
@@ -1517,7 +1825,6 @@
       speakText(document.getElementById("storyModalBody").textContent);
     };
 
-    // Plan Cards & UTR Submit
     document.querySelectorAll(".plan-card-btn").forEach((btn) => {
       btn.onclick = () => {
         state.selectedPlan = { name: btn.dataset.plan, amount: Number(btn.dataset.amount), days: Number(btn.dataset.days) };
@@ -1532,7 +1839,6 @@
     });
     document.getElementById("submitUtrBtn").onclick = handleUtrSubmit;
 
-    // Admin Broadcast Live Story
     document.getElementById("adminPostStoryBtn").onclick = () => {
       if (!state.isAdmin) return;
       const title = document.getElementById("adminStoryTitle").value.trim();
@@ -1549,7 +1855,6 @@
       showToast("📢 Live Story published to all students!");
     };
 
-    // Firebase Keys Modal
     document.getElementById("openFirebaseSetupBtn").onclick = () => document.getElementById("firebaseModal").classList.remove("hidden");
     document.getElementById("closeFirebaseModalBtn").onclick = () => document.getElementById("firebaseModal").classList.add("hidden");
     document.getElementById("saveFirebaseConfigBtn").onclick = () => {
@@ -1564,7 +1869,7 @@
     };
 
     /* ==========================================================================
-       10. INITIAL BOOT
+       11. INITIAL BOOT
        ========================================================================== */
     renderStories();
     renderHighlights();
