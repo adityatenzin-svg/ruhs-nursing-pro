@@ -283,7 +283,7 @@
               <h3 class="font-extrabold text-base text-slate-900 mt-1">👑 Admin Control Dashboard</h3>
             </div>
             <button id="openFirebaseSetupBtn" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] font-bold text-amber-900 shadow-sm">
-              ⚙️ Gemini, Firebase &amp; UPI
+              ⚙️ Gemini &amp; Google
             </button>
           </div>
 
@@ -462,7 +462,7 @@
       </div>
       <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
         <p class="font-extrabold">🛡️ Anti-Fake Account Protection Active</p>
-        <p class="text-[11px]">Manual typing of fake emails is disabled. Sign in with your real Google account popup so only genuine students can join, follow, and chat.</p>
+        <p class="text-[11px]">Sign in directly with your Google account so only real students can join, follow, and chat.</p>
       </div>
       <button id="realGooglePopupBtn" class="w-full py-3 rounded-xl bg-white border-2 border-slate-300 hover:border-rose-500 text-slate-900 font-extrabold text-xs shadow-sm flex items-center justify-center gap-2 active:scale-95 transition">
         <span class="text-base font-black text-rose-600">G</span>
@@ -548,23 +548,19 @@
   <div id="firebaseModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-sm text-slate-900">⚙️ Gemini AI, Firebase &amp; UPI</h3>
+        <h3 class="font-extrabold text-sm text-slate-900">✨ Gemini &amp; Google Login Setup</h3>
         <button id="closeFirebaseModalBtn" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
       </div>
       <div class="space-y-1.5">
-        <label class="block text-[11px] font-bold text-slate-700">Gemini API Key (For Any Topic Notes + Diagrams + Qs)</label>
-        <input id="geminiApiKeyInput" type="password" placeholder="Paste your Gemini API Key (AIzaSy...)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold" />
-        <p class="text-[10px] text-slate-500">Get key from Google AI Studio. Any topic searched will fetch live Gemini notes, MCQ/5M/15M &amp; diagrams!</p>
+        <label class="block text-[11px] font-bold text-slate-700">Gemini API Key</label>
+        <input id="geminiApiKeyInput" type="password" placeholder="Paste Gemini API Key (AIzaSy...)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold" />
+        <p class="text-[10px] text-slate-500">Optional: add your Gemini key so every searched topic &amp; help question gets live AI answers.</p>
       </div>
       <div class="space-y-1.5">
-        <label class="block text-[11px] font-bold text-slate-700">Your Merchant / Receiver UPI ID (for PhonePe/Paytm/GPay)</label>
-        <input id="merchantUpiInput" type="text" placeholder="e.g., yournumber@ybl or name@okicici" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold" />
-      </div>
-      <div class="space-y-1.5">
-        <label class="block text-[11px] font-bold text-slate-700">Firebase Web Config JSON (for Real Google Sign-In)</label>
+        <label class="block text-[11px] font-bold text-slate-700">Firebase Config (for Continue with Google)</label>
         <textarea id="firebaseConfigJson" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl border border-slate-300 p-2.5 text-[11px] font-mono"></textarea>
       </div>
-      <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs">Save Settings &amp; Reload</button>
+      <button id="saveFirebaseConfigBtn" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-extrabold text-xs">Save &amp; Reload</button>
     </div>
   </div>
 
@@ -2244,8 +2240,8 @@
     };
 
     document.getElementById("openFirebaseSetupBtn").onclick = () => {
-      document.getElementById("merchantUpiInput").value = state.merchantUpi;
       document.getElementById("geminiApiKeyInput").value = state.geminiApiKey;
+      document.getElementById("firebaseConfigJson").value = localStorage.getItem("ruhs_fb_config") || "";
       document.getElementById("firebaseModal").classList.remove("hidden");
     };
     document.getElementById("closeFirebaseModalBtn").onclick = () => document.getElementById("firebaseModal").classList.add("hidden");
@@ -2254,11 +2250,6 @@
       state.geminiApiKey = newGeminiKey;
       localStorage.setItem("ruhs_gemini_api_key", newGeminiKey);
 
-      const newUpi = document.getElementById("merchantUpiInput").value.trim();
-      if (newUpi && newUpi.includes("@")) {
-        state.merchantUpi = newUpi;
-        localStorage.setItem("ruhs_merchant_upi", newUpi);
-      }
       const rawJson = document.getElementById("firebaseConfigJson").value.trim();
       if (rawJson) {
         try {
@@ -2266,12 +2257,14 @@
           if (!parsed.apiKey) throw new Error("Missing apiKey");
           localStorage.setItem("ruhs_fb_config", JSON.stringify(parsed));
         } catch (e) {
-          showToast("❌ Invalid Firebase JSON config.");
+          showToast("❌ Please paste valid JSON config.");
           return;
         }
+      } else {
+        localStorage.removeItem("ruhs_fb_config");
       }
-      showToast("✅ Settings saved! Reloading...");
-      setTimeout(() => location.reload(), 800);
+      showToast("✅ Saved! Reloading...");
+      setTimeout(() => location.reload(), 600);
     };
 
     /* ==========================================================================
