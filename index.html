@@ -165,7 +165,7 @@
             </div>
 
             <div class="relative">
-              <input id="homeUserSearchInput" type="search" placeholder="Search @username or name (e.g. @anjali, Rohit, @adityatenzin)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
+              <input id="homeUserSearchInput" type="search" placeholder="Search @username or name (e.g. @anjali, Rohit)..." class="w-full rounded-xl border-2 border-sky-200 bg-sky-50/40 pl-3 pr-8 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
               <button id="clearHomeUserSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
             </div>
 
@@ -276,7 +276,7 @@
           </div>
         </div>
 
-        <!-- EXCLUSIVE OWNER ADMIN PANEL (Rendered ONLY when adityatenzin@gmail.com logs in) -->
+        <!-- EXCLUSIVE OWNER ADMIN PANEL -->
         <div id="adminPanelCard" class="hidden bg-amber-50/95 rounded-2xl p-4 border-2 border-amber-400 shadow-md space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
@@ -289,7 +289,7 @@
           </div>
 
           <p class="text-xs text-slate-700">
-            Locked strictly to <strong>adityatenzin@gmail.com</strong>. Approve student UTRs below to unlock their Pro subscription instantly.
+            Owner Admin access active. Approve student UTRs below to unlock their Pro subscription instantly.
           </p>
 
           <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-2">
@@ -411,7 +411,7 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL 1: GOOGLE LOGIN / PROFILE SETUP ==================== -->
+  <!-- ==================== MODAL 1: GOOGLE LOGIN / PROFILE SETUP (GENERIC PLACEHOLDERS) ==================== -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -422,11 +422,11 @@
       <div class="space-y-2.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name</label>
-          <input id="loginNameInput" type="text" placeholder="e.g., Aditya" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
+          <input id="loginNameInput" type="text" placeholder="Enter your full name (e.g., Rahul Sharma)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Gmail Address</label>
-          <input id="loginEmailInput" type="email" placeholder="e.g., adityatenzin@gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
+          <input id="loginEmailInput" type="email" placeholder="Enter your Gmail (e.g., student@gmail.com)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
         </div>
       </div>
       <button id="confirmLoginBtn" class="w-full py-2.5 rounded-xl insta-gradient text-white font-extrabold text-xs shadow">
@@ -540,7 +540,7 @@
     }
 
     const defaultStudents = [
-      { id: "admin_aditya", name: "Aditya (Owner Admin)", handle: "@adityatenzin", email: "adityatenzin@gmail.com", role: "👑 Admin", college: "RUHS Hub • Mandrella" },
+      { id: "admin_hub", name: "RUHS Official Admin", handle: "@ruhs_admin", email: "adityatenzin@gmail.com", role: "👑 Admin", college: "RUHS Nursing Pro Hub" },
       { id: "stu_anjali", name: "Anjali Sharma", handle: "@anjali_bsc_ruhs", email: "anjali.ruhs@gmail.com", role: "Pro", college: "SMS Nursing College, Jaipur" },
       { id: "stu_rohit", name: "Rohit Meena", handle: "@rohit_nursing_jpr", email: "rohit.meena@gmail.com", role: "Sem 1", college: "RUHS College of Nursing" },
       { id: "stu_priya", name: "Priya Rathore", handle: "@priya_ruhs_pro", email: "priya.rathore@gmail.com", role: "Mentor", college: "Bijarnia Nursing College" },
@@ -564,7 +564,7 @@
       dmThreads: JSON.parse(localStorage.getItem("ruhs_dm_threads") || "{}"),
       paymentRequests: JSON.parse(localStorage.getItem("ruhs_payment_requests") || "[]"),
       stories: JSON.parse(localStorage.getItem("ruhs_stories") || JSON.stringify([
-        { title: "RUHS Sem 1 Blueprint", author: "Aditya • Admin", text: "Search any topic like Heart, Nephron, Cell, Lungs, Brain, Stomach or Maslow to get 3–4 diagrams + full notes + 15M questions together!" },
+        { title: "RUHS Sem 1 Blueprint", author: "RUHS Nursing Pro", text: "Search any topic like Heart, Nephron, Cell, Lungs, Brain, Stomach or Maslow to get 3–4 diagrams + full notes + 15M questions together!" },
         { title: "Anatomy Viva Tips", author: "RUHS Nursing Pro", text: "Always draw 2–3 neat labeled diagrams in Anatomy & Physiology 15M long answers to score 75%+ marks." },
         { title: "Pro Offer ₹199", author: "Official Notice", text: "Unlock all 15-mark solved blueprints, multi-view diagrams, and revision podcasts starting at ₹199." }
       ])),
@@ -584,6 +584,7 @@
        ========================================================================== */
     function showToast(msg) {
       const box = document.getElementById("toastBox");
+      if (!box) return;
       box.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(window._toastTimer);
@@ -603,7 +604,7 @@
     }
 
     /* ==========================================================================
-       3. RICH MULTI-DIAGRAM + NOTES + QUESTIONS KNOWLEDGE BASE (3–4 DIAGRAMS/TOPIC)
+       3. RICH MULTI-DIAGRAM + NOTES + QUESTIONS KNOWLEDGE BASE (SAFE \n STRINGS)
        ========================================================================== */
     const topicKnowledgeBase = {
       heart: {
@@ -611,10 +612,8 @@
         subject: "Applied Anatomy & Physiology",
         notes: [
           { heading: "1. Definition & Location (परिभाषा व स्थिति)", text: "The heart is a hollow, conical muscular pumping organ located in the middle mediastinum between the lungs, tilted 2/3rd to the left of the midline. Weight: ~300g in males, ~250g in females." },
-          { heading: "2. Coverings & Wall Layers", text: "• Pericardium: Outer fibrous pericardium + inner serous pericardium (parietal & visceral layers with pericardial fluid).
-• 3 Wall Layers: Epicardium (outer), Myocardium (thick cardiac muscle), Endocardium (inner endothelial lining)." },
-          { heading: "3. Chambers & Valves (4 कक्ष व कपाट)", text: "• 4 Chambers: Right Atrium (RA), Right Ventricle (RV), Left Atrium (LA), Left Ventricle (LV).
-• 4 Valves: Tricuspid (RA–RV), Bicuspid/Mitral (LA–LV), Pulmonary semilunar, Aortic semilunar." },
+          { heading: "2. Coverings & Wall Layers", text: "• Pericardium: Outer fibrous pericardium + inner serous pericardium (parietal & visceral layers with pericardial fluid).\n• 3 Wall Layers: Epicardium (outer), Myocardium (thick cardiac muscle), Endocardium (inner endothelial lining)." },
+          { heading: "3. Chambers & Valves (4 कक्ष व कपाट)", text: "• 4 Chambers: Right Atrium (RA), Right Ventricle (RV), Left Atrium (LA), Left Ventricle (LV).\n• 4 Valves: Tricuspid (RA–RV), Bicuspid/Mitral (LA–LV), Pulmonary semilunar, Aortic semilunar." },
           { heading: "4. Conducting System & Cardiac Cycle", text: "SA Node (Pacemaker, 70–75/min) → Internodal pathways → AV Node → Bundle of His → Right & Left Bundle Branches → Purkinje Fibers. Cardiac Cycle = 0.8 sec (Atrial Systole 0.1s, Ventricular Systole 0.3s, Joint Diastole 0.4s)." }
         ],
         diagrams: [
@@ -679,17 +678,8 @@
           { q: "1. Which chamber of the heart has the thickest myocardium?", options: ["A) Right Atrium", "B) Left Atrium", "C) Right Ventricle", "D) Left Ventricle"], ans: "Correct: D — Left Ventricle (pumps blood into systemic aorta at high pressure)." },
           { q: "2. Normal pacemaker of the human heart is:", options: ["A) AV Node", "B) SA Node", "C) Bundle of His", "D) Purkinje Fibers"], ans: "Correct: B — SA Node (located in upper wall of Right Atrium, 70–75 impulses/min)." }
         ],
-        short5m: "Write a Short Note on Conducting System of Heart (5M):
-• SA Node (Sinoatrial node): Pacemaker in RA near SVC opening.
-• Internodal tracts → AV Node (Atrioventricular node, 0.1s delay).
-• Bundle of His → Right & Left Bundle Branches → Purkinje fibers in ventricular walls.
-• Clinical note: Block causes arrhythmia / heart block seen on ECG.",
-        long15m: "Describe Anatomy & Physiology of Human Heart (15M Blueprint):
-1. Introduction, Location & Weight (2M)
-2. Coverings (Pericardium) & 3 Wall Layers (3M)
-3. Internal Structure: 4 Chambers & 4 Valves with Labeled Diagram (4M)
-4. Conducting System & Cardiac Cycle 0.8s (4M)
-5. Applied Nursing Assessment: Apical Pulse, BP & ECG monitoring (2M)"
+        short5m: "Write a Short Note on Conducting System of Heart (5M):\n• SA Node (Sinoatrial node): Pacemaker in RA near SVC opening.\n• Internodal tracts → AV Node (Atrioventricular node, 0.1s delay).\n• Bundle of His → Right & Left Bundle Branches → Purkinje fibers in ventricular walls.\n• Clinical note: Block causes arrhythmia / heart block seen on ECG.",
+        long15m: "Describe Anatomy & Physiology of Human Heart (15M Blueprint):\n1. Introduction, Location & Weight (2M)\n2. Coverings (Pericardium) & 3 Wall Layers (3M)\n3. Internal Structure: 4 Chambers & 4 Valves with Labeled Diagram (4M)\n4. Conducting System & Cardiac Cycle 0.8s (4M)\n5. Applied Nursing Assessment: Apical Pulse, BP & ECG monitoring (2M)"
       },
 
       nephron: {
@@ -697,11 +687,8 @@
         subject: "Applied Anatomy & Physiology",
         notes: [
           { heading: "1. Definition & Number", text: "Nephron is the structural and functional unit of the kidney. Each human kidney contains approximately 1 to 1.2 million nephrons." },
-          { heading: "2. Main Parts of Nephron", text: "• Renal Corpuscle (Malpighian body): Glomerulus + Bowman's Capsule.
-• Renal Tubule: Proximal Convoluted Tubule (PCT), Loop of Henle (descending & ascending limbs), Distal Convoluted Tubule (DCT), and Collecting Duct." },
-          { heading: "3. Physiology of Urine Formation", text: "1. Glomerular Filtration: GFR = 125 ml/min (180 L/day).
-2. Selective Tubular Reabsorption: 99% filtrate reabsorbed (100% glucose & amino acids in PCT).
-3. Tubular Secretion: H+, K+, creatinine, and drugs secreted into DCT." }
+          { heading: "2. Main Parts of Nephron", text: "• Renal Corpuscle (Malpighian body): Glomerulus + Bowman's Capsule.\n• Renal Tubule: Proximal Convoluted Tubule (PCT), Loop of Henle (descending & ascending limbs), Distal Convoluted Tubule (DCT), and Collecting Duct." },
+          { heading: "3. Physiology of Urine Formation", text: "1. Glomerular Filtration: GFR = 125 ml/min (180 L/day).\n2. Selective Tubular Reabsorption: 99% filtrate reabsorbed (100% glucose & amino acids in PCT).\n3. Tubular Secretion: H+, K+, creatinine, and drugs secreted into DCT." }
         ],
         diagrams: [
           {
@@ -748,15 +735,8 @@
           { q: "1. Normal Glomerular Filtration Rate (GFR) in a healthy adult is:", options: ["A) 50 ml/min", "B) 125 ml/min", "C) 250 ml/min", "D) 500 ml/min"], ans: "Correct: B — 125 ml/min (approx. 180 liters per day)." },
           { q: "2. Maximum reabsorption of water and glucose takes place in:", options: ["A) PCT", "B) Loop of Henle", "C) DCT", "D) Collecting Duct"], ans: "Correct: A — Proximal Convoluted Tubule (PCT)." }
         ],
-        short5m: "Short Note on Urine Formation (5M):
-1. Glomerular Filtration (GFR 125 ml/min; NFP = 10 mmHg).
-2. Selective Tubular Reabsorption (99% water, 100% glucose in PCT; ADH acts on DCT/CD).
-3. Tubular Secretion (H+, K+, ammonia to maintain blood pH 7.35–7.45).",
-        long15m: "Describe Structure of Nephron & Physiology of Urine Formation (15M):
-1. Gross Structure of Kidney & Nephron (4M)
-2. Labeled Diagrams of Nephron & Glomerulus (4M)
-3. Three Steps of Urine Formation (5M)
-4. Nursing Assessment of Renal Function & Urine Output (2M)"
+        short5m: "Short Note on Urine Formation (5M):\n1. Glomerular Filtration (GFR 125 ml/min; NFP = 10 mmHg).\n2. Selective Tubular Reabsorption (99% water, 100% glucose in PCT; ADH acts on DCT/CD).\n3. Tubular Secretion (H+, K+, ammonia to maintain blood pH 7.35–7.45).",
+        long15m: "Describe Structure of Nephron & Physiology of Urine Formation (15M):\n1. Gross Structure of Kidney & Nephron (4M)\n2. Labeled Diagrams of Nephron & Glomerulus (4M)\n3. Three Steps of Urine Formation (5M)\n4. Nursing Assessment of Renal Function & Urine Output (2M)"
       },
 
       cell: {
@@ -764,11 +744,7 @@
         subject: "Applied Anatomy & Physiology",
         notes: [
           { heading: "1. Definition", text: "Cell is the basic structural, functional, and biological unit of all living organisms." },
-          { heading: "2. Major Cell Organelles", text: "• Plasma Membrane: Fluid mosaic phospholipid bilayer (selective permeability).
-• Nucleus: Control center containing DNA & nucleolus.
-• Mitochondria: Powerhouse of cell (ATP synthesis via Krebs cycle).
-• Ribosomes: Site of protein synthesis.
-• Lysosomes: Suicidal bags containing hydrolytic enzymes." }
+          { heading: "2. Major Cell Organelles", text: "• Plasma Membrane: Fluid mosaic phospholipid bilayer (selective permeability).\n• Nucleus: Control center containing DNA & nucleolus.\n• Mitochondria: Powerhouse of cell (ATP synthesis via Krebs cycle).\n• Ribosomes: Site of protein synthesis.\n• Lysosomes: Suicidal bags containing hydrolytic enzymes." }
         ],
         diagrams: [
           {
@@ -810,13 +786,8 @@
           { q: "1. Which organelle is called the 'Powerhouse of the Cell'?", options: ["A) Ribosome", "B) Mitochondria", "C) Lysosome", "D) Golgi Body"], ans: "Correct: B — Mitochondria (produces ATP)." },
           { q: "2. Protein synthesis occurs in:", options: ["A) Ribosomes", "B) Centrosome", "C) Peroxisome", "D) Vacuole"], ans: "Correct: A — Ribosomes." }
         ],
-        short5m: "Short Note on Structure & Functions of Cell (5M):
-• Plasma Membrane (transport), Cytoplasm, Nucleus (genetic control), Mitochondria (ATP), RER/SER, Golgi apparatus, Lysosomes.",
-        long15m: "Describe Structure of Human Cell & Functions of Each Organelle (15M):
-1. Definition & Cell Theory (2M)
-2. Labeled Diagram of Animal Cell & Plasma Membrane (5M)
-3. Structure & Functions of 7 Organelles (6M)
-4. Cell Division Overview: Mitosis vs Meiosis (2M)"
+        short5m: "Short Note on Structure & Functions of Cell (5M):\n• Plasma Membrane (transport), Cytoplasm, Nucleus (genetic control), Mitochondria (ATP), RER/SER, Golgi apparatus, Lysosomes.",
+        long15m: "Describe Structure of Human Cell & Functions of Each Organelle (15M):\n1. Definition & Cell Theory (2M)\n2. Labeled Diagram of Animal Cell & Plasma Membrane (5M)\n3. Structure & Functions of 7 Organelles (6M)\n4. Cell Division Overview: Mitosis vs Meiosis (2M)"
       },
 
       lungs: {
@@ -867,13 +838,8 @@
         mcqs: [
           { q: "1. How many lobes are present in the Right Lung?", options: ["A) 1", "B) 2", "C) 3", "D) 4"], ans: "Correct: C — 3 lobes (Superior, Middle, Inferior)." }
         ],
-        short5m: "Short Note on Lungs & Pleura (5M):
-• Right lung (3 lobes, 2 fissures) vs Left lung (2 lobes, 1 fissure, cardiac notch). Covered by visceral & parietal pleura.",
-        long15m: "Describe Gross Anatomy of Lungs & Mechanism of Respiration (15M):
-1. Organs of Respiratory Tract (3M)
-2. Gross Anatomy & Lobes of Lungs + Labeled Diagrams (5M)
-3. Mechanism of Inspiration & Expiration + Lung Volumes (5M)
-4. Nursing Care in Dyspnea & Pulse Oximetry (2M)"
+        short5m: "Short Note on Lungs & Pleura (5M):\n• Right lung (3 lobes, 2 fissures) vs Left lung (2 lobes, 1 fissure, cardiac notch). Covered by visceral & parietal pleura.",
+        long15m: "Describe Gross Anatomy of Lungs & Mechanism of Respiration (15M):\n1. Organs of Respiratory Tract (3M)\n2. Gross Anatomy & Lobes of Lungs + Labeled Diagrams (5M)\n3. Mechanism of Inspiration & Expiration + Lung Volumes (5M)\n4. Nursing Care in Dyspnea & Pulse Oximetry (2M)"
       }
     };
 
@@ -884,15 +850,13 @@
       if (q.includes("cell") || q.includes("mitochondria") || q.includes("organelle")) return topicKnowledgeBase.cell;
       if (q.includes("lung") || q.includes("respirat") || q.includes("alveol") || q.includes("pleura")) return topicKnowledgeBase.lungs;
 
-      const cleanTitle = rawTopic.trim() || "Topic";
+      const cleanTitle = (rawTopic || "Topic").trim();
       return {
         title: `${cleanTitle} (RUHS Sem 1 Complete Guide)`,
         subject: "RUHS B.Sc. Nursing Sem 1",
         notes: [
           { heading: `1. Definition & Overview of ${cleanTitle}`, text: `${cleanTitle} is an essential core topic in RUHS B.Sc. Nursing 1st Semester. Begin your exam answer with a clear definition, anatomical/theoretical classification, and physiological or behavioral significance.` },
-          { heading: `2. Key Structural / Theoretical Points`, text: `• Point A: Describe primary components, stages, or types of ${cleanTitle}.
-• Point B: Draw 2 neat labeled pencil diagrams to illustrate structure and mechanism.
-• Point C: Mention applied nursing implications and patient assessment.` }
+          { heading: `2. Key Structural / Theoretical Points`, text: `• Point A: Describe primary components, stages, or types of ${cleanTitle}.\n• Point B: Draw 2 neat labeled pencil diagrams to illustrate structure and mechanism.\n• Point C: Mention applied nursing implications and patient assessment.` }
         ],
         diagrams: [
           {
@@ -936,15 +900,8 @@
         mcqs: [
           { q: `1. Which of the following is the primary clinical significance of ${cleanTitle} in RUHS Sem 1 syllabus?`, options: [`A) Core physiological/behavioral homeostasis in ${cleanTitle}`, `B) Unrelated artifact`, `C) Non-functional vestige`, `D) None of the above`], ans: `Correct: A — Core physiological/behavioral homeostasis in ${cleanTitle}.` }
         ],
-        short5m: `Write a Short Note on "${cleanTitle}" (5 Marks):
-• Definition & Classification (1.5M)
-• Labeled Diagram & Key Features (2M)
-• Nursing Implications (1.5M)`,
-        long15m: `Describe "${cleanTitle}" in detail with Diagrams & Nursing Care (15 Marks):
-1. Introduction & Definition (2M)
-2. Detailed Structure / Classification + Labeled Diagrams (5M)
-3. Mechanism / Functions / Stages (5M)
-4. Clinical Correlation & Nursing Management (3M)`
+        short5m: `Write a Short Note on "${cleanTitle}" (5 Marks):\n• Definition & Classification (1.5M)\n• Labeled Diagram & Key Features (2M)\n• Nursing Implications (1.5M)`,
+        long15m: `Describe "${cleanTitle}" in detail with Diagrams & Nursing Care (15 Marks):\n1. Introduction & Definition (2M)\n2. Detailed Structure / Classification + Labeled Diagrams (5M)\n3. Mechanism / Functions / Stages (5M)\n4. Clinical Correlation & Nursing Management (3M)`
       };
     }
 
@@ -1086,7 +1043,6 @@
         </div>
       `;
 
-      // A. MULTIPLE DIAGRAMS SECTION (3–4 Diagrams per topic!)
       if (mode === "all" || mode === "diagrams") {
         html += `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
@@ -1095,11 +1051,11 @@
               <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Tap Voice</span>
             </div>
             <div class="space-y-3">
-              ${data.diagrams.map((d, idx) => `
+              ${data.diagrams.map((d) => `
                 <div class="rounded-2xl border border-pink-200 bg-gradient-to-b from-slate-50 to-pink-50/30 p-3 space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-extrabold text-rose-700">${d.label}</span>
-                    <button data-dvoice="${d.voice}" class="speak-diag-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Explain</button>
+                    <button data-dvoice="${d.voice.replace(/"/g, '&quot;')}" class="speak-diag-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Explain</button>
                   </div>
                   <div class="flex justify-center bg-white rounded-xl p-2 border border-slate-100">
                     ${d.svg}
@@ -1112,7 +1068,6 @@
         `;
       }
 
-      // B. COMPLETE NOTES SECTION
       if (mode === "all" || mode === "notes") {
         html += `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
@@ -1132,7 +1087,6 @@
         `;
       }
 
-      // C. MCQ (1M) SECTION
       if (mode === "all" || mode === "mcq") {
         html += `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
@@ -1150,20 +1104,18 @@
         `;
       }
 
-      // D. SHORT NOTE (5M) SECTION
       if (mode === "all" || mode === "short") {
         html += `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="font-extrabold text-sm text-slate-900">📝 Short Question Answer (5 Marks)</h3>
-              <button data-dvoice="${data.short5m}" class="speak-diag-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
+              <button data-dvoice="${data.short5m.replace(/"/g, '&quot;')}" class="speak-diag-btn text-[11px] font-bold text-sky-600">🔊 Listen</button>
             </div>
             <pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed">${data.short5m}</pre>
           </div>
         `;
       }
 
-      // E. LONG ESSAY (15M) SECTION
       if (mode === "all" || mode === "long") {
         html += `
           <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm space-y-2">
@@ -1225,7 +1177,7 @@
         <div class="rounded-2xl border border-pink-200 bg-gradient-to-b from-slate-50 to-pink-50/30 p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-rose-700">${d.label}</span>
-            <button data-dvoice="${d.voice}" class="atlas-speak-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Speak</button>
+            <button data-dvoice="${d.voice.replace(/"/g, '&quot;')}" class="atlas-speak-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0">🔊 Speak</button>
           </div>
           <div class="flex justify-center bg-white rounded-xl p-2 border border-slate-100">${d.svg}</div>
           <p class="text-xs text-slate-700 leading-relaxed">${d.voice}</p>
@@ -1309,7 +1261,7 @@
           document.getElementById("adminStoryTitle").focus();
           showToast("👑 Post a live story from your Admin Panel below!");
         } else {
-          showToast("Only verified Admin (adityatenzin@gmail.com) can broadcast public stories.");
+          showToast("Only verified Admin can broadcast public stories.");
         }
       };
 
@@ -1364,7 +1316,7 @@
 
     function buildStudentCardsHtml(filtered, query) {
       if (filtered.length === 0) {
-        return `<p class="text-xs text-slate-500 text-center py-3">No student found matching "${query}". Try searching @anjali, @rohit, or @adityatenzin.</p>`;
+        return `<p class="text-xs text-slate-500 text-center py-3">No student found matching "${query}". Try searching @anjali or Rohit.</p>`;
       }
       return filtered.map((stu) => {
         const initials = (stu.name || "S").slice(0, 1).toUpperCase();
@@ -1457,7 +1409,7 @@
 
     function renderDmMessages() {
       const box = document.getElementById("dmMessagesBox");
-      const peerId = state.activeDmPeer?.id || "admin_aditya";
+      const peerId = state.activeDmPeer?.id || "admin_hub";
       const msgs = state.dmThreads[peerId] || [];
       box.innerHTML = msgs.map((m) => `
         <div class="flex ${m.sender === "me" ? "justify-end" : "justify-start"}">
@@ -1487,25 +1439,16 @@
     function getBotReply(rawQ) {
       const q = rawQ.toLowerCase();
       if (q.includes("pro") || q.includes("unlock") || q.includes("qr") || q.includes("utr") || q.includes("pay") || q.includes("199")) {
-        return "👑 Pro Unlock Guide:
-1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.
-2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.
-3. Payment ke baad apna 12-digit UTR number submit karein—Admin (adityatenzin@gmail.com) approve karte hi aapka Pro unlock ho jayega!";
+        return "👑 Pro Unlock Guide:\n1. Profile tab mein 'Pro & PhonePe QR Pay' par jayein.\n2. ₹199 (1M), ₹259 (2M) ya ₹399 (4M) plan chunein aur PhonePe QR scan karein.\n3. Payment ke baad apna 12-digit UTR number submit karein—Admin approve karte hi aapka Pro unlock ho jayega!";
       }
       if (q.includes("message") || q.includes("dm") || q.includes("student") || q.includes("username")) {
-        return "💬 Alag-Alag Student ko Message kaise karein:
-1. Home screen par neeche '2. Student Profile Search' box mein jayein.
-2. @username ya naam (jaise @anjali, Rohit) search karein.
-3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
+        return "💬 Alag-Alag Student ko Message kaise karein:\n1. Home screen par neeche '2. Student Profile Search' box mein jayein.\n2. @username ya naam (jaise @anjali, Rohit) search karein.\n3. Student ke saamne '💬 Message' button dabakar seedha personal chat karein!";
       }
       if (q.includes("heart") || q.includes("cardiac")) {
         return "❤️ Heart ke 4 Diagrams aur Full Notes dekhne ke liye upar Search Bar mein 'Heart' likhkar Search dabayein!";
       }
       if (q.includes("pattern") || q.includes("exam") || q.includes("ruhs")) {
-        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:
-• Applied Anatomy & Physiology (75 Marks combined)
-• Applied Sociology & Psychology (75 Marks combined)
-• Long Essay = 15 Marks, Short Notes = 5 Marks, MCQ = 1 Mark.";
+        return "📋 RUHS B.Sc. Nursing Sem 1 Exam Pattern:\n• Applied Anatomy & Physiology (75 Marks combined)\n• Applied Sociology & Psychology (75 Marks combined)\n• Long Essay = 15 Marks, Short Notes = 5 Marks, MCQ = 1 Mark.";
       }
       return `✅ "${rawQ}" ke 3–4 diagrams, full notes aur exam questions ek saath dekhne ke liye Home screen ke upar wale Search Bar mein "${rawQ}" likhkar Search dabayein!`;
     }
@@ -1559,7 +1502,7 @@
 
     function updatePaymentStatus(reqId, newStatus) {
       if (!state.isAdmin) {
-        showToast("⛔ Unauthorized: Only adityatenzin@gmail.com can approve payments.");
+        showToast("⛔ Unauthorized: Only Owner Admin can approve payments.");
         return;
       }
       const target = state.paymentRequests.find((r) => r.id === reqId);
@@ -1745,7 +1688,7 @@
     };
     document.getElementById("closeAuthModalBtn").onclick = () => document.getElementById("authModal").classList.add("hidden");
     document.getElementById("confirmLoginBtn").onclick = () => {
-      const name = document.getElementById("loginNameInput").value.trim() || "Aditya";
+      const name = document.getElementById("loginNameInput").value.trim() || "Student";
       const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
       if (!email || !email.includes("@")) {
         showToast("⚠️ Please enter a valid Gmail address.");
@@ -1755,7 +1698,7 @@
       localStorage.setItem("ruhs_user", JSON.stringify(state.user));
       document.getElementById("authModal").classList.add("hidden");
       syncUserRoleUI();
-      showToast(checkIsOwnerAdmin(email) ? "👑 Welcome Owner Admin Aditya!" : `✅ Logged in as ${name}`);
+      showToast(checkIsOwnerAdmin(email) ? "👑 Welcome Owner Admin!" : `✅ Logged in as ${name}`);
     };
 
     document.getElementById("openAdminDmBtn").onclick = () => openPeerDmModal(defaultStudents[0]);
@@ -1847,7 +1790,7 @@
         showToast("Enter both Story Title & Notice text.");
         return;
       }
-      state.stories.unshift({ title, text, author: "Aditya • Owner Admin" });
+      state.stories.unshift({ title, text, author: "RUHS Nursing Pro • Admin" });
       localStorage.setItem("ruhs_stories", JSON.stringify(state.stories));
       renderStories();
       document.getElementById("adminStoryTitle").value = "";
