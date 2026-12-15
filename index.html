@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NursingGram — RUHS B.Sc. Nursing Pro</title>
 
+  <!-- PWA Manifest & Mobile Web App Meta Tags -->
+  <meta name="theme-color" content="#E1306C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" />
+
   <!-- Tailwind CSS CDN (Optional progressive enhancement) -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -618,12 +626,21 @@
           </div>
 
           <!-- Subscription Card -->
-          <div class="ig-gradient-soft" style="border:1px solid #fbcfe8;border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+          <div class="ig-gradient-soft" style="border:1px solid #fbcfe8;border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
             <div>
               <p style="margin:0;font-size:12px;font-weight:800;">NursingGram Membership</p>
               <p id="profileSubInfo" style="margin:2px 0 0 0;font-size:11px;color:#4b5563;">2-Day Free Demo Active</p>
             </div>
             <button type="button" onclick="openSubscriptionModal()" class="ig-gradient" style="color:#fff;font-size:11px;font-weight:800;padding:7px 12px;border-radius:12px;">Plans</button>
+          </div>
+
+          <!-- Install App Card (PWA) -->
+          <div id="pwaInstallCard" style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <div>
+              <p style="margin:0;font-size:12px;font-weight:800;">Install NursingGram App</p>
+              <p id="pwaInstallSubtext" style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">Add to home screen for full-screen app mode</p>
+            </div>
+            <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="ig-gradient" style="color:#fff;font-size:11px;font-weight:800;padding:7px 12px;border-radius:12px;white-space:nowrap;">Install App</button>
           </div>
 
           <!-- Discover People (Real Accounts Only) -->
@@ -2071,6 +2088,45 @@
       } catch (e) {
         window.showToast("Error publishing note");
       }
+    };
+
+    // =========================================================
+    // PWA SERVICE WORKER REGISTRATION & INSTALL PROMPT HANDLER
+    // =========================================================
+    window._deferredInstallPrompt = null;
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function (err) {
+          console.warn("SW registration skipped:", err);
+        });
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window._deferredInstallPrompt = e;
+      var sub = document.getElementById("pwaInstallSubtext");
+      if (sub) sub.textContent = "Ready to install on your phone!";
+    });
+
+    window.addEventListener("appinstalled", function () {
+      window._deferredInstallPrompt = null;
+      var card = document.getElementById("pwaInstallCard");
+      if (card) card.classList.add("hidden");
+      window.showToast("NursingGram App installed!");
+    });
+
+    window.triggerPwaInstall = async function () {
+      if (window._deferredInstallPrompt) {
+        window._deferredInstallPrompt.prompt();
+        var choice = await window._deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          window._deferredInstallPrompt = null;
+        }
+        return;
+      }
+      window.showToast("Open Chrome menu (⋮) → 'Install app' (ensure GitHub Pages finished deploying)");
     };
   </script>
 </body>
