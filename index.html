@@ -237,9 +237,11 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // 1. Firebase Web Config (ruhs-nursing-pro)
+    // =========================================================
+    // 1. Firebase Web Config (Already Filled for ruhs-nursing-pro)
+    // =========================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyAUKVpqMrO6oC9ycyrm6E7joI1OxS3AUoQ",
+      apiKey: "AIzaSyAUKVpqMr06oC9ycyrm6E7jo11OxS3AUoQ",
       authDomain: "ruhs-nursing-pro.firebaseapp.com",
       projectId: "ruhs-nursing-pro",
       storageBucket: "ruhs-nursing-pro.firebasestorage.app",
@@ -247,8 +249,12 @@
       appId: "1:150986799070:web:98e6a38916f41517c18f4"
     };
 
-    // 2. Gemini API Key (Keep restricted by HTTP referrer in Google AI Studio)
-    const GEMINI_API_KEY = "AQ.Ab8RN6IteOc9jMh7rm-5lBI_mv6fiTKxGpTa1815tZiXUt9n8Q";
+    // =========================================================
+    // 2. PASTE YOUR GEMINI API KEY INSIDE THE QUOTES BELOW
+    // =========================================================
+    const GEMINI_API_KEY = "PASTE_GEMINI_API_KEY_HERE";
+    // =========================================================
+
     const DAILY_CREDIT_LIMIT = 10;
 
     const app = initializeApp(firebaseConfig);
@@ -256,7 +262,6 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // DOM elements
     const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const userBadge = document.getElementById("userBadge");
@@ -394,8 +399,8 @@
     }
 
     async function callGemini(subject, mode, topic) {
-      if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY") {
-        throw new Error("Gemini API key is not configured yet in index.html.");
+      if (!GEMINI_API_KEY || GEMINI_API_KEY.startsWith("PASTE_")) {
+        throw new Error("Gemini API key is not pasted yet in index.html.");
       }
 
       const prompt = [
@@ -406,10 +411,14 @@
         "Provide clear, exam-oriented points and clean text/ASCII diagrams where helpful."
       ].join("\n");
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+      const cleanKey = GEMINI_API_KEY.trim();
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`;
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": cleanKey
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }]
         })
