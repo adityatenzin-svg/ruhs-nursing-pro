@@ -3,1232 +3,2075 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUHS Nursing Pro</title>
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --soft: #f5f7fb;
-      --text: #111827;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --accent: #0095f6;
-      --accent-soft: #eef6ff;
-      --ok: #15803d;
-      --err: #b91c1c;
-      --warn: #b45309;
-    }
+  <title>NursingGram — RUHS B.Sc. Nursing Pro</title>
 
-    * {
-      box-sizing: border-box;
+  <!-- Tailwind CSS CDN (Optional progressive enhancement) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons (Optional) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Firebase Compat SDKs (Non-blocking) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Self-Contained Core CSS so UI NEVER shows a white screen even if CDNs fail -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 10px 12px;
-      display: grid;
-      grid-template-columns: auto minmax(120px, 1fr) auto;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mini {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
       display: flex;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brand-font { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .hidden { display: none !important; }
+
+    /* Instagram Purple-Red-Pink Gradients */
+    .ig-gradient {
+      background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #E1306C 100%);
+    }
+    .ig-gradient-soft {
+      background: linear-gradient(135deg, rgba(131,58,180,0.10) 0%, rgba(253,29,29,0.10) 50%, rgba(225,48,108,0.10) 100%);
+    }
+    .ig-text-gradient {
+      background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 55%, #E1306C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #E1306C;
+    }
+    .ig-ring {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      padding: 2.5px;
+      border-radius: 9999px;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      white-space: nowrap;
+      justify-content: center;
     }
 
-    .brand-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0095f6, #2563eb);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-
-    .search-box {
-      position: relative;
+    /* App Shell Layout */
+    #appShell {
       width: 100%;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      color: var(--text);
-      outline: none;
-    }
-
-    .search-input:focus {
-      background: #fff;
-      border-color: var(--accent);
-    }
-
-    .profile-trigger {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 10px 4px 4px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .avatar-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #111827;
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-
-    .main-wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px 12px;
+      max-width: 480px;
+      min-height: 100vh;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-left: 1px solid #e5e7eb;
+      border-right: 1px solid #e5e7eb;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .profile-header {
+    /* Login Gate Screen */
+    #authScreen {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 16px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 22px;
+      background: #ffffff;
+      min-height: 100vh;
     }
-
-    .profile-big-avatar {
+    .login-hero { text-align: center; padding-top: 16px; }
+    .login-logo-box {
       width: 68px;
       height: 68px;
-      border-radius: 50%;
-      background: #111827;
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
+      border-radius: 22px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 28px;
       font-weight: 800;
+      box-shadow: 0 10px 24px rgba(225, 48, 108, 0.28);
+    }
+    .login-title { font-size: 30px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+    .login-sub { font-size: 13px; color: #6b7280; margin: 6px 0 0 0; font-weight: 500; }
+
+    .feature-box {
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid #fbcfe8;
+      margin: 20px 0;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 10px;
+    }
+    .feature-item:last-child { margin-bottom: 0; }
+    .feature-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      border: 2px solid var(--line);
     }
 
-    .profile-stats {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      text-align: center;
-      gap: 6px;
-    }
-
-    .stat-num {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .stat-lbl {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .profile-bio {
-      margin-top: 10px;
-    }
-
-    .profile-name {
-      font-size: 0.92rem;
-      font-weight: 750;
-    }
-
-    .profile-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .profile-btns {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      border: none;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    /* Buttons & Inputs */
+    button { font-family: inherit; cursor: pointer; border: none; }
     .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--soft);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-    }
-
-    .section-head {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(225, 48, 108, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #f3f4f6;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    .btn-secondary:hover { background: #e5e7eb; }
+
+    /* Main Authenticated Layout */
+    #mainApp {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f3f4f6;
+      padding: 10px 12px;
+      display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
     }
-
-    .section-title {
-      font-size: 0.96rem;
-      font-weight: 750;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .chip-row {
+    .top-search-wrap {
+      flex: 1;
+      position: relative;
       display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+      align-items: center;
     }
-
-    .chip-row::-webkit-scrollbar {
-      display: none;
+    .top-search-input {
+      width: 100%;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 9999px;
+      padding: 7px 28px 7px 14px;
+      font-size: 12px;
+      color: #111827;
+      outline: none;
     }
-
-    .chip {
-      background: var(--soft);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
+    .top-search-input:focus { border-color: #ec4899; background: #ffffff; }
+    .pill-btn {
+      padding: 6px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    .chip.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #93c5fd;
-    }
-
-    .notes-box {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px;
-      font-size: 0.88rem;
-      line-height: 1.58;
-      white-space: pre-wrap;
-      margin-bottom: 10px;
-    }
-
-    .diagram-box {
-      background: #111827;
-      color: #e0f2fe;
-      border-radius: 11px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      line-height: 1.42;
-      white-space: pre;
-      overflow-x: auto;
-    }
-
-    .unit-item {
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-      background: #fff;
-    }
-
-    .unit-title {
-      font-size: 0.88rem;
-      font-weight: 750;
-    }
-
-    .unit-topics {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .mcq-box {
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .mcq-q {
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .mcq-opts {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .mcq-opt {
-      background: var(--soft);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 10px;
-      text-align: left;
-      font-size: 0.83rem;
-      font-weight: 500;
-    }
-
-    .mcq-opt.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .mcq-opt.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-      font-weight: 700;
-    }
-
-    .mcq-opt.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .chat-log {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 300px;
-      overflow-y: auto;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .msg {
-      max-width: 85%;
-      padding: 8px 11px;
-      border-radius: 11px;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: #fff;
-      border: 1px solid var(--line);
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .chat-input {
+    .content-area {
       flex: 1;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 0.85rem;
-      outline: none;
+      padding: 14px 14px 86px 14px;
+      overflow-y: auto;
     }
 
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
+      width: 100%;
+      max-width: 480px;
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
-      border-top: 1px solid var(--line);
-    }
-
-    .bottom-nav-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px;
-      gap: 4px;
-    }
-
-    .nav-item {
-      background: transparent;
-      color: var(--muted);
+      border-top: 1px solid #e5e7eb;
       padding: 6px 4px;
-      border-radius: 9px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 45;
+    }
+    .nav-btn {
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
-      font-size: 0.72rem;
+      padding: 4px 2px;
+      color: #6b7280;
+      font-size: 10px;
       font-weight: 700;
     }
+    .nav-btn.active { color: #db2777; }
+    .nav-emoji { font-size: 16px; line-height: 1.1; }
 
-    .nav-item.active {
-      background: var(--accent-soft);
-      color: var(--accent);
+    /* Cards & Lists */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .h-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 520px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    @media (min-width: 520px) {
+      .modal-sheet { border-radius: 24px; }
     }
 
-    .status-msg {
-      font-size: 0.78rem;
-      margin-top: 6px;
-      color: var(--muted);
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      max-width: 90%;
+      width: 340px;
+      background: rgba(17, 24, 39, 0.95);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .status-msg.ok { color: var(--ok); font-weight: 600; }
-    .status-msg.err { color: var(--err); font-weight: 600; }
-    .status-msg.warn { color: var(--warn); font-weight: 600; }
-
-    .hidden { display: none !important; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #111827;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #ec4899;
+      background: #ffffff;
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mini">
-        <div class="brand-dot">RN</div>
-        <span>RUHS</span>
-      </div>
 
-      <div class="search-box">
-        <input id="notesSearchInput" type="search" class="search-input" placeholder="Search notes & diagrams..." />
-      </div>
+  <div id="appShell">
 
-      <button id="topProfileBtn" type="button" class="profile-trigger">
-        <span id="topAvatar" class="avatar-circle">G</span>
-        <span id="topProfileLabel">Profile</span>
-      </button>
+    <!-- Toast Notification -->
+    <div id="toastBox" class="hidden">
+      <span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;" class="ig-gradient"></span>
+      <span id="toastText">Notification</span>
     </div>
-  </header>
 
-  <main class="main-wrap">
-    <section id="profileCard" class="card hidden">
-      <div class="profile-header">
-        <div id="profileBigAvatar" class="profile-big-avatar">RN</div>
-        <div class="profile-stats">
-          <div>
-            <div class="stat-num">4</div>
-            <div class="stat-lbl">Subjects</div>
-          </div>
-          <div>
-            <div id="statCredits" class="stat-num">10/10</div>
-            <div class="stat-lbl">Credits</div>
-          </div>
-          <div>
-            <div class="stat-num">1st Sem</div>
-            <div class="stat-lbl">RUHS</div>
-          </div>
+    <!-- ========================================================= -->
+    <!-- 1. AUTH / LOGIN GATE SCREEN (ALWAYS VISIBLE ON LOAD)      -->
+    <!-- ========================================================= -->
+    <div id="authScreen">
+      <div class="login-hero">
+        <div class="login-logo-box ig-gradient">NG</div>
+        <h1 class="login-title brand-font ig-text-gradient">NursingGram</h1>
+        <p class="login-sub">RUHS B.Sc. Nursing Community, Digital Notes &amp; Exam Prep</p>
+      </div>
+
+      <div class="feature-box ig-gradient-soft">
+        <div class="feature-item">
+          <span class="feature-dot ig-gradient">✓</span>
+          <span>100% Real Nursing Students — Google Verified Accounts Only</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot ig-gradient">✓</span>
+          <span>Unit-Wise Bilingual Notes (English + हिन्दी Auto-Translate)</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot ig-gradient">✓</span>
+          <span>Exam Questions Sorted by Marks Capacity (2M, 5M, 10M, 15M &amp; MCQs)</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot ig-gradient">✓</span>
+          <span>2-Day Free Demo on Sign-In • Pro Plans from ₹199</span>
         </div>
       </div>
 
-      <div class="profile-bio">
-        <div id="profileDisplayName" class="profile-name">ruhs_nursingpro</div>
-        <div id="profileSubText" class="profile-sub">B.Sc. Nursing 1st Year • Notes, Diagrams & Mock Tests</div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:8px;">
+        <button type="button" id="googleLoginBtn" onclick="handleGoogleSignIn()" class="btn-primary ig-gradient">
+          <svg width="20" height="20" style="background:#fff;border-radius:50%;padding:2px;flex-shrink:0;" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <button type="button" onclick="enterSandboxPreview()" class="btn-secondary">
+          <span>👁️ Quick Preview Mode (Test App Now)</span>
+        </button>
+
+        <p id="authErrorMsg" class="hidden" style="font-size:11px;color:#dc2626;text-align:center;margin:2px 0 0 0;"></p>
+        <p style="font-size:11px;color:#9ca3af;text-align:center;margin:4px 0 0 0;">
+          Zero fake profiles. Only verified Google sign-ins appear in NursingGram.
+        </p>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. MAIN AUTHENTICATED APP SHELL                           -->
+    <!-- ========================================================= -->
+    <div id="mainApp" class="hidden">
+
+      <!-- TOP HEADER: Logo (Left) | Notes Search (Centre) | Lang + Plan (Right) -->
+      <header class="top-header">
+        <button type="button" onclick="switchTab('notes')" style="background:transparent;padding:0;font-size:16px;font-weight:800;white-space:nowrap;" class="brand-font ig-text-gradient">
+          NursingGram
+        </button>
+
+        <div class="top-search-wrap">
+          <input id="topNotesSearch" type="text" oninput="handleTopNotesSearch(this.value)" placeholder="Search notes, units..." class="top-search-input" />
+          <button type="button" id="clearTopSearchBtn" onclick="clearTopSearch()" class="hidden" style="position:absolute;right:8px;background:transparent;color:#9ca3af;font-size:12px;">✕</button>
+        </div>
+
+        <button type="button" onclick="toggleLanguage()" class="pill-btn" style="background:#f3f4f6;color:#111827;border:1px solid #e5e7eb;">
+          EN / हिं
+        </button>
+
+        <button type="button" id="subBadgeBtn" onclick="openSubscriptionModal()" class="pill-btn ig-gradient" style="color:#ffffff;">
+          Demo
+        </button>
+      </header>
+
+      <!-- Demo Expiry Banner -->
+      <div id="expiryBanner" class="hidden" style="background:#fef2f2;border-bottom:1px solid #fecaca;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span style="font-size:11px;font-weight:700;color:#b91c1c;">2-Day Free Demo Ended. Upgrade to unlock all notes!</span>
+        <button type="button" onclick="openSubscriptionModal()" class="ig-gradient" style="color:#fff;font-size:10px;font-weight:800;padding:4px 10px;border-radius:9999px;">Plans ₹199+</button>
       </div>
 
-      <div class="profile-btns">
-        <button id="googleSignInBtn" type="button" class="btn-primary btn-sm">Continue with Google</button>
-        <button id="googleSignOutBtn" type="button" class="btn-secondary btn-sm hidden">Sign Out</button>
-        <button id="langToggleBtn" type="button" class="btn-secondary btn-sm">Language: English</button>
-        <button id="closeProfileBtn" type="button" class="btn-secondary btn-sm">Close</button>
-      </div>
-      <div id="authStatusText" class="status-msg"></div>
-    </section>
+      <!-- CONTENT AREA -->
+      <main class="content-area">
 
-    <section class="card" style="padding:10px 14px;">
-      <div id="subjectChips" class="chip-row" style="margin-bottom:0;">
-        <button type="button" class="chip active" data-subject="Anatomy">Anatomy</button>
-        <button type="button" class="chip" data-subject="Physiology">Physiology</button>
-        <button type="button" class="chip" data-subject="Applied Sociology">Applied Sociology</button>
-        <button type="button" class="chip" data-subject="Psychology">Psychology</button>
-      </div>
-    </section>
+        <!-- TAB 1: NOTES -->
+        <section id="tab-notes">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <div>
+              <h2 data-i18n="notesTitle" style="margin:0;font-size:16px;font-weight:800;">RUHS Study Notes</h2>
+              <p data-i18n="notesSubtitle" style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">Curated bilingual notes for B.Sc. Nursing</p>
+            </div>
+            <select id="notesSemSelect" onchange="renderNotes()" class="form-select" style="width:auto;font-weight:700;">
+              <option value="Sem 1">Semester 1</option>
+              <option value="Sem 2">Semester 2</option>
+              <option value="Sem 3">Semester 3</option>
+              <option value="Sem 4">Semester 4</option>
+              <option value="Sem 5">Semester 5</option>
+              <option value="Sem 6">Semester 6</option>
+              <option value="Sem 7">Semester 7</option>
+              <option value="Sem 8">Semester 8</option>
+            </select>
+          </div>
 
-    <section id="tab-notes" class="card">
-      <div class="section-head">
-        <span id="notesHeading" class="section-title">Notes & Diagrams</span>
-        <div style="display:flex; gap:6px;">
-          <button id="toggleDiagramBtn" type="button" class="btn-secondary btn-sm">Diagram Only</button>
-          <button id="copyNoteBtn" type="button" class="btn-secondary btn-sm">Copy</button>
+          <div id="notesSubjectPills" class="h-scroll"></div>
+          <div id="notesListContainer"></div>
+        </section>
+
+        <!-- TAB 2: UNITS -->
+        <section id="tab-units" class="hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div>
+              <h2 data-i18n="unitsTitle" style="margin:0;font-size:16px;font-weight:800;">Unit-Wise Syllabus</h2>
+              <p data-i18n="unitsSubtitle" style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">Track your completed RUHS units</p>
+            </div>
+            <span id="unitProgressBadge" class="ig-gradient-soft" style="padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:800;color:#be185d;">0% Done</span>
+          </div>
+
+          <div style="width:100%;height:7px;background:#f3f4f6;border-radius:9999px;overflow:hidden;margin-bottom:12px;">
+            <div id="unitProgressBar" class="ig-gradient" style="height:100%;width:0%;transition:width 0.3s ease;"></div>
+          </div>
+
+          <div id="unitsSubjectPills" class="h-scroll"></div>
+          <div id="unitsListContainer"></div>
+        </section>
+
+        <!-- TAB 3: BOTTOM USER SEARCH (@username — REAL ACCOUNTS ONLY) -->
+        <section id="tab-search" class="hidden">
+          <div style="margin-bottom:10px;">
+            <h2 data-i18n="findStudentsTitle" style="margin:0;font-size:16px;font-weight:800;">Find Nursing Peers</h2>
+            <p data-i18n="findStudentsSubtitle" style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">Search verified students by @username — 100% real accounts</p>
+          </div>
+
+          <div style="position:relative;margin-bottom:12px;">
+            <input id="userSearchInput" type="text" oninput="handleUserSearch(this.value)" placeholder="Type @username (e.g. ruhs_nursingpro)..." class="form-input" style="padding:11px 14px;border-radius:16px;font-weight:600;" />
+          </div>
+
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="padding:10px 14px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:11px;font-weight:800;color:#6b7280;text-transform:uppercase;">Live Suggestions</span>
+              <span id="realUsersCount" style="font-size:10px;font-weight:800;color:#db2777;">0 Real Students</span>
+            </div>
+            <div id="userSearchResults"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PRACTICE QUESTIONS (UNIT-WISE + MARKS CAPACITY) -->
+        <section id="tab-practice" class="hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <div>
+              <h2 data-i18n="practiceTitle" style="margin:0;font-size:16px;font-weight:800;">Unit Practice Bank</h2>
+              <p data-i18n="practiceSubtitle" style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">Sorted by Unit &amp; Exam Marks Capacity</p>
+            </div>
+            <div id="mcqScorePill" class="hidden ig-gradient-soft" style="padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:800;color:#be185d;">
+              MCQ Score: <span id="mcqScoreVal">0</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:12px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div>
+                <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:4px;">SUBJECT</label>
+                <select id="practiceSubjectSelect" onchange="onPracticeSubjectChange()" class="form-select" style="font-weight:700;"></select>
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:4px;">UNIT NAME</label>
+                <select id="practiceUnitSelect" onchange="renderPracticeQuestions()" class="form-select" style="font-weight:700;"></select>
+              </div>
+            </div>
+
+            <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:6px;">QUESTION FORMAT &amp; MARKS CAPACITY</label>
+            <div class="h-scroll" style="margin-bottom:0;">
+              <button type="button" onclick="setQuestionType('ALL')" data-qtype="ALL" class="qtype-pill ig-gradient" style="color:#fff;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;">All Formats</button>
+              <button type="button" onclick="setQuestionType('VERY_SHORT')" data-qtype="VERY_SHORT" class="qtype-pill" style="background:#f3f4f6;color:#374151;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;">Very Short (2 Marks)</button>
+              <button type="button" onclick="setQuestionType('SHORT')" data-qtype="SHORT" class="qtype-pill" style="background:#f3f4f6;color:#374151;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;">Short (5 Marks)</button>
+              <button type="button" onclick="setQuestionType('LONG')" data-qtype="LONG" class="qtype-pill" style="background:#f3f4f6;color:#374151;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;">Long (10 Marks)</button>
+              <button type="button" onclick="setQuestionType('VERY_LONG')" data-qtype="VERY_LONG" class="qtype-pill" style="background:#f3f4f6;color:#374151;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;">Very Long (15 Marks)</button>
+              <button type="button" onclick="setQuestionType('MCQ')" data-qtype="MCQ" class="qtype-pill" style="background:#f3f4f6;color:#374151;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;">MCQs (1 Mark)</button>
+            </div>
+          </div>
+
+          <div id="practiceQuestionsContainer"></div>
+        </section>
+
+        <!-- TAB 5: AI DOUBT CHAT (COMING SOON) -->
+        <section id="tab-chat" class="hidden">
+          <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:68vh;">
+            <div style="padding:12px 14px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="ig-ring">
+                  <div style="width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#db2777;">AI</div>
+                </div>
+                <div>
+                  <h3 style="margin:0;font-size:13px;font-weight:800;">NursingGram AI Tutor</h3>
+                  <p style="margin:0;font-size:10px;font-weight:700;color:#db2777;">Live AI Generation • Coming Soon</p>
+                </div>
+              </div>
+              <span class="ig-gradient-soft" style="padding:4px 10px;border-radius:9999px;font-size:10px;font-weight:800;color:#be185d;">COMING SOON</span>
+            </div>
+
+            <div id="chatMessagesBox" style="flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:flex-start;gap:8px;">
+                <div class="ig-gradient" style="width:28px;height:28px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">AI</div>
+                <div style="background:#f3f4f6;padding:10px 12px;border-radius:16px;border-top-left-radius:2px;font-size:12px;line-height:1.45;">
+                  Namaste! <b>Live AI Answer Generation is Coming Soon</b> on NursingGram. Meanwhile, tap a quick question below or type a doubt!
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:8px 12px;border-top:1px solid #f3f4f6;display:flex;gap:6px;overflow-x:auto;">
+              <button type="button" onclick="sendQuickChat('RUHS B.Sc. Nursing Passing Marks?')" style="background:#f3f4f6;padding:5px 10px;border-radius:9999px;font-size:11px;font-weight:600;white-space:nowrap;">RUHS Passing Marks?</button>
+              <button type="button" onclick="sendQuickChat('How to write 15 Marks Long Answer?')" style="background:#f3f4f6;padding:5px 10px;border-radius:9999px;font-size:11px;font-weight:600;white-space:nowrap;">15 Marks Answer Format?</button>
+            </div>
+
+            <form onsubmit="handleChatSubmit(event)" style="padding:10px;border-top:1px solid #f3f4f6;display:flex;gap:8px;">
+              <input id="chatInput" type="text" placeholder="Ask a nursing doubt..." class="form-input" style="border-radius:9999px;" />
+              <button type="submit" class="ig-gradient" style="width:38px;height:38px;border-radius:50%;color:#fff;font-weight:800;flex-shrink:0;">➤</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 6: INSTAGRAM-STYLE PROFILE -->
+        <section id="tab-profile" class="hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <h2 id="profileHandleTop" style="margin:0;font-size:17px;font-weight:800;">ruhs_nursingpro</h2>
+              <span id="adminTopTag" class="hidden ig-gradient" style="color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:9999px;">ADMIN</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" id="adminPanelHeaderBtn" onclick="openAdminModal()" class="hidden ig-gradient" style="color:#fff;font-size:11px;font-weight:800;padding:6px 10px;border-radius:10px;">
+                Admin Panel
+              </button>
+              <button type="button" onclick="handleLogout()" style="background:#fef2f2;color:#dc2626;font-size:11px;font-weight:800;padding:6px 10px;border-radius:10px;">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Avatar + Stats Row -->
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:10px;">
+            <div style="position:relative;flex-shrink:0;">
+              <button type="button" onclick="editStatusNote()" id="profileNoteBubble" style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e5e7eb;box-shadow:0 2px 6px rgba(0,0,0,0.08);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:700;white-space:nowrap;max-width:105px;overflow:hidden;text-overflow:ellipsis;z-index:5;">
+                Studying RUHS...
+              </button>
+              <div class="ig-ring">
+                <img id="profileAvatarImg" src="https://placehold.co/120x120/833AB4/FFFFFF?text=NG" alt="Profile" style="width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;" />
+              </div>
+            </div>
+
+            <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;">
+              <div>
+                <p id="statSavedCount" style="margin:0;font-size:16px;font-weight:800;">0</p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">saved</p>
+              </div>
+              <div>
+                <p id="statFollowersCount" style="margin:0;font-size:16px;font-weight:800;">0</p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">followers</p>
+              </div>
+              <div>
+                <p id="statFollowingCount" style="margin:0;font-size:16px;font-weight:800;">0</p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">following</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Name & Bio -->
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <p id="profileDisplayName" style="margin:0;font-size:13px;font-weight:800;">Nursing Student</p>
+              <span id="profileSemBadge" class="ig-gradient-soft" style="padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:800;color:#be185d;">Sem 1</span>
+            </div>
+            <p id="profileBioText" style="margin:3px 0 0 0;font-size:12px;color:#4b5563;">B.Sc. Nursing • RUHS Jaipur</p>
+          </div>
+
+          <!-- Edit & Share Profile Buttons -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+            <button type="button" onclick="openEditProfileModal()" style="background:#f3f4f6;color:#111827;font-size:12px;font-weight:700;padding:8px;border-radius:12px;">Edit profile</button>
+            <button type="button" onclick="shareUserProfile()" style="background:#f3f4f6;color:#111827;font-size:12px;font-weight:700;padding:8px;border-radius:12px;">Share profile</button>
+          </div>
+
+          <!-- Subscription Card -->
+          <div class="ig-gradient-soft" style="border:1px solid #fbcfe8;border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <div>
+              <p style="margin:0;font-size:12px;font-weight:800;">NursingGram Membership</p>
+              <p id="profileSubInfo" style="margin:2px 0 0 0;font-size:11px;color:#4b5563;">2-Day Free Demo Active</p>
+            </div>
+            <button type="button" onclick="openSubscriptionModal()" class="ig-gradient" style="color:#fff;font-size:11px;font-weight:800;padding:7px 12px;border-radius:12px;">Plans</button>
+          </div>
+
+          <!-- Discover People (Real Accounts Only) -->
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:12px;font-weight:800;">Discover people</h3>
+              <button type="button" onclick="switchTab('search')" style="background:transparent;color:#db2777;font-size:11px;font-weight:800;">See all</button>
+            </div>
+            <div id="discoverPeopleCarousel" class="h-scroll"></div>
+          </div>
+
+          <!-- Saved Notes / Completed Units Tabs -->
+          <div style="border-top:1px solid #e5e7eb;display:flex;">
+            <button type="button" onclick="switchProfileSubTab('saved')" id="profTabSaved" style="flex:1;background:transparent;padding:10px;font-size:12px;font-weight:800;border-bottom:2px solid #111827;color:#111827;">Saved Notes</button>
+            <button type="button" onclick="switchProfileSubTab('completed')" id="profTabCompleted" style="flex:1;background:transparent;padding:10px;font-size:12px;font-weight:800;border-bottom:2px solid transparent;color:#9ca3af;">Completed Units</button>
+          </div>
+          <div id="profileGridContent" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;"></div>
+        </section>
+
+      </main>
+
+      <!-- BOTTOM NAVIGATION BAR (6 ICONS) -->
+      <nav class="bottom-nav">
+        <button type="button" onclick="switchTab('notes')" data-tab="notes" class="nav-btn active">
+          <span class="nav-emoji">📖</span>
+          <span>Notes</span>
+        </button>
+        <button type="button" onclick="switchTab('units')" data-tab="units" class="nav-btn">
+          <span class="nav-emoji">📚</span>
+          <span>Units</span>
+        </button>
+        <button type="button" onclick="switchTab('search')" data-tab="search" class="nav-btn">
+          <span class="nav-emoji">🔍</span>
+          <span>Users</span>
+        </button>
+        <button type="button" onclick="switchTab('practice')" data-tab="practice" class="nav-btn">
+          <span class="nav-emoji">📝</span>
+          <span>Practice</span>
+        </button>
+        <button type="button" onclick="switchTab('chat')" data-tab="chat" class="nav-btn">
+          <span class="nav-emoji">💬</span>
+          <span>Chat</span>
+        </button>
+        <button type="button" onclick="switchTab('profile')" data-tab="profile" class="nav-btn">
+          <span class="nav-emoji">👤</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: FULL NOTE READER MODAL                           -->
+    <!-- ========================================================= -->
+    <div id="noteReaderModal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div style="padding:12px 16px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span id="readerSubjectBadge" class="ig-gradient-soft" style="padding:4px 10px;border-radius:9999px;font-size:10px;font-weight:800;color:#be185d;">Subject</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" onclick="toggleLanguage(); reopenCurrentNote();" style="background:#f3f4f6;padding:5px 10px;border-radius:9999px;font-size:11px;font-weight:800;">EN / हिं</button>
+            <button type="button" id="readerSaveBtn" class="ig-gradient" style="color:#fff;padding:5px 12px;border-radius:9999px;font-size:11px;font-weight:800;">Save</button>
+            <button type="button" onclick="closeModal('noteReaderModal')" style="background:#f3f4f6;padding:5px 9px;border-radius:9999px;font-size:12px;font-weight:800;">✕</button>
+          </div>
+        </div>
+        <div style="padding:16px;overflow-y:auto;">
+          <h3 id="readerTitle" style="margin:0 0 10px 0;font-size:16px;font-weight:800;">Note Title</h3>
+          <div id="readerBody" style="font-size:13px;color:#374151;line-height:1.6;"></div>
         </div>
       </div>
-
-      <div id="topicChips" class="chip-row"></div>
-      <div id="notesTextBox" class="notes-box"></div>
-      <div id="diagramTextBox" class="diagram-box"></div>
-    </section>
-
-    <section id="tab-units" class="card hidden">
-      <div class="section-head">
-        <span id="unitsHeading" class="section-title">Syllabus Units</span>
-        <span class="muted">RUHS 1st Sem</span>
-      </div>
-      <div id="unitsListBox"></div>
-    </section>
-
-    <section id="tab-mocktest" class="card hidden">
-      <div class="section-head">
-        <span id="mockHeading" class="section-title">Mock Test</span>
-        <span id="mockScoreText" class="muted" style="font-weight:700;">Score: 0/0</span>
-      </div>
-      <div id="mockListBox"></div>
-      <div style="display:flex; gap:8px;">
-        <button id="submitMockBtn" type="button" class="btn-primary btn-sm">Check Score</button>
-        <button id="resetMockBtn" type="button" class="btn-secondary btn-sm">Reset</button>
-      </div>
-      <div id="mockMsg" class="status-msg"></div>
-    </section>
-
-    <section id="tab-chat" class="card hidden">
-      <div class="section-head">
-        <span id="chatHeading" class="section-title">Study Chat</span>
-        <button id="chatLangBtn" type="button" class="btn-secondary btn-sm">EN / HI</button>
-      </div>
-      <div id="chatLog" class="chat-log"></div>
-      <form id="chatForm" class="chat-form">
-        <input id="chatInput" type="text" class="chat-input" placeholder="Ask about notes, units, or mock test..." />
-        <button type="submit" class="btn-primary btn-sm">Send</button>
-      </form>
-      <div class="status-msg">Live AI Search: Coming Soon • Instant Notes & Study Helper Active</div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Dynamic Dashboard">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-item active" data-tab="tab-notes">
-        <span>Notes</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="tab-units">
-        <span>Units</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="tab-mocktest">
-        <span>Mock Test</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="tab-chat">
-        <span>Chat</span>
-      </button>
     </div>
-  </nav>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <!-- ========================================================= -->
+    <!-- MODAL 2: SUBSCRIPTION MODAL (2d Demo + ₹199 / 299 / 499)  -->
+    <!-- ========================================================= -->
+    <div id="subscriptionModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" style="padding:18px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div>
+            <h3 class="brand-font ig-text-gradient" style="margin:0;font-size:17px;font-weight:800;">NursingGram Pro Plans</h3>
+            <p style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">2-Day Free Demo included for every new student</p>
+          </div>
+          <button type="button" onclick="closeModal('subscriptionModal')" style="background:#f3f4f6;padding:6px 10px;border-radius:9999px;font-weight:800;">✕</button>
+        </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAUKVpqMr06oC9ycyrm6E7jo11OxS3AUoQ",
-      authDomain: "ruhs-nursing-pro.firebaseapp.com",
-      projectId: "ruhs-nursing-pro",
-      storageBucket: "ruhs-nursing-pro.firebasestorage.app",
-      messagingSenderId: "150986799070",
-      appId: "1:150986799070:web:98e6a38916f41517c18f4"
-    };
+        <div id="subCurrentStatusBox" class="ig-gradient-soft" style="padding:10px 12px;border-radius:14px;border:1px solid #fbcfe8;font-size:12px;margin-bottom:12px;">
+          Checking plan status...
+        </div>
 
-    const DAILY_CREDIT_LIMIT = 10;
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+          <button type="button" id="plan-199" onclick="selectPlan('1 Month', 199, 30)" class="plan-card" style="background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:12px 6px;text-align:center;">
+            <p style="margin:0;font-size:10px;font-weight:800;color:#6b7280;">STARTER</p>
+            <p style="margin:4px 0;font-size:18px;font-weight:800;">₹199</p>
+            <p style="margin:0;font-size:11px;font-weight:700;color:#db2777;">1 Month</p>
+          </button>
 
-    const DATA = {
-      "Anatomy": {
-        notes: [
-          {
-            id: "cell",
-            label: "Cell",
-            en: "Cell: Structural & functional unit of life.
-• Plasma membrane: Selective entry/exit.
-• Mitochondria: ATP energy powerhouse.
-• Nucleus: DNA & cellular control.
-• Ribosomes & Rough ER: Protein synthesis.",
-            hi: "Cell (कोशिका): शरीर की संरचनात्मक और क्रियात्मक इकाई है।
-• Plasma membrane: पदार्थों का आवागमन नियंत्रित करती है।
-• Mitochondria: ATP ऊर्जा बनाती है।
-• Nucleus: DNA और नियंत्रण केंद्र।
-• Ribosomes & Rough ER: प्रोटीन निर्माण।",
-            diagram: `  [Plasma Membrane]
-     |-- Mitochondria ---> ATP
-     |-- Nucleus (DNA) ---> mRNA ---> [Rough ER] ---> Protein`
-          },
-          {
-            id: "heart",
-            label: "Heart",
-            en: "Heart: 4 chambers & 4 valves.
-• Right Atrium -> Tricuspid -> Right Ventricle -> Lungs.
-• Lungs -> Left Atrium -> Mitral -> Left Ventricle -> Aorta.",
-            hi: "Heart (हृदय): 4 कक्ष और 4 वाल्व होते हैं।
-• Right Atrium -> Tricuspid -> Right Ventricle -> फेफड़े।
-• फेफड़े -> Left Atrium -> Mitral -> Left Ventricle -> महाधमनी (Aorta)।",
-            diagram: `  [RA] --(Tricuspid)--> [RV] --(Pulmonary)--> [Lungs]
-   ^                                                  |
-   +---(Mitral)-- [LA] <--(Pulm. Veins)--------------+
-                   |
-               [LV] --(Aortic)--> [Body]`
-          }
-        ],
-        units: [
-          { unit: "Unit 1", title: "Introduction to Anatomical Terms & Cell", topics: "Body planes, cavities, cell organelles, tissues" },
-          { unit: "Unit 2", title: "Cardiovascular & Respiratory System", topics: "Heart, blood vessels, lungs, pleura" },
-          { unit: "Unit 3", title: "Musculoskeletal & Nervous System", topics: "Bones, joints, brain, spinal cord" }
-        ],
-        mcqs: [
-          { q: "Valve between left atrium and left ventricle?", opts: ["Tricuspid", "Mitral (Bicuspid)", "Aortic", "Pulmonary"], ans: 1 },
-          { q: "Powerhouse of the cell is?", opts: ["Golgi", "Lysosome", "Mitochondria", "Ribosome"], ans: 2 }
-        ]
-      },
-      "Physiology": {
-        notes: [
-          {
-            id: "cardiac-cycle",
-            label: "Cardiac Cycle",
-            en: "Cardiac Cycle (0.8s at 75 bpm):
-• Atrial systole: 0.1s
-• Ventricular systole: 0.3s ('LUB')
-• Joint diastole: 0.4s ('DUB')
-• SA Node is the natural pacemaker.",
-            hi: "Cardiac Cycle (75 bpm पर 0.8 सेकंड):
-• Atrial systole: 0.1s
-• Ventricular systole: 0.3s ('LUB' ध्वनि)
-• Joint diastole: 0.4s ('DUB' ध्वनि)
-• SA Node प्राकृतिक पेसमेकर है।",
-            diagram: `  [SA Node] -> [AV Node] -> [Bundle of His] -> [Purkinje Fibers]
-  0.8s Cycle = Atrial Systole (0.1s) + Ventricular (0.3s) + Diastole (0.4s)`
-          },
-          {
-            id: "homeostasis",
-            label: "Homeostasis",
-            en: "Homeostasis: Maintaining internal stability.
-• Negative feedback opposes change (temp ~37°C, blood sugar).
-• Positive feedback amplifies change (labor contractions).",
-            hi: "Homeostasis: आंतरिक संतुलन बनाए रखना।
-• Negative feedback बदलाव को रोकता है (तापमान 37°C, शुगर)।
-• Positive feedback बदलाव बढ़ाता है (प्रसव संकुचन)।",
-            diagram: `  [Stimulus] -> [Receptor] -> [Control Center] -> [Effector] -> [Balance]`
-          }
-        ],
-        units: [
-          { unit: "Unit 1", title: "Cell Physiology & Homeostasis", topics: "Transport across membrane, feedback loops" },
-          { unit: "Unit 2", title: "Blood & Cardiovascular Physiology", topics: "RBC, WBC, platelets, cardiac output, BP" },
-          { unit: "Unit 3", title: "Respiration, Renal & Neuro Physiology", topics: "Lung volumes, nephron, synapse, reflexes" }
-        ],
-        mcqs: [
-          { q: "Normal cardiac cycle duration at 75/min is?", opts: ["0.5s", "0.8s", "1.0s", "1.2s"], ans: 1 },
-          { q: "Natural pacemaker of heart?", opts: ["AV Node", "SA Node", "Bundle of His", "Chordae"], ans: 1 }
-        ]
-      },
-      "Applied Sociology": {
-        notes: [
-          {
-            id: "socialization",
-            label: "Socialization",
-            en: "Socialization: Learning norms, values & roles.
-• Primary: Family
-• Secondary: School, college, peers
-• Anticipatory: Preparing for future nursing role",
-            hi: "Socialization (समाजीकरण): समाज के नियम, मूल्य और भूमिकाएँ सीखना।
-• Primary: परिवार
-• Secondary: स्कूल, कॉलेज, साथी
-• Anticipatory: भविष्य की नर्सिंग भूमिका की तैयारी",
-            diagram: `  [Individual] ---> Family (Primary)
-               ---> School/College (Secondary)
-               ---> Future Nursing Role (Anticipatory)`
-          },
-          {
-            id: "family",
-            label: "Family",
-            en: "Family: Core social unit affecting health.
-• Nuclear vs Joint family.
-• Supports nutrition, hygiene, recovery & emotional care.",
-            hi: "Family (परिवार): स्वास्थ्य को प्रभावित करने वाली मुख्य इकाई।
-• Nuclear और Joint परिवार।
-• पोषण, स्वच्छता और मानसिक सहारे में भूमिका।",
-            diagram: `  [Family] ---> Nutrition & Hygiene
-           ---> Emotional & Recovery Support`
-          }
-        ],
-        units: [
-          { unit: "Unit 1", title: "Introduction to Sociology & Society", topics: "Culture, society, community, social groups" },
-          { unit: "Unit 2", title: "Socialization, Family & Marriage", topics: "Types of socialization, family functions, kinship" },
-          { unit: "Unit 3", title: "Social Stratification & Health", topics: "Caste, class, social change, medical sociology" }
-        ],
-        mcqs: [
-          { q: "Most important primary agency of socialization?", opts: ["Media", "Family", "Club", "Office"], ans: 1 },
-          { q: "Preparing for future nursing ethics is?", opts: ["Resocialization", "Anticipatory", "Isolation", "Deviance"], ans: 1 }
-        ]
-      },
-      "Psychology": {
-        notes: [
-          {
-            id: "maslow",
-            label: "Maslow Needs",
-            en: "Maslow's Hierarchy (Bottom to Top):
-1. Physiological (Air, water, food — Top priority)
-2. Safety & Security
-3. Love & Belonging
-4. Esteem
-5. Self-Actualization",
-            hi: "Maslow आवश्यकता पदानुक्रम (नीचे से ऊपर):
-1. Physiological (हवा, पानी, भोजन — सर्वोच्च प्राथमिकता)
-2. Safety (सुरक्षा)
-3. Love & Belonging (अपनापन)
-4. Esteem (सम्मान)
-5. Self-Actualization (आत्म-सिद्धि)",
-            diagram: `      /\        5. Self-Actualization
-     /  \       4. Esteem
-    /----\      3. Love & Belonging
-   /      \     2. Safety
-  /--------\    1. Physiological (1st Priority)`
-          },
-          {
-            id: "defense",
-            label: "Defense Mech.",
-            en: "Ego Defense Mechanisms (Unconscious):
-• Denial: Refusing reality.
-• Repression: Forgetting painful thoughts.
-• Sublimation: Channeling energy positively.",
-            hi: "रक्षा युक्तियाँ (अचेतन):
-• Denial: वास्तविकता को नकारना।
-• Repression: कष्टदायक बातें दबाना।
-• Sublimation: ऊर्जा को सकारात्मक दिशा देना।",
-            diagram: `  [Stress/Anxiety] ---> Denial | Repression | Sublimation`
-          }
-        ],
-        units: [
-          { unit: "Unit 1", title: "Introduction to Psychology in Nursing", topics: "Scope, branches, behavior, observation" },
-          { unit: "Unit 2", title: "Learning, Memory, Motivation & Emotion", topics: "Conditioning, forgetting, Maslow, stress" },
-          { unit: "Unit 3", title: "Personality, Defense & Mental Health", topics: "Freud, defense mechanisms, adjustment" }
-        ],
-        mcqs: [
-          { q: "Top nursing priority in Maslow's hierarchy?", opts: ["Esteem", "Physiological", "Love", "Self-actualization"], ans: 1 },
-          { q: "Denying a serious diagnosis is?", opts: ["Denial", "Projection", "Humor", "Regression"], ans: 0 }
-        ]
+          <button type="button" id="plan-299" onclick="selectPlan('3 Months', 299, 90)" class="plan-card" style="background:#fdf2f8;border:2px solid #ec4899;border-radius:16px;padding:12px 6px;text-align:center;">
+            <p style="margin:0;font-size:10px;font-weight:800;color:#db2777;">POPULAR</p>
+            <p style="margin:4px 0;font-size:18px;font-weight:800;">₹299</p>
+            <p style="margin:0;font-size:11px;font-weight:700;color:#db2777;">3 Months</p>
+          </button>
+
+          <button type="button" id="plan-499" onclick="selectPlan('5 Months', 499, 150)" class="plan-card" style="background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:12px 6px;text-align:center;">
+            <p style="margin:0;font-size:10px;font-weight:800;color:#6b7280;">EXAM PRO</p>
+            <p style="margin:4px 0;font-size:18px;font-weight:800;">₹499</p>
+            <p style="margin:0;font-size:11px;font-weight:700;color:#db2777;">5 Months</p>
+          </button>
+        </div>
+
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:16px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+            <span style="font-weight:700;">Selected Plan:</span>
+            <span id="selectedPlanLabel" style="font-weight:800;color:#db2777;">3 Months (₹299)</span>
+          </div>
+          <p style="margin:0 0 8px 0;font-size:11px;color:#4b5563;">
+            Pay via UPI to <b>nursinggram@upi</b> and enter your 12-digit UPI UTR / Transaction ID below:
+          </p>
+          <input id="utrInput" type="text" placeholder="Enter 12-digit UPI UTR / Transaction ID" class="form-input" style="margin-bottom:8px;background:#fff;" />
+          <button type="button" onclick="submitSubscriptionRequest()" class="btn-primary ig-gradient" style="padding:10px;">Submit Payment for Activation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: EDIT PROFILE MODAL                               -->
+    <!-- ========================================================= -->
+    <div id="editProfileModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" style="padding:18px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:16px;font-weight:800;">Edit NursingGram Profile</h3>
+          <button type="button" onclick="closeModal('editProfileModal')" style="background:#f3f4f6;padding:6px 10px;border-radius:9999px;font-weight:800;">✕</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:4px;">UNIQUE @USERNAME</label>
+            <input id="editUsernameInput" type="text" placeholder="ruhs_nursingpro" class="form-input" />
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:4px;">FULL NAME</label>
+            <input id="editNameInput" type="text" placeholder="Your Name" class="form-input" />
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:4px;">SEMESTER</label>
+            <select id="editSemInput" class="form-select">
+              <option value="Sem 1">Semester 1</option>
+              <option value="Sem 2">Semester 2</option>
+              <option value="Sem 3">Semester 3</option>
+              <option value="Sem 4">Semester 4</option>
+              <option value="Sem 5">Semester 5</option>
+              <option value="Sem 6">Semester 6</option>
+              <option value="Sem 7">Semester 7</option>
+              <option value="Sem 8">Semester 8</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:10px;font-weight:800;color:#6b7280;margin-bottom:4px;">BIO</label>
+            <input id="editBioInput" type="text" placeholder="B.Sc. Nursing • RUHS Jaipur" class="form-input" />
+          </div>
+          <button type="button" onclick="saveProfileEdits()" class="btn-primary ig-gradient" style="padding:11px;margin-top:4px;">Save Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: ADMIN PANEL (SILENTLY AUTHORIZED)                -->
+    <!-- ========================================================= -->
+    <div id="adminModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" style="padding:18px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <h3 class="brand-font ig-text-gradient" style="margin:0;font-size:16px;font-weight:800;">NursingGram Admin Control</h3>
+            <p style="margin:2px 0 0 0;font-size:11px;color:#6b7280;">Approve subscriptions &amp; publish bilingual notes</p>
+          </div>
+          <button type="button" onclick="closeModal('adminModal')" style="background:#f3f4f6;padding:6px 10px;border-radius:9999px;font-weight:800;">✕</button>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:11px;font-weight:800;">Pending Subscription Requests</span>
+            <button type="button" onclick="loadAdminRequests()" style="background:transparent;color:#db2777;font-size:11px;font-weight:800;">Refresh</button>
+          </div>
+          <div id="adminRequestsList"></div>
+        </div>
+
+        <div class="card" style="padding:12px;margin-bottom:0;">
+          <p style="margin:0 0 8px 0;font-size:11px;font-weight:800;">Publish Unit Note + Auto-Translate to Hindi</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <select id="adminNoteSem" class="form-select">
+                <option value="Sem 1">Sem 1</option>
+                <option value="Sem 2">Sem 2</option>
+                <option value="Sem 3">Sem 3</option>
+                <option value="Sem 4">Sem 4</option>
+              </select>
+              <select id="adminNoteSubject" onchange="populateAdminUnitDropdown()" class="form-select">
+                <option value="Applied Anatomy">Applied Anatomy</option>
+                <option value="Applied Physiology">Applied Physiology</option>
+                <option value="Applied Sociology">Applied Sociology</option>
+                <option value="Applied Psychology">Applied Psychology</option>
+              </select>
+            </div>
+            <select id="adminNoteUnit" class="form-select"></select>
+            <input id="adminNoteTitleEn" type="text" placeholder="English Title (e.g. Structure of Heart)" class="form-input" />
+            <textarea id="adminNoteContentEn" rows="4" placeholder="Paste English notes here..." class="form-textarea"></textarea>
+
+            <button type="button" id="autoTranslateBtn" onclick="autoTranslateAdminNote()" class="ig-gradient-soft" style="border:1px solid #f9a8d4;color:#be185d;padding:9px;border-radius:12px;font-size:12px;font-weight:800;">
+              ✨ Auto-Translate English → Hindi
+            </button>
+
+            <input id="adminNoteTitleHi" type="text" placeholder="हिन्दी शीर्षक (Auto-generated or edit)" class="form-input" />
+            <textarea id="adminNoteContentHi" rows="3" placeholder="हिन्दी नोट्स (Auto-generated or edit)..." class="form-textarea"></textarea>
+
+            <button type="button" onclick="adminPublishNote()" class="btn-primary ig-gradient" style="padding:11px;">Publish Bilingual Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SYNCHRONOUS JAVASCRIPT ENGINE                             -->
+  <!-- ========================================================= -->
+  <script>
+    var auth = null;
+    var db = null;
+    var googleProvider = null;
+
+    try {
+      if (typeof firebase !== "undefined") {
+        var firebaseConfig = {
+          apiKey: "AIzaSyAUKVpqMrO6oC9ycyrm6E7joI1OxS3AUoQ",
+          authDomain: "ruhs-nursing-pro.firebaseapp.com",
+          projectId: "ruhs-nursing-pro",
+          storageBucket: "ruhs-nursing-pro.firebasestorage.app",
+          messagingSenderId: "667441596994",
+          appId: "1:150986799070:web:98e6a38916f41517c18f4f"
+        };
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        auth = firebase.auth();
+        db = firebase.firestore();
+        googleProvider = new firebase.auth.GoogleAuthProvider();
       }
+    } catch (e) {
+      console.warn("Firebase initialized in standalone mode:", e);
+    }
+
+    // Silent obfuscated admin verification (never displayed anywhere in UI)
+    var ADMIN_HASH = "YWRpdHlhdGVuemluQGdtYWlsLmNvbQ==";
+    function checkIsAdmin(email) {
+      if (!email) return false;
+      try {
+        return btoa(email.toLowerCase().trim()) === ADMIN_HASH;
+      } catch (e) {
+        return false;
+      }
+    }
+    var TWO_DAYS_MS = 48 * 60 * 60 * 1000;
+
+    window.appState = {
+      lang: "en",
+      currentUser: null,
+      userProfile: null,
+      isSandbox: false,
+      activeTab: "notes",
+      selectedSubject: "All",
+      selectedUnitSubject: "Applied Anatomy",
+      selectedQType: "ALL",
+      mcqScore: 0,
+      answeredMcqs: {},
+      savedNoteIds: [],
+      completedUnits: [],
+      realUsers: [],
+      cloudNotes: [],
+      translationCache: {},
+      selectedPlan: { name: "3 Months", price: 299, days: 90 },
+      currentOpenNote: null
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
+    var STARTER_NOTES = [
+      {
+        id: "anat-u1-intro",
+        sem: "Sem 1",
+        subject: "Applied Anatomy",
+        unit: "Unit 1: Introduction to Anatomical Terms & Organization of Human Body",
+        titleEn: "Anatomical Position, Planes, Tissues & Body Cavities",
+        titleHi: "शारीरिक स्थिति (Anatomical Position), तल, ऊतक और शरीर गुहाएं",
+        summaryEn: "Standard anatomical reference position, sagittal/coronal/transverse planes, primary tissues, and dorsal vs ventral cavities.",
+        summaryHi: "मानक शारीरिक संदर्भ स्थिति, सैजिटल/कोरोनल/ट्रांसवर्स तल, प्रमुख ऊतक और शरीर गुहाएं।",
+        contentEn: "1. Anatomical Position:\n• Body standing upright, facing forward.\n• Arms at sides with palms facing anteriorly (forward).\n• Feet slightly apart and toes pointing forward.\n\n2. Body Planes:\n• Sagittal Plane: Divides body into right and left parts (Midsagittal = equal halves).\n• Coronal (Frontal) Plane: Divides body into anterior (front) and posterior (back) parts.\n• Transverse (Horizontal) Plane: Divides body into superior (upper) and inferior (lower) parts.\n\n3. Primary Tissues:\n• Epithelial Tissue, Connective Tissue, Muscular Tissue, Nervous Tissue.\n\n4. Body Cavities:\n• Dorsal Cavity: Cranial cavity + Vertebral canal.\n• Ventral Cavity: Thoracic cavity + Abdominopelvic cavity.",
+        contentHi: "1. शारीरिक स्थिति (Anatomical Position):\n• शरीर सीधा खड़ा हो और चेहरा सामने की ओर हो।\n• हाथ बगल में हों और हथेलियां आगे (Anterior) की ओर मुड़ी हों।\n\n2. शरीर के तल (Body Planes):\n• सैजिटल तल (Sagittal Plane): शरीर को दाएं और बाएं भागों में बांटता है।\n• कोरोनल तल (Coronal Plane): शरीर को आगे और पीछे भागों में बांटता है।\n• ट्रांसवर्स तल (Transverse Plane): शरीर को ऊपरी और निचले भागों में बांटता है।"
+      },
+      {
+        id: "anat-u2-resp",
+        sem: "Sem 1",
+        subject: "Applied Anatomy",
+        unit: "Unit 2: Respiratory System",
+        titleEn: "Gross Anatomy of Lungs, Tracheobronchial Tree & Pleura",
+        titleHi: "फेफड़ों (Lungs), ट्रेकियोब्रोंकियल ट्री और प्लूरा की शारीरिक रचना",
+        summaryEn: "Right vs Left lung differences, bronchopulmonary segments, hilum structures, and pleural layers.",
+        summaryHi: "दाएं और बाएं फेफड़े में अंतर, ब्रोंकोपल्मोनरी सेगमेंट, हाइलम संरचनाएं और प्लूरा की परतें।",
+        contentEn: "1. Conducting vs Respiratory Zone:\n• Conducting Zone: Nose, pharynx, larynx, trachea, bronchi, bronchioles.\n• Respiratory Zone: Respiratory bronchioles, alveolar ducts, alveoli (gas exchange).\n\n2. Right vs Left Lung:\n• Right Lung: 3 lobes (Superior, Middle, Inferior), 2 fissures.\n• Left Lung: 2 lobes (Superior, Inferior), 1 oblique fissure, Cardiac Notch.",
+        contentHi: "1. श्वसन तंत्र के भाग:\n• चालन क्षेत्र (Conducting Zone): नाक, ग्रसनी, स्वरयंत्र, श्वासनली और ब्रोंकाई।\n• श्वसन क्षेत्र (Respiratory Zone): एल्वियोली (Alveoli) जहां गैसों का आदान-प्रदान होता है।\n\n2. दायां बनाम बायां फेफड़ा:\n• दायां फेफड़ा: 3 लोब और 2 विदर (Fissures)।\n• बायां फेफड़ा: 2 लोब और कार्डियक नॉच (Cardiac Notch)।"
+      },
+      {
+        id: "phys-u1-cell",
+        sem: "Sem 1",
+        subject: "Applied Physiology",
+        unit: "Unit 1: General Physiology & Cell Homeostasis",
+        titleEn: "Cell Organelles, Membrane Transport & Homeostasis",
+        titleHi: "कोशिकांग, झिल्ली परिवहन और होमियोस्टेसिस (Homeostasis)",
+        summaryEn: "Active vs passive membrane transport, sodium-potassium pump, and negative feedback mechanisms.",
+        summaryHi: "सक्रिय बनाम निष्क्रिय झिल्ली परिवहन, सोडियम-पोटेशियम पंप और नेगेटिव फीडबैक तंत्र।",
+        contentEn: "1. Homeostasis:\n• Maintenance of a stable internal environment via Negative Feedback Mechanisms.\n\n2. Membrane Transport:\n• Passive Transport (No ATP): Simple diffusion, Facilitated diffusion, Osmosis.\n• Active Transport (ATP required): Na+/K+ ATPase pump (3 Na+ out, 2 K+ in).",
+        contentHi: "1. होमियोस्टेसिस:\n• नेगेटिव फीडबैक तंत्र द्वारा शरीर के आंतरिक वातावरण को स्थिर बनाए रखना।\n\n2. झिल्ली परिवहन:\n• निष्क्रिय परिवहन: सरल विसरण, परासरण।\n• सक्रिय परिवहन: सोडियम-पोटेशियम पंप (3 Na+ बाहर, 2 K+ अंदर)।"
+      },
+      {
+        id: "socio-u1-intro",
+        sem: "Sem 1",
+        subject: "Applied Sociology",
+        unit: "Unit 1: Introduction to Sociology & Importance in Nursing",
+        titleEn: "Nature, Scope & Importance of Sociology in Nursing",
+        titleHi: "नर्सिंग में समाजशास्त्र (Sociology) की प्रकृति, क्षेत्र और महत्व",
+        summaryEn: "Understanding patient family background, cultural beliefs, and social determinants of health.",
+        summaryHi: "रोगी की पारिवारिक पृष्ठभूमि, सांस्कृतिक मान्यताओं और स्वास्थ्य के सामाजिक निर्धारकों को समझना।",
+        contentEn: "1. Definition:\n• Sociology is the scientific study of human society and social relationships (Auguste Comte).\n\n2. Importance in Nursing:\n• Helps understand cultural beliefs affecting illness and improves nurse-patient communication.",
+        contentHi: "1. परिभाषा:\n• समाजशास्त्र मानव समाज और सामाजिक संबंधों का वैज्ञानिक अध्ययन है।\n\n2. नर्सिंग में महत्व:\n• सांस्कृतिक मान्यताओं को समझने और नर्स-रोगी संवाद को बेहतर बनाने में मदद करता है।"
+      },
+      {
+        id: "psych-u1-intro",
+        sem: "Sem 1",
+        subject: "Applied Psychology",
+        unit: "Unit 1: Introduction to Psychology",
+        titleEn: "Schools of Psychology & Relevance to Nursing Care",
+        titleHi: "मनोविज्ञान (Psychology) की शाखाएं और नर्सिंग देखभाल में उपयोगिता",
+        summaryEn: "Behavioral, cognitive, and humanistic approaches to understanding patient anxiety and coping.",
+        summaryHi: "रोगी की चिंता और मानसिक स्थिति को समझने के लिए व्यवहारिक और संज्ञानात्मक दृष्टिकोण।",
+        contentEn: "1. Definition:\n• Psychology is the scientific study of human behavior and mental processes.\n\n2. Relevance in Nursing:\n• Helps assess patient stress, hospital anxiety, and supports emotional healing.",
+        contentHi: "1. परिभाषा:\n• मनोविज्ञान मानव व्यवहार और मानसिक प्रक्रियाओं का वैज्ञानिक अध्ययन है।\n\n2. नर्सिंग में उपयोगिता:\n• रोगी के तनाव और अस्पताल की चिंता का आकलन करने में मदद करता है।"
+      }
+    ];
 
-    let lang = "en";
-    let currentSubject = "Anatomy";
-    let currentNoteObj = DATA["Anatomy"].notes[0];
-    let diagramOnly = false;
-    let selectedMcq = {};
-    let mcqChecked = false;
-
-    const notesSearchInput = document.getElementById("notesSearchInput");
-    const topProfileBtn = document.getElementById("topProfileBtn");
-    const topAvatar = document.getElementById("topAvatar");
-    const topProfileLabel = document.getElementById("topProfileLabel");
-
-    const profileCard = document.getElementById("profileCard");
-    const profileBigAvatar = document.getElementById("profileBigAvatar");
-    const profileDisplayName = document.getElementById("profileDisplayName");
-    const profileSubText = document.getElementById("profileSubText");
-    const statCredits = document.getElementById("statCredits");
-    const googleSignInBtn = document.getElementById("googleSignInBtn");
-    const googleSignOutBtn = document.getElementById("googleSignOutBtn");
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    const closeProfileBtn = document.getElementById("closeProfileBtn");
-    const authStatusText = document.getElementById("authStatusText");
-
-    const subjectChips = document.querySelectorAll("#subjectChips .chip");
-    const topicChips = document.getElementById("topicChips");
-    const notesTextBox = document.getElementById("notesTextBox");
-    const diagramTextBox = document.getElementById("diagramTextBox");
-    const toggleDiagramBtn = document.getElementById("toggleDiagramBtn");
-    const copyNoteBtn = document.getElementById("copyNoteBtn");
-
-    const unitsListBox = document.getElementById("unitsListBox");
-    const mockListBox = document.getElementById("mockListBox");
-    const mockScoreText = document.getElementById("mockScoreText");
-    const submitMockBtn = document.getElementById("submitMockBtn");
-    const resetMockBtn = document.getElementById("resetMockBtn");
-    const mockMsg = document.getElementById("mockMsg");
-
-    const chatLangBtn = document.getElementById("chatLangBtn");
-    const chatLog = document.getElementById("chatLog");
-    const chatForm = document.getElementById("chatForm");
-    const chatInput = document.getElementById("chatInput");
-
-    const navItems = document.querySelectorAll(".nav-item");
-    const tabPanels = {
-      "tab-notes": document.getElementById("tab-notes"),
-      "tab-units": document.getElementById("tab-units"),
-      "tab-mocktest": document.getElementById("tab-mocktest"),
-      "tab-chat": document.getElementById("tab-chat")
+    var SYLLABUS_UNITS = {
+      "Applied Anatomy": [
+        "Unit 1: Introduction to Anatomical Terms & Organization of Human Body",
+        "Unit 2: Respiratory System",
+        "Unit 3: Digestive System",
+        "Unit 4: Circulatory & Lymphatic System",
+        "Unit 5: Endocrine System",
+        "Unit 6: Sensory Organs",
+        "Unit 7: Musculoskeletal System",
+        "Unit 8: Renal / Excretory System",
+        "Unit 9: Reproductive System",
+        "Unit 10: Nervous System"
+      ],
+      "Applied Physiology": [
+        "Unit 1: General Physiology & Cell Homeostasis",
+        "Unit 2: Respiratory Physiology",
+        "Unit 3: Digestive Physiology",
+        "Unit 4: Cardiovascular Physiology & Blood",
+        "Unit 5: Endocrine Physiology",
+        "Unit 6: Physiology of Special Senses",
+        "Unit 7: Muscle & Nerve Physiology",
+        "Unit 8: Renal Physiology & Fluid Balance",
+        "Unit 9: Reproductive Physiology",
+        "Unit 10: Neurophysiology",
+        "Unit 11: Hematology & Immunity"
+      ],
+      "Applied Sociology": [
+        "Unit 1: Introduction to Sociology & Importance in Nursing",
+        "Unit 2: Individual and Society",
+        "Unit 3: Culture & Health",
+        "Unit 4: Social Groups and Processes",
+        "Unit 5: Population & Demography",
+        "Unit 6: Family and Marriage",
+        "Unit 7: Social Stratification & Social Problems"
+      ],
+      "Applied Psychology": [
+        "Unit 1: Introduction to Psychology",
+        "Unit 2: Biology of Behavior",
+        "Unit 3: Mental Health & Mental Hygiene",
+        "Unit 4: Developmental Psychology",
+        "Unit 5: Personality",
+        "Unit 6: Cognitive Processes",
+        "Unit 7: Motivation and Emotional Processes",
+        "Unit 8: Psychological Assessment & Tests",
+        "Unit 9: Application of Soft Skills in Nursing"
+      ]
     };
 
-    function appendChat(sender, text) {
-      const div = document.createElement("div");
-      div.className = `msg ${sender}`;
-      div.textContent = text;
-      chatLog.appendChild(div);
-      chatLog.scrollTop = chatLog.scrollHeight;
-    }
+    var PRACTICE_BANK = [
+      {
+        id: "q1",
+        subject: "Applied Anatomy",
+        unit: "Unit 1: Introduction to Anatomical Terms & Organization of Human Body",
+        type: "VERY_SHORT",
+        marks: 2,
+        questionEn: "Define Anatomical Position and name any two body planes.",
+        questionHi: "एनाटॉमिकल पोजीशन को परिभाषित करें और किन्हीं दो बॉडी प्लेन के नाम लिखें।",
+        answer: "Anatomical position is standing upright facing forward, arms at sides with palms facing anteriorly, and feet slightly apart. Two planes: Sagittal plane and Coronal plane."
+      },
+      {
+        id: "q2",
+        subject: "Applied Anatomy",
+        unit: "Unit 1: Introduction to Anatomical Terms & Organization of Human Body",
+        type: "SHORT",
+        marks: 5,
+        questionEn: "Describe the subdivisions of the Dorsal and Ventral body cavities with organs contained in each.",
+        questionHi: "डोर्सल और वेंट्रल शरीर गुहाओं के उपविभागों और उनमें स्थित अंगों का वर्णन करें।",
+        answer: "1. Dorsal Cavity: Cranial cavity (brain) & Vertebral canal (spinal cord).\n2. Ventral Cavity: Thoracic cavity (heart, lungs) & Abdominopelvic cavity (stomach, liver, intestines, bladder)."
+      },
+      {
+        id: "q3",
+        subject: "Applied Anatomy",
+        unit: "Unit 1: Introduction to Anatomical Terms & Organization of Human Body",
+        type: "LONG",
+        marks: 10,
+        questionEn: "Classify epithelial tissue in detail with structure, location, and functions of each type.",
+        questionHi: "उपकला ऊतक (Epithelial Tissue) का विस्तार से वर्गीकरण करें।",
+        answer: "1. Simple Epithelium: Simple Squamous (alveoli), Simple Cuboidal (kidney tubules), Simple Columnar (GI tract), Pseudostratified (trachea).\n2. Stratified Epithelium: Stratified Squamous (skin), Transitional (urinary bladder)."
+      },
+      {
+        id: "q4",
+        subject: "Applied Anatomy",
+        unit: "Unit 2: Respiratory System",
+        type: "VERY_LONG",
+        marks: 15,
+        questionEn: "Describe the gross anatomy of the Lungs and Tracheobronchial tree. Add a note on Pleura.",
+        questionHi: "फेफड़ों (Lungs) और ट्रेकियोब्रोंकियल ट्री की स्थूल शारीरिक रचना का वर्णन करें।",
+        answer: "1. Location & External Features of Right Lung (3 lobes, 2 fissures) vs Left Lung (2 lobes, cardiac notch).\n2. Root/Hilum structures.\n3. Tracheobronchial Tree & Alveoli.\n4. Pleura (Visceral & Parietal layers)."
+      },
+      {
+        id: "q5",
+        subject: "Applied Anatomy",
+        unit: "Unit 1: Introduction to Anatomical Terms & Organization of Human Body",
+        type: "MCQ",
+        marks: 1,
+        questionEn: "Which anatomical plane divides the body into equal right and left halves?",
+        questionHi: "कौन सा शारीरिक तल शरीर को बराबर दाएं और बाएं हिस्सों में विभाजित करता है?",
+        options: ["Coronal Plane", "Transverse Plane", "Midsagittal Plane", "Oblique Plane"],
+        correctIndex: 2,
+        explanation: "The Midsagittal plane divides the body into equal right and left halves."
+      },
+      {
+        id: "q6",
+        subject: "Applied Anatomy",
+        unit: "Unit 2: Respiratory System",
+        type: "MCQ",
+        marks: 1,
+        questionEn: "How many lobes are present in the right human lung?",
+        questionHi: "दाएं मानव फेफड़े में कितने लोब होते हैं?",
+        options: ["2 Lobes", "3 Lobes", "4 Lobes", "5 Lobes"],
+        correctIndex: 1,
+        explanation: "The right lung has 3 lobes (Superior, Middle, and Inferior)."
+      },
+      {
+        id: "q7",
+        subject: "Applied Physiology",
+        unit: "Unit 1: General Physiology & Cell Homeostasis",
+        type: "SHORT",
+        marks: 5,
+        questionEn: "Explain the Sodium-Potassium (Na+/K+) pump mechanism and its significance.",
+        questionHi: "सोडियम-पोटेशियम (Na+/K+) पंप तंत्र को समझाएं।",
+        answer: "Na+/K+ ATPase extrudes 3 Na+ ions out and pumps 2 K+ ions into the cell per ATP hydrolyzed, maintaining resting membrane potential (-70 mV)."
+      },
+      {
+        id: "q8",
+        subject: "Applied Physiology",
+        unit: "Unit 1: General Physiology & Cell Homeostasis",
+        type: "MCQ",
+        marks: 1,
+        questionEn: "For every molecule of ATP used, the Na+/K+ pump transports:",
+        questionHi: "प्रत्येक ATP अणु के लिए Na+/K+ पंप परिवहन करता है:",
+        options: ["2 Na+ out, 3 K+ in", "3 Na+ out, 2 K+ in", "3 Na+ in, 2 K+ out", "1 Na+ out, 1 K+ in"],
+        correctIndex: 1,
+        explanation: "The Na+/K+ pump moves 3 sodium ions out and 2 potassium ions in."
+      }
+    ];
 
-    function initChatGreeting() {
-      chatLog.innerHTML = "";
-      appendChat(
-        "bot",
-        lang === "hi"
-          ? "नमस्ते! किसी भी topic (जैसे heart, cell, socialization, maslow) का नाम लिखें। Live AI Search: Coming Soon।"
-          : "Hi! Type a topic name (like heart, cell, socialization, maslow) for quick notes. Live AI Search: Coming Soon."
-      );
-    }
-
-    function updateLangLabels() {
-      langToggleBtn.textContent = lang === "hi" ? "Language: हिंदी" : "Language: English";
-      notesSearchInput.placeholder = lang === "hi" ? "Notes व diagrams खोजें..." : "Search notes & diagrams...";
-      chatInput.placeholder = lang === "hi" ? "Topic या सवाल लिखें..." : "Ask about notes, units, or mock test...";
-      renderNotes(notesSearchInput.value);
-      initChatGreeting();
-    }
-
-    function renderNotes(filterQuery = "") {
-      const q = filterQuery.trim().toLowerCase();
-      let notesList = DATA[currentSubject].notes;
-
-      if (q) {
-        const matches = [];
-        Object.entries(DATA).forEach(([subj, obj]) => {
-          obj.notes.forEach(n => {
-            const hay = `${subj} ${n.label} ${n.en} ${n.hi}`.toLowerCase();
-            if (hay.includes(q)) matches.push({ ...n, subj });
-          });
-        });
-        if (matches.length > 0) {
-          notesList = matches;
+    window.switchTab = function (tabName) {
+      window.appState.activeTab = tabName;
+      var tabs = ["notes", "units", "search", "practice", "chat", "profile"];
+      for (var i = 0; i < tabs.length; i++) {
+        var el = document.getElementById("tab-" + tabs[i]);
+        if (el) {
+          if (tabs[i] === tabName) el.classList.remove("hidden");
+          else el.classList.add("hidden");
         }
       }
-
-      if (!notesList.some(n => n.id === currentNoteObj?.id)) {
-        currentNoteObj = notesList[0] || null;
-      }
-
-      topicChips.innerHTML = "";
-      notesList.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `chip ${currentNoteObj && currentNoteObj.id === item.id ? "active" : ""}`;
-        btn.textContent = item.subj ? `${item.label} (${item.subj})` : item.label;
-        btn.addEventListener("click", () => {
-          currentNoteObj = item;
-          renderNotes(notesSearchInput.value);
-        });
-        topicChips.appendChild(btn);
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        if (btn.getAttribute("data-tab") === tabName) btn.classList.add("active");
+        else btn.classList.remove("active");
       });
+      if (tabName === "search") renderUserSearchResults(document.getElementById("userSearchInput").value || "");
+      if (tabName === "profile") populateProfileUI();
+    };
 
-      if (currentNoteObj) {
-        notesTextBox.textContent = lang === "hi" ? currentNoteObj.hi : currentNoteObj.en;
-        diagramTextBox.textContent = currentNoteObj.diagram;
+    window.handleTopNotesSearch = function (val) {
+      var clearBtn = document.getElementById("clearTopSearchBtn");
+      if (val && val.trim().length > 0) {
+        clearBtn.classList.remove("hidden");
+        if (window.appState.activeTab !== "notes") window.switchTab("notes");
       } else {
-        notesTextBox.textContent = lang === "hi" ? "कोई topic नहीं मिला।" : "No matching topic found.";
-        diagramTextBox.textContent = "";
+        clearBtn.classList.add("hidden");
       }
+      window.renderNotes();
+    };
 
-      notesTextBox.classList.toggle("hidden", diagramOnly);
-      toggleDiagramBtn.textContent = diagramOnly ? (lang === "hi" ? "Notes + Diagram" : "Notes + Diagram") : (lang === "hi" ? "सिर्फ Diagram" : "Diagram Only");
-    }
+    window.clearTopSearch = function () {
+      document.getElementById("topNotesSearch").value = "";
+      document.getElementById("clearTopSearchBtn").classList.add("hidden");
+      window.renderNotes();
+    };
 
-    function renderUnits() {
-      const units = DATA[currentSubject].units || [];
-      unitsListBox.innerHTML = "";
-      units.forEach(u => {
-        const div = document.createElement("div");
-        div.className = "unit-item";
-        div.innerHTML = `
-          <div class="unit-title">${u.unit}: ${u.title}</div>
-          <div class="unit-topics">${u.topics}</div>
-        `;
-        unitsListBox.appendChild(div);
+    window.toggleLanguage = function () {
+      window.appState.lang = window.appState.lang === "en" ? "hi" : "en";
+      var isHi = window.appState.lang === "hi";
+      var dict = {
+        notesTitle: isHi ? "RUHS स्टडी नोट्स" : "RUHS Study Notes",
+        notesSubtitle: isHi ? "बी.एससी. नर्सिंग के लिए द्विभाषी नोट्स" : "Curated bilingual notes for B.Sc. Nursing",
+        unitsTitle: isHi ? "यूनिट-वार सिलेबस" : "Unit-Wise Syllabus",
+        unitsSubtitle: isHi ? "अपनी पूर्ण की गई RUHS यूनिट्स ट्रैक करें" : "Track your completed RUHS units",
+        findStudentsTitle: isHi ? "नर्सिंग साथियों को खोजें" : "Find Nursing Peers",
+        findStudentsSubtitle: isHi ? "@username से असली छात्रों को खोजें" : "Search verified students by @username — 100% real accounts",
+        practiceTitle: isHi ? "यूनिट प्रैक्टिस बैंक" : "Unit Practice Bank",
+        practiceSubtitle: isHi ? "यूनिट और अंक क्षमता के अनुसार प्रश्न" : "Sorted by Unit & Exam Marks Capacity"
+      };
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
       });
-    }
+      window.renderNotes();
+      window.renderPracticeQuestions();
+      window.showToast(isHi ? "भाषा: हिंदी सक्रिय" : "Language: English Active");
+    };
 
-    function renderMock() {
-      const mcqs = DATA[currentSubject].mcqs || [];
-      mockScoreText.textContent = `Score: 0/${mcqs.length}`;
-      mockListBox.innerHTML = "";
+    window.closeModal = function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    };
 
-      mcqs.forEach((m, idx) => {
-        const box = document.createElement("div");
-        box.className = "mcq-box";
+    window.showToast = function (text) {
+      var box = document.getElementById("toastBox");
+      var txt = document.getElementById("toastText");
+      if (!box || !txt) return;
+      txt.textContent = text;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () { box.classList.add("hidden"); }, 2800);
+    };
 
-        const qEl = document.createElement("div");
-        qEl.className = "mcq-q";
-        qEl.textContent = `${idx + 1}. ${m.q}`;
-        box.appendChild(qEl);
-
-        const optsWrap = document.createElement("div");
-        optsWrap.className = "mcq-opts";
-
-        m.opts.forEach((optText, oIdx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "mcq-opt";
-          btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
-
-          if (selectedMcq[idx] === oIdx) btn.classList.add("selected");
-
-          if (mcqChecked) {
-            btn.disabled = true;
-            if (oIdx === m.ans) btn.classList.add("correct");
-            else if (selectedMcq[idx] === oIdx) btn.classList.add("wrong");
-          } else {
-            btn.addEventListener("click", () => {
-              selectedMcq[idx] = oIdx;
-              renderMock();
-            });
-          }
-          optsWrap.appendChild(btn);
-        });
-
-        box.appendChild(optsWrap);
-        mockListBox.appendChild(box);
-      });
-
-      if (mcqChecked) {
-        let score = 0;
-        mcqs.forEach((m, idx) => {
-          if (selectedMcq[idx] === m.ans) score++;
-        });
-        mockScoreText.textContent = `Score: ${score}/${mcqs.length}`;
-      }
-    }
-
-    subjectChips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        subjectChips.forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        currentSubject = chip.dataset.subject;
-        currentNoteObj = DATA[currentSubject].notes[0];
-        selectedMcq = {};
-        mcqChecked = false;
-        mockMsg.textContent = "";
-        renderNotes(notesSearchInput.value);
-        renderUnits();
-        renderMock();
-      });
-    });
-
-    notesSearchInput.addEventListener("input", () => {
-      navItems.forEach(n => n.classList.toggle("active", n.dataset.tab === "tab-notes"));
-      Object.entries(tabPanels).forEach(([k, el]) => el.classList.toggle("hidden", k !== "tab-notes"));
-      renderNotes(notesSearchInput.value);
-    });
-
-    toggleDiagramBtn.addEventListener("click", () => {
-      diagramOnly = !diagramOnly;
-      renderNotes(notesSearchInput.value);
-    });
-
-    copyNoteBtn.addEventListener("click", async () => {
-      if (!currentNoteObj) return;
-      const body = lang === "hi" ? currentNoteObj.hi : currentNoteObj.en;
-      try {
-        await navigator.clipboard.writeText(`${body}
-
-${currentNoteObj.diagram}`);
-        copyNoteBtn.textContent = lang === "hi" ? "कॉपी हुआ" : "Copied";
-        setTimeout(() => { copyNoteBtn.textContent = "Copy"; }, 1200);
-      } catch {
-        authStatusText.textContent = "Copy failed.";
-      }
-    });
-
-    submitMockBtn.addEventListener("click", () => {
-      if (Object.keys(selectedMcq).length === 0) {
-        mockMsg.textContent = lang === "hi" ? "पहले कोई विकल्प चुनें।" : "Select an option first.";
-        mockMsg.className = "status-msg err";
+    window.handleGoogleSignIn = async function () {
+      var errEl = document.getElementById("authErrorMsg");
+      errEl.classList.add("hidden");
+      if (!auth || !googleProvider) {
+        errEl.textContent = "Google Sign-In needs a live domain (GitHub Pages). Tap 'Quick Preview Mode' above to test now!";
+        errEl.classList.remove("hidden");
         return;
       }
-      mcqChecked = true;
-      renderMock();
-      mockMsg.textContent = lang === "hi" ? "स्कोर अपडेट हो गया।" : "Score checked.";
-      mockMsg.className = "status-msg ok";
-    });
-
-    resetMockBtn.addEventListener("click", () => {
-      selectedMcq = {};
-      mcqChecked = false;
-      mockMsg.textContent = "";
-      renderMock();
-    });
-
-    chatLangBtn.addEventListener("click", () => {
-      lang = lang === "en" ? "hi" : "en";
-      updateLangLabels();
-    });
-
-    langToggleBtn.addEventListener("click", () => {
-      lang = lang === "en" ? "hi" : "en";
-      updateLangLabels();
-    });
-
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
-      if (!text) return;
-      appendChat("user", text);
-      chatInput.value = "";
-
-      const queryLower = text.toLowerCase();
-      let found = null;
-      Object.entries(DATA).forEach(([subj, obj]) => {
-        obj.notes.forEach(n => {
-          if (
-            queryLower.includes(n.label.toLowerCase()) ||
-            n.en.toLowerCase().includes(queryLower) ||
-            n.hi.toLowerCase().includes(queryLower)
-          ) {
-            found = { ...n, subj };
-          }
-        });
-      });
-
-      if (found) {
-        appendChat("bot", `${found.subj} — ${found.label}:
-${lang === "hi" ? found.hi : found.en}`);
-      } else {
-        appendChat(
-          "bot",
-          lang === "hi"
-            ? "Live AI Search अभी Coming Soon है। Notes या Units में heart, cell, socialization या maslow देखें।"
-            : "Live AI Search is Coming Soon. Try topics like heart, cell, socialization, or maslow in Notes or Units."
-        );
-      }
-    });
-
-    navItems.forEach(btn => {
-      btn.addEventListener("click", () => {
-        navItems.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        Object.entries(tabPanels).forEach(([k, el]) => {
-          el.classList.toggle("hidden", k !== target);
-        });
-      });
-    });
-
-    topProfileBtn.addEventListener("click", () => {
-      profileCard.classList.toggle("hidden");
-    });
-
-    closeProfileBtn.addEventListener("click", () => {
-      profileCard.classList.add("hidden");
-    });
-
-    function getISTDateKey() {
-      const parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(new Date());
-      const y = parts.find(p => p.type === "year").value;
-      const m = parts.find(p => p.type === "month").value;
-      const d = parts.find(p => p.type === "day").value;
-      return `${y}-${m}-${d}`;
-    }
-
-    async function syncCredits(user) {
-      const todayIST = getISTDateKey();
-      const ref = doc(db, "users", user.uid);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) {
-        await setDoc(ref, {
-          name: user.displayName || "Student",
-          email: user.email || "",
-          lastResetDate: todayIST,
-          creditsRemaining: DAILY_CREDIT_LIMIT,
-          updatedAt: serverTimestamp()
-        });
-        return DAILY_CREDIT_LIMIT;
-      }
-      const d = snap.data();
-      if (d.lastResetDate !== todayIST) {
-        await setDoc(ref, {
-          lastResetDate: todayIST,
-          creditsRemaining: DAILY_CREDIT_LIMIT,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        return DAILY_CREDIT_LIMIT;
-      }
-      return typeof d.creditsRemaining === "number" ? d.creditsRemaining : DAILY_CREDIT_LIMIT;
-    }
-
-    getRedirectResult(auth).catch((err) => {
-      if (err && err.message) {
-        authStatusText.textContent = `Auth redirect: ${err.message}`;
-        authStatusText.className = "status-msg err";
-      }
-    });
-
-    googleSignInBtn.addEventListener("click", async () => {
-      googleSignInBtn.disabled = true;
-      authStatusText.textContent = "Signing in with Google...";
-      authStatusText.className = "status-msg";
       try {
-        await signInWithPopup(auth, provider);
+        await auth.signInWithPopup(googleProvider);
       } catch (err) {
-        const code = err?.code || "";
-        if (
-          code === "auth/popup-blocked" ||
-          code === "auth/popup-closed-by-user" ||
-          code === "auth/cancelled-popup-request" ||
-          code === "auth/operation-not-supported-in-this-environment"
-        ) {
-          try {
-            await signInWithRedirect(auth, provider);
-            return;
-          } catch (rErr) {
-            authStatusText.textContent = `Sign-in failed: ${rErr.message}`;
-            authStatusText.className = "status-msg err";
+        errEl.textContent = "Popup blocked in preview (" + (err.code || "sandbox") + "). Tap 'Quick Preview Mode' above to test the full app!";
+        errEl.classList.remove("hidden");
+      }
+    };
+
+    window.enterSandboxPreview = function () {
+      window.appState.isSandbox = true;
+      var now = Date.now();
+      window.appState.userProfile = {
+        uid: "preview-student",
+        email: "student@nursinggram.app",
+        name: "RUHS Nursing Student",
+        username: "ruhs_nursingpro",
+        semester: "Sem 1",
+        bio: "B.Sc. Nursing • RUHS Jaipur",
+        statusNote: "Studying Anatomy...",
+        photoURL: "https://placehold.co/120x120/833AB4/FFFFFF?text=NG",
+        createdAtMs: now,
+        plan: "FREE_DEMO",
+        planExpiresAtMs: now + TWO_DAYS_MS,
+        followers: [],
+        following: [],
+        savedNotes: ["anat-u1-intro"],
+        completedUnits: ["Applied Anatomy::Unit 1: Introduction to Anatomical Terms & Organization of Human Body"]
+      };
+      bootAuthenticatedUI();
+      window.showToast("Preview Mode Active (2-Day Free Demo)");
+    };
+
+    if (auth) {
+      auth.onAuthStateChanged(async function (user) {
+        if (!user) {
+          if (!window.appState.isSandbox) {
+            document.getElementById("authScreen").classList.remove("hidden");
+            document.getElementById("mainApp").classList.add("hidden");
           }
-        } else {
-          authStatusText.textContent = `Sign-in failed (${code}): ${err.message}`;
-          authStatusText.className = "status-msg err";
+          return;
         }
-      } finally {
-        googleSignInBtn.disabled = false;
-      }
-    });
-
-    googleSignOutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-      authStatusText.textContent = "Signed out.";
-      authStatusText.className = "status-msg";
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        const name = user.displayName || user.email || "Student";
-        const initial = name.trim().charAt(0).toUpperCase() || "S";
-        topAvatar.textContent = initial;
-        topProfileLabel.textContent = name.split(" ")[0];
-        profileBigAvatar.textContent = initial;
-        profileDisplayName.textContent = name;
-        profileSubText.textContent = user.email || "B.Sc. Nursing 1st Year";
-        googleSignInBtn.classList.add("hidden");
-        googleSignOutBtn.classList.remove("hidden");
-        authStatusText.textContent = "Signed in";
-        authStatusText.className = "status-msg ok";
-
+        window.appState.currentUser = user;
+        window.appState.isSandbox = false;
+        var isAdmin = checkIsAdmin(user.email);
         try {
-          const c = await syncCredits(user);
-          statCredits.textContent = `${c}/${DAILY_CREDIT_LIMIT}`;
+          var userRef = db.collection("users").doc(user.uid);
+          var snap = await userRef.get();
+          var now = Date.now();
+          if (!snap.exists) {
+            var baseHandle = (user.email.split("@")[0] || "nursing_student").toLowerCase().replace(/[^a-z0-9_]/g, "_");
+            var newProfile = {
+              uid: user.uid,
+              email: user.email,
+              name: user.displayName || "RUHS Student",
+              username: baseHandle,
+              semester: "Sem 1",
+              bio: "B.Sc. Nursing Student • RUHS",
+              statusNote: "Preparing for RUHS...",
+              photoURL: user.photoURL || "https://placehold.co/120x120/E1306C/FFFFFF?text=NG",
+              createdAtMs: now,
+              plan: isAdmin ? "ADMIN_LIFETIME" : "FREE_DEMO",
+              planExpiresAtMs: isAdmin ? now + 3650 * 86400000 : now + TWO_DAYS_MS,
+              followers: [],
+              following: [],
+              savedNotes: [],
+              completedUnits: []
+            };
+            await userRef.set(newProfile);
+            window.appState.userProfile = newProfile;
+            bootAuthenticatedUI();
+          } else {
+            var data = snap.data();
+            if (isAdmin && data.plan !== "ADMIN_LIFETIME") {
+              data.plan = "ADMIN_LIFETIME";
+              data.planExpiresAtMs = now + 3650 * 86400000;
+              await userRef.update({ plan: "ADMIN_LIFETIME", planExpiresAtMs: data.planExpiresAtMs });
+            }
+            window.appState.userProfile = data;
+            bootAuthenticatedUI();
+          }
         } catch (err) {
-          authStatusText.textContent = `Firestore error: ${err.message}`;
-          authStatusText.className = "status-msg err";
+          console.error(err);
         }
-      } else {
-        topAvatar.textContent = "G";
-        topProfileLabel.textContent = "Profile";
-        profileBigAvatar.textContent = "RN";
-        profileDisplayName.textContent = "ruhs_nursingpro";
-        profileSubText.textContent = "B.Sc. Nursing 1st Year • Notes, Diagrams & Mock Tests";
-        statCredits.textContent = "10/10";
-        googleSignInBtn.classList.remove("hidden");
-        googleSignOutBtn.classList.add("hidden");
-      }
-    });
+      });
+    }
 
-    renderNotes();
-    renderUnits();
-    renderMock();
-    initChatGreeting();
+    window.handleLogout = async function () {
+      if (window.appState.isSandbox || !auth) {
+        window.appState.isSandbox = false;
+        window.appState.userProfile = null;
+        document.getElementById("authScreen").classList.remove("hidden");
+        document.getElementById("mainApp").classList.add("hidden");
+        return;
+      }
+      await auth.signOut();
+      window.showToast("Signed out");
+    };
+
+    async function bootAuthenticatedUI() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+
+      var p = window.appState.userProfile;
+      window.appState.savedNoteIds = p.savedNotes || [];
+      window.appState.completedUnits = p.completedUnits || [];
+
+      updateSubscriptionUI();
+      populateProfileUI();
+      initPracticeSelectors();
+      window.renderNotes();
+      window.renderUnits();
+      window.renderPracticeQuestions();
+
+      await Promise.all([window.fetchRealUsers(), fetchCloudNotes()]);
+    }
+
+    window.fetchRealUsers = async function () {
+      if (window.appState.isSandbox || !db) {
+        window.appState.realUsers = [];
+        renderUserSearchResults("");
+        renderDiscoverCarousel();
+        return;
+      }
+      try {
+        var snap = await db.collection("users").get();
+        var myUid = window.appState.userProfile ? window.appState.userProfile.uid : "";
+        var users = [];
+        snap.forEach(function (docSnap) {
+          var u = docSnap.data();
+          if (u.uid !== myUid) users.push(u);
+        });
+        window.appState.realUsers = users;
+        renderUserSearchResults(document.getElementById("userSearchInput").value || "");
+        renderDiscoverCarousel();
+      } catch (e) {}
+    };
+
+    async function fetchCloudNotes() {
+      if (window.appState.isSandbox || !db) return;
+      try {
+        var snap = await db.collection("shared_ai_cache").get();
+        var list = [];
+        snap.forEach(function (d) {
+          var item = d.data();
+          if (item.titleEn && item.contentEn) list.push(Object.assign({ id: d.id }, item));
+        });
+        window.appState.cloudNotes = list;
+        window.renderNotes();
+      } catch (e) {}
+    }
+
+    function checkAccessStatus() {
+      var p = window.appState.userProfile;
+      if (!p) return { hasAccess: false, label: "Demo" };
+      var isAdmin = checkIsAdmin(p.email) || p.plan === "ADMIN_LIFETIME";
+      if (isAdmin) return { hasAccess: true, isAdmin: true, label: "ADMIN PRO" };
+      var now = Date.now();
+      var expires = p.planExpiresAtMs || (p.createdAtMs + TWO_DAYS_MS);
+      var remainingMs = expires - now;
+      if (remainingMs > 0) {
+        var hoursLeft = Math.ceil(remainingMs / 3600000);
+        var daysLeft = Math.ceil(hoursLeft / 24);
+        var label = p.plan === "FREE_DEMO" ? "Demo: " + hoursLeft + "h" : "PRO: " + daysLeft + "d";
+        return { hasAccess: true, isAdmin: false, label: label };
+      }
+      return { hasAccess: false, isAdmin: false, label: "Upgrade" };
+    }
+
+    function updateSubscriptionUI() {
+      var status = checkAccessStatus();
+      document.getElementById("subBadgeBtn").textContent = status.label;
+      var banner = document.getElementById("expiryBanner");
+      var profSub = document.getElementById("profileSubInfo");
+      if (status.isAdmin) {
+        profSub.textContent = "Admin Lifetime Unlimited Access";
+        banner.classList.add("hidden");
+      } else if (status.hasAccess) {
+        profSub.textContent = "Active (" + status.label + " remaining) • Plans from ₹199";
+        banner.classList.add("hidden");
+      } else {
+        profSub.textContent = "2-Day Free Demo Expired • Upgrade to Continue";
+        banner.classList.remove("hidden");
+      }
+    }
+
+    window.openSubscriptionModal = function () {
+      var status = checkAccessStatus();
+      var box = document.getElementById("subCurrentStatusBox");
+      if (status.isAdmin) box.innerHTML = "<b>Admin Account Active:</b> Lifetime unlimited access.";
+      else if (status.hasAccess) box.innerHTML = "<b>Current Access:</b> " + status.label + " remaining. Lock in 1, 3, or 5 months below!";
+      else box.innerHTML = "<b>Your 2-Day Free Demo has ended.</b> Select a plan below (₹199 / ₹299 / ₹499).";
+      document.getElementById("subscriptionModal").classList.remove("hidden");
+    };
+
+    window.selectPlan = function (name, price, days) {
+      window.appState.selectedPlan = { name: name, price: price, days: days };
+      document.getElementById("selectedPlanLabel").textContent = name + " (₹" + price + ")";
+      document.querySelectorAll(".plan-card").forEach(function (el) {
+        el.style.borderColor = "#e5e7eb";
+        el.style.background = "#ffffff";
+      });
+      var activeCard = document.getElementById("plan-" + price);
+      if (activeCard) {
+        activeCard.style.borderColor = "#ec4899";
+        activeCard.style.background = "#fdf2f8";
+      }
+    };
+
+    window.submitSubscriptionRequest = async function () {
+      var utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 6) {
+        window.showToast("Enter a valid UPI Transaction / UTR ID");
+        return;
+      }
+      var p = window.appState.userProfile;
+      var plan = window.appState.selectedPlan;
+      if (window.appState.isSandbox || !db) {
+        window.showToast("Preview: Request for " + plan.name + " (₹" + plan.price + ") submitted!");
+        window.closeModal("subscriptionModal");
+        return;
+      }
+      try {
+        await db.collection("shared_ai_cache").add({
+          type: "SUBSCRIPTION_REQUEST",
+          uid: p.uid,
+          email: p.email,
+          username: p.username,
+          planName: plan.name,
+          price: plan.price,
+          days: plan.days,
+          utr: utr,
+          status: "PENDING",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        document.getElementById("utrInput").value = "";
+        window.closeModal("subscriptionModal");
+        window.showToast("Payment submitted! Admin will activate shortly.");
+      } catch (e) {
+        window.showToast("Error submitting request");
+      }
+    };
+
+    async function translateEnglishToHindi(text) {
+      if (!text || !text.trim()) return "";
+      if (window.appState.translationCache[text]) return window.appState.translationCache[text];
+      var lines = text.split("\n");
+      var out = [];
+      for (var i = 0; i < lines.length; i++) {
+        var trimmed = lines[i].trim();
+        if (!trimmed) { out.push(""); continue; }
+        try {
+          var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=" + encodeURIComponent(trimmed);
+          var res = await fetch(url);
+          var data = await res.json();
+          var part = Array.isArray(data && data[0]) ? data[0].map(function (s) { return s[0] || ""; }).join("") : trimmed;
+          out.push(part);
+        } catch (e) {
+          out.push(trimmed);
+        }
+      }
+      var joined = out.join("\n");
+      window.appState.translationCache[text] = joined;
+      return joined;
+    }
+
+    window.autoTranslateAdminNote = async function () {
+      var titleEn = document.getElementById("adminNoteTitleEn").value.trim();
+      var contentEn = document.getElementById("adminNoteContentEn").value.trim();
+      if (!titleEn && !contentEn) {
+        window.showToast("Enter English title or notes first");
+        return;
+      }
+      var btn = document.getElementById("autoTranslateBtn");
+      btn.disabled = true;
+      btn.textContent = "Translating to Hindi...";
+      if (titleEn) document.getElementById("adminNoteTitleHi").value = await translateEnglishToHindi(titleEn);
+      if (contentEn) document.getElementById("adminNoteContentHi").value = await translateEnglishToHindi(contentEn);
+      btn.disabled = false;
+      btn.textContent = "✨ Auto-Translate English → Hindi";
+      window.showToast("Hindi translation ready!");
+    };
+
+    window.renderNotes = function () {
+      var sem = document.getElementById("notesSemSelect").value;
+      var query = (document.getElementById("topNotesSearch").value || "").toLowerCase().trim();
+      var lang = window.appState.lang;
+      var allNotes = window.appState.cloudNotes.concat(STARTER_NOTES);
+
+      var subMap = { All: true };
+      allNotes.forEach(function (n) { subMap[n.subject] = true; });
+      var subjects = Object.keys(subMap);
+
+      document.getElementById("notesSubjectPills").innerHTML = subjects.map(function (sub) {
+        var active = window.appState.selectedSubject === sub;
+        return '<button type="button" onclick="selectNoteSubject(\'' + sub + '\')" class="' + (active ? "ig-gradient" : "") + '" style="' +
+          (active ? "color:#fff;" : "background:#f3f4f6;color:#374151;") +
+          'padding:6px 12px;border-radius:9999px;font-size:11px;font-weight:700;white-space:nowrap;">' + sub + "</button>";
+      }).join("");
+
+      var filtered = allNotes.filter(function (n) {
+        var semMatch = query ? true : n.sem === sem;
+        var subMatch = window.appState.selectedSubject === "All" || n.subject === window.appState.selectedSubject;
+        var qMatch = !query ||
+          (n.titleEn || "").toLowerCase().indexOf(query) !== -1 ||
+          (n.titleHi || "").toLowerCase().indexOf(query) !== -1 ||
+          (n.subject || "").toLowerCase().indexOf(query) !== -1 ||
+          (n.unit || "").toLowerCase().indexOf(query) !== -1;
+        return semMatch && subMatch && qMatch;
+      });
+
+      var container = document.getElementById("notesListContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center;padding:24px;"><p style="margin:0;font-size:13px;font-weight:800;">No notes found for ' + sem + '</p><p style="margin:4px 0 0 0;font-size:11px;color:#6b7280;">Switch to Semester 1 or clear search bar.</p></div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (note) {
+        var isSaved = window.appState.savedNoteIds.indexOf(note.id) !== -1;
+        var title = lang === "hi" && note.titleHi ? note.titleHi : note.titleEn;
+        var summary = lang === "hi" && note.summaryHi ? note.summaryHi : note.summaryEn;
+        return (
+          '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+          '<span class="ig-gradient-soft" style="padding:3px 9px;border-radius:9999px;font-size:10px;font-weight:800;color:#be185d;">' + note.subject + " • " + note.sem + "</span>" +
+          '<button type="button" onclick="toggleSaveNote(\'' + note.id + '\')" style="background:transparent;font-size:15px;">' + (isSaved ? "🔖" : "📑") + "</button>" +
+          "</div>" +
+          '<p style="margin:6px 0 2px 0;font-size:11px;font-weight:600;color:#9ca3af;">' + (note.unit || "Core Unit") + "</p>" +
+          '<h3 style="margin:0 0 6px 0;font-size:14px;font-weight:800;">' + title + "</h3>" +
+          '<p style="margin:0 0 10px 0;font-size:12px;color:#4b5563;line-height:1.45;">' + summary + "</p>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f3f4f6;padding-top:8px;">' +
+          '<span style="font-size:10px;font-weight:700;color:#9ca3af;">EN + हिंदी Available</span>' +
+          '<button type="button" onclick="openNoteReader(\'' + note.id + '\')" class="ig-gradient" style="color:#fff;padding:6px 12px;border-radius:10px;font-size:11px;font-weight:800;">Read Full Note</button>' +
+          "</div>" +
+          "</div>"
+        );
+      }).join("");
+    };
+
+    window.selectNoteSubject = function (sub) {
+      window.appState.selectedSubject = sub;
+      window.renderNotes();
+    };
+
+    window.openNoteReader = async function (noteId) {
+      if (!checkAccessStatus().hasAccess) {
+        window.openSubscriptionModal();
+        return;
+      }
+      var allNotes = window.appState.cloudNotes.concat(STARTER_NOTES);
+      var note = allNotes.find(function (n) { return n.id === noteId; });
+      if (!note) return;
+      window.appState.currentOpenNote = note;
+
+      var lang = window.appState.lang;
+      document.getElementById("readerSubjectBadge").textContent = note.subject + " • " + (note.unit || note.sem);
+      var saveBtn = document.getElementById("readerSaveBtn");
+      var isSaved = window.appState.savedNoteIds.indexOf(note.id) !== -1;
+      saveBtn.textContent = isSaved ? "Saved ✓" : "Save Note";
+      saveBtn.onclick = function () { window.toggleSaveNote(note.id); window.openNoteReader(note.id); };
+
+      document.getElementById("noteReaderModal").classList.remove("hidden");
+
+      if (lang === "hi" && (!note.contentHi || note.contentHi === note.contentEn)) {
+        document.getElementById("readerTitle").textContent = note.titleHi || note.titleEn;
+        document.getElementById("readerBody").innerHTML = '<p style="color:#db2777;font-weight:700;">हिन्दी में अनुवाद हो रहा है...</p>';
+        note.titleHi = await translateEnglishToHindi(note.titleEn);
+        note.contentHi = await translateEnglishToHindi(note.contentEn);
+      }
+
+      document.getElementById("readerTitle").textContent = lang === "hi" && note.titleHi ? note.titleHi : note.titleEn;
+      var rawText = lang === "hi" && note.contentHi ? note.contentHi : note.contentEn;
+      document.getElementById("readerBody").innerHTML = rawText.split("\n").map(function (line) {
+        return '<p style="margin:0 0 6px 0;' + (/^\d+\./.test(line) ? "font-weight:800;color:#111827;" : "") + '">' + line + "</p>";
+      }).join("");
+    };
+
+    window.reopenCurrentNote = function () {
+      if (window.appState.currentOpenNote) window.openNoteReader(window.appState.currentOpenNote.id);
+    };
+
+    window.toggleSaveNote = async function (noteId) {
+      var list = window.appState.savedNoteIds;
+      var idx = list.indexOf(noteId);
+      var adding = idx === -1;
+      if (adding) list.push(noteId);
+      else list.splice(idx, 1);
+      window.renderNotes();
+      populateProfileUI();
+      window.showToast(adding ? "Saved to Profile" : "Removed from saved");
+      if (!window.appState.isSandbox && db && window.appState.userProfile && window.appState.userProfile.uid) {
+        try {
+          await db.collection("users").doc(window.appState.userProfile.uid).update({
+            savedNotes: adding ? firebase.firestore.FieldValue.arrayUnion(noteId) : firebase.firestore.FieldValue.arrayRemove(noteId)
+          });
+        } catch (e) {}
+      }
+    };
+
+    window.renderUnits = function () {
+      var subjects = Object.keys(SYLLABUS_UNITS);
+      document.getElementById("unitsSubjectPills").innerHTML = subjects.map(function (sub) {
+        var active = window.appState.selectedUnitSubject === sub;
+        return '<button type="button" onclick="selectUnitSubject(\'' + sub + '\')" class="' + (active ? "ig-gradient" : "") + '" style="' +
+          (active ? "color:#fff;" : "background:#f3f4f6;color:#374151;") +
+          'padding:6px 12px;border-radius:9999px;font-size:11px;font-weight:700;white-space:nowrap;">' + sub + "</button>";
+      }).join("");
+
+      var currentSub = window.appState.selectedUnitSubject;
+      var units = SYLLABUS_UNITS[currentSub] || [];
+      var total = 0;
+      subjects.forEach(function (s) { total += SYLLABUS_UNITS[s].length; });
+      var pct = total ? Math.round((window.appState.completedUnits.length / total) * 100) : 0;
+      document.getElementById("unitProgressBadge").textContent = pct + "% Done";
+      document.getElementById("unitProgressBar").style.width = pct + "%";
+
+      document.getElementById("unitsListContainer").innerHTML = units.map(function (unitName) {
+        var key = currentSub + "::" + unitName;
+        var isDone = window.appState.completedUnits.indexOf(key) !== -1;
+        var safeKey = key.replace(/'/g, "\\'");
+        var safeSub = currentSub.replace(/'/g, "\\'");
+        var safeUnit = unitName.replace(/'/g, "\\'");
+        return (
+          '<div onclick="toggleUnitComplete(\'' + safeKey + '\')" class="card" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;' +
+          (isDone ? "border-color:#f9a8d4;background:#fdf2f8;" : "") + '">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+          '<span class="' + (isDone ? "ig-gradient" : "") + '" style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;' +
+          (isDone ? "color:#fff;" : "border:2px solid #d1d5db;") + '">' + (isDone ? "✓" : "") + "</span>" +
+          '<div><p style="margin:0;font-size:12px;font-weight:700;' + (isDone ? "text-decoration:line-through;color:#9ca3af;" : "") + '">' + unitName + '</p><p style="margin:2px 0 0 0;font-size:10px;color:#6b7280;">' + currentSub + "</p></div>" +
+          "</div>" +
+          '<button type="button" onclick="event.stopPropagation(); jumpToUnitPractice(\'' + safeSub + '\', \'' + safeUnit + '\')" style="background:#fce7f3;color:#db2777;padding:5px 8px;border-radius:8px;font-size:10px;font-weight:800;white-space:nowrap;">Questions →</button>' +
+          "</div>"
+        );
+      }).join("");
+    };
+
+    window.selectUnitSubject = function (sub) {
+      window.appState.selectedUnitSubject = sub;
+      window.renderUnits();
+    };
+
+    window.toggleUnitComplete = async function (key) {
+      var list = window.appState.completedUnits;
+      var idx = list.indexOf(key);
+      var adding = idx === -1;
+      if (adding) list.push(key);
+      else list.splice(idx, 1);
+      window.renderUnits();
+      populateProfileUI();
+      if (!window.appState.isSandbox && db && window.appState.userProfile && window.appState.userProfile.uid) {
+        try {
+          await db.collection("users").doc(window.appState.userProfile.uid).update({
+            completedUnits: adding ? firebase.firestore.FieldValue.arrayUnion(key) : firebase.firestore.FieldValue.arrayRemove(key)
+          });
+        } catch (e) {}
+      }
+    };
+
+    window.jumpToUnitPractice = function (subject, unit) {
+      window.switchTab("practice");
+      document.getElementById("practiceSubjectSelect").value = subject;
+      window.onPracticeSubjectChange();
+      document.getElementById("practiceUnitSelect").value = unit;
+      window.renderPracticeQuestions();
+    };
+
+    window.handleUserSearch = function (q) { renderUserSearchResults(q); };
+
+    function renderUserSearchResults(rawQuery) {
+      var q = rawQuery.replace(/^@/, "").toLowerCase().trim();
+      var users = window.appState.realUsers || [];
+      var myFollowing = (window.appState.userProfile && window.appState.userProfile.following) || [];
+      document.getElementById("realUsersCount").textContent = users.length + " Real Students";
+
+      var filtered = users.filter(function (u) {
+        return !q || (u.username || "").toLowerCase().indexOf(q) !== -1 || (u.name || "").toLowerCase().indexOf(q) !== -1;
+      });
+
+      var box = document.getElementById("userSearchResults");
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="padding:20px;text-align:center;"><p style="margin:0;font-size:12px;font-weight:800;">' +
+          (q ? 'No real student found matching "@' + q + '"' : "No other students signed up yet") +
+          '</p><p style="margin:4px 0 0 0;font-size:11px;color:#6b7280;">NursingGram shows <b>zero fake accounts</b>. Only Google-verified students appear here.</p></div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(function (u) {
+        var isFollowing = myFollowing.indexOf(u.uid) !== -1;
+        return (
+          '<div style="padding:10px 14px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+          '<div class="ig-ring"><img src="' + (u.photoURL || "https://placehold.co/80x80/833AB4/FFFFFF?text=N") + '" style="width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff;" /></div>' +
+          '<div><p style="margin:0;font-size:12px;font-weight:800;">@' + u.username + '</p><p style="margin:1px 0 0 0;font-size:11px;color:#6b7280;">' + u.name + " • " + (u.semester || "Sem 1") + "</p></div>" +
+          "</div>" +
+          '<button type="button" onclick="toggleFollowUser(\'' + u.uid + '\')" class="' + (isFollowing ? "" : "ig-gradient") + '" style="' +
+          (isFollowing ? "background:#f3f4f6;color:#111827;" : "color:#fff;") + 'padding:6px 12px;border-radius:10px;font-size:11px;font-weight:800;">' +
+          (isFollowing ? "Following" : "Follow") + "</button>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    window.toggleFollowUser = async function (targetUid) {
+      if (window.appState.isSandbox || !db) {
+        window.showToast("Sign in with Google to follow real peers!");
+        return;
+      }
+      var p = window.appState.userProfile;
+      var following = p.following || [];
+      var isFollowing = following.indexOf(targetUid) !== -1;
+      p.following = isFollowing ? following.filter(function (id) { return id !== targetUid; }) : following.concat([targetUid]);
+      populateProfileUI();
+      renderUserSearchResults(document.getElementById("userSearchInput").value || "");
+      renderDiscoverCarousel();
+      try {
+        await db.collection("users").doc(p.uid).update({
+          following: isFollowing ? firebase.firestore.FieldValue.arrayRemove(targetUid) : firebase.firestore.FieldValue.arrayUnion(targetUid)
+        });
+        await db.collection("users").doc(targetUid).update({
+          followers: isFollowing ? firebase.firestore.FieldValue.arrayRemove(p.uid) : firebase.firestore.FieldValue.arrayUnion(p.uid)
+        });
+      } catch (e) {}
+    };
+
+    function initPracticeSelectors() {
+      var subSel = document.getElementById("practiceSubjectSelect");
+      subSel.innerHTML = Object.keys(SYLLABUS_UNITS).map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
+      window.onPracticeSubjectChange();
+    }
+
+    window.onPracticeSubjectChange = function () {
+      var sub = document.getElementById("practiceSubjectSelect").value;
+      var units = SYLLABUS_UNITS[sub] || [];
+      document.getElementById("practiceUnitSelect").innerHTML =
+        '<option value="ALL">All Units in ' + sub + "</option>" +
+        units.map(function (u) { return '<option value="' + u + '">' + u + "</option>"; }).join("");
+      window.renderPracticeQuestions();
+    };
+
+    window.setQuestionType = function (type) {
+      window.appState.selectedQType = type;
+      document.querySelectorAll(".qtype-pill").forEach(function (btn) {
+        var active = btn.getAttribute("data-qtype") === type;
+        if (active) {
+          btn.classList.add("ig-gradient");
+          btn.style.color = "#ffffff";
+          btn.style.background = "";
+        } else {
+          btn.classList.remove("ig-gradient");
+          btn.style.background = "#f3f4f6";
+          btn.style.color = "#374151";
+        }
+      });
+      window.renderPracticeQuestions();
+    };
+
+    window.renderPracticeQuestions = function () {
+      var sub = document.getElementById("practiceSubjectSelect").value;
+      var unit = document.getElementById("practiceUnitSelect").value;
+      var qType = window.appState.selectedQType;
+      var lang = window.appState.lang;
+
+      var filtered = PRACTICE_BANK.filter(function (q) {
+        return q.subject === sub && (unit === "ALL" || q.unit === unit) && (qType === "ALL" || q.type === qType);
+      });
+
+      var mcqScorePill = document.getElementById("mcqScorePill");
+      if (qType === "MCQ" || filtered.some(function (q) { return q.type === "MCQ"; })) {
+        mcqScorePill.classList.remove("hidden");
+        document.getElementById("mcqScoreVal").textContent = window.appState.mcqScore;
+      } else {
+        mcqScorePill.classList.add("hidden");
+      }
+
+      var container = document.getElementById("practiceQuestionsContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center;padding:20px;"><p style="margin:0;font-size:12px;font-weight:800;">No questions in this filter yet</p><p style="margin:4px 0 0 0;font-size:11px;color:#6b7280;">Select "All Units" or "All Formats".</p></div>';
+        return;
+      }
+
+      var typeMeta = {
+        VERY_SHORT: { label: "Very Short", badge: "2 Marks Capacity" },
+        SHORT: { label: "Short Answer", badge: "5 Marks Capacity" },
+        LONG: { label: "Long Answer", badge: "10 Marks Capacity" },
+        VERY_LONG: { label: "Very Long / Essay", badge: "15 Marks Capacity" },
+        MCQ: { label: "Multiple Choice", badge: "1 Mark Capacity" }
+      };
+
+      container.innerHTML = filtered.map(function (q, index) {
+        var meta = typeMeta[q.type];
+        var qText = lang === "hi" && q.questionHi ? q.questionHi : q.questionEn;
+        if (q.type === "MCQ") {
+          var chosen = window.appState.answeredMcqs[q.id];
+          return (
+            '<div class="card">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+            '<span class="ig-gradient-soft" style="padding:3px 9px;border-radius:9999px;font-size:10px;font-weight:800;color:#be185d;">' + meta.label + " • " + meta.badge + "</span>" +
+            '<span style="font-size:10px;color:#9ca3af;">' + q.unit + "</span>" +
+            "</div>" +
+            '<p style="margin:0 0 8px 0;font-size:13px;font-weight:800;">Q' + (index + 1) + ". " + qText + "</p>" +
+            '<div style="display:flex;flex-direction:column;gap:6px;">' +
+            q.options.map(function (opt, optIdx) {
+              var bg = "#f9fafb", border = "#e5e7eb", color = "#1f2937";
+              if (chosen !== undefined) {
+                if (optIdx === q.correctIndex) { bg = "#dcfce7"; border = "#22c55e"; color = "#14532d"; }
+                else if (optIdx === chosen) { bg = "#fee2e2"; border = "#ef4444"; color = "#7f1d1d"; }
+              }
+              return '<button type="button" onclick="answerMcq(\'' + q.id + '\', ' + optIdx + ')" style="text-align:left;padding:8px 10px;border-radius:10px;border:1px solid ' + border + ';background:' + bg + ';color:' + color + ';font-size:12px;font-weight:600;">' +
+                String.fromCharCode(65 + optIdx) + ". " + opt + "</button>";
+            }).join("") +
+            "</div>" +
+            (chosen !== undefined ? '<div style="margin-top:8px;padding:8px;border-radius:10px;background:#f3f4f6;font-size:11px;"><b>Explanation:</b> ' + q.explanation + "</div>" : "") +
+            "</div>"
+          );
+        }
+
+        return (
+          '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+          '<span class="ig-gradient-soft" style="padding:3px 9px;border-radius:9999px;font-size:10px;font-weight:800;color:#be185d;">' + meta.label + " • " + meta.badge + "</span>" +
+          '<span style="font-size:10px;color:#9ca3af;">' + q.unit + "</span>" +
+          "</div>" +
+          '<p style="margin:0 0 8px 0;font-size:13px;font-weight:800;">Q' + (index + 1) + ". " + qText + "</p>" +
+          '<details><summary style="cursor:pointer;font-size:11px;font-weight:800;color:#db2777;">View Model Answer (' + q.marks + " Marks Structure) ▼</summary>" +
+          '<div style="margin-top:8px;padding:10px;border-radius:12px;background:#f9fafb;border:1px solid #e5e7eb;font-size:12px;white-space:pre-line;line-height:1.5;">' + q.answer + "</div>" +
+          "</details>" +
+          "</div>"
+        );
+      }).join("");
+    };
+
+    window.answerMcq = function (qId, optIdx) {
+      if (!checkAccessStatus().hasAccess) {
+        window.openSubscriptionModal();
+        return;
+      }
+      if (window.appState.answeredMcqs[qId] !== undefined) return;
+      var q = PRACTICE_BANK.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      window.appState.answeredMcqs[qId] = optIdx;
+      if (optIdx === q.correctIndex) {
+        window.appState.mcqScore += 1;
+        window.showToast("Correct! +1 Mark");
+      } else {
+        window.showToast("Incorrect — see explanation below");
+      }
+      window.renderPracticeQuestions();
+    };
+
+    window.sendQuickChat = function (text) {
+      document.getElementById("chatInput").value = text;
+      window.handleChatSubmit({ preventDefault: function () {} });
+    };
+
+    window.handleChatSubmit = function (e) {
+      e.preventDefault();
+      var input = document.getElementById("chatInput");
+      var msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      var box = document.getElementById("chatMessagesBox");
+      box.innerHTML += '<div style="display:flex;justify-content:flex-end;"><div class="ig-gradient" style="color:#fff;font-size:12px;padding:9px 12px;border-radius:16px;border-top-right-radius:2px;max-width:80%;">' + msg + "</div></div>";
+      setTimeout(function () {
+        var reply = "🚀 <b>Live AI Generation is Coming Soon!</b> Training NursingGram AI on RUHS Jaipur B.Sc. Nursing syllabus.";
+        if (msg.toLowerCase().indexOf("passing") !== -1) reply = "📌 <b>RUHS Rule:</b> Minimum 50% marks in Theory (Internal + University combined) and 50% in Practical separately are required to pass.";
+        else if (msg.toLowerCase().indexOf("15 marks") !== -1) reply = "📝 <b>15 Marks Essay Format:</b> (1) Definition (2M), (2) Labeled Diagram (3M), (3) Classification/Mechanism (7M), (4) Nursing Management (3M).";
+        box.innerHTML += '<div style="display:flex;align-items:flex-start;gap:8px;"><div class="ig-gradient" style="width:28px;height:28px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">AI</div><div style="background:#f3f4f6;font-size:12px;padding:9px 12px;border-radius:16px;border-top-left-radius:2px;max-width:82%;line-height:1.45;">' + reply + "</div></div>";
+        box.scrollTop = box.scrollHeight;
+      }, 250);
+    };
+
+    function populateProfileUI() {
+      var p = window.appState.userProfile;
+      if (!p) return;
+      var isAdmin = checkIsAdmin(p.email);
+      document.getElementById("profileHandleTop").textContent = p.username || "ruhs_nursingpro";
+      document.getElementById("adminTopTag").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminPanelHeaderBtn").classList.toggle("hidden", !isAdmin);
+
+      document.getElementById("profileAvatarImg").src = p.photoURL || "https://placehold.co/120x120/833AB4/FFFFFF?text=NG";
+      document.getElementById("profileNoteBubble").textContent = p.statusNote || "Studying RUHS...";
+      document.getElementById("profileDisplayName").textContent = p.name || "RUHS Student";
+      document.getElementById("profileSemBadge").textContent = p.semester || "Sem 1";
+      document.getElementById("profileBioText").textContent = p.bio || "B.Sc. Nursing • RUHS Jaipur";
+
+      document.getElementById("statSavedCount").textContent = (window.appState.savedNoteIds || []).length;
+      document.getElementById("statFollowersCount").textContent = (p.followers || []).length;
+      document.getElementById("statFollowingCount").textContent = (p.following || []).length;
+
+      renderDiscoverCarousel();
+      window.switchProfileSubTab("saved");
+    }
+
+    function renderDiscoverCarousel() {
+      var users = window.appState.realUsers || [];
+      var myFollowing = (window.appState.userProfile && window.appState.userProfile.following) || [];
+      var container = document.getElementById("discoverPeopleCarousel");
+      if (users.length === 0) {
+        container.innerHTML = '<div style="width:100%;padding:14px;border-radius:16px;background:#f9fafb;border:1px solid #e5e7eb;text-align:center;"><p style="margin:0;font-size:12px;font-weight:800;">No real classmates here yet</p><p style="margin:3px 0 0 0;font-size:11px;color:#6b7280;">Invite batchmates — real Google-verified students appear here automatically!</p></div>';
+        return;
+      }
+      container.innerHTML = users.map(function (u) {
+        var isFollowing = myFollowing.indexOf(u.uid) !== -1;
+        return (
+          '<div style="width:124px;flex-shrink:0;border:1px solid #e5e7eb;border-radius:16px;padding:10px;text-align:center;background:#fff;">' +
+          '<div class="ig-ring"><img src="' + (u.photoURL || "https://placehold.co/90x90/E1306C/FFFFFF?text=N") + '" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff;" /></div>' +
+          '<p style="margin:6px 0 2px 0;font-size:11px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@' + u.username + "</p>" +
+          '<p style="margin:0 0 8px 0;font-size:10px;color:#6b7280;">' + (u.semester || "RUHS") + "</p>" +
+          '<button type="button" onclick="toggleFollowUser(\'' + u.uid + '\')" class="' + (isFollowing ? "" : "ig-gradient") + '" style="width:100%;padding:5px;border-radius:10px;font-size:11px;font-weight:800;' +
+          (isFollowing ? "background:#f3f4f6;color:#111827;" : "color:#fff;") + '">' + (isFollowing ? "Following" : "Follow") + "</button>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    window.switchProfileSubTab = function (subTab) {
+      var savedTab = document.getElementById("profTabSaved");
+      var compTab = document.getElementById("profTabCompleted");
+      var grid = document.getElementById("profileGridContent");
+      if (subTab === "saved") {
+        savedTab.style.borderBottomColor = "#111827";
+        savedTab.style.color = "#111827";
+        compTab.style.borderBottomColor = "transparent";
+        compTab.style.color = "#9ca3af";
+        var allNotes = window.appState.cloudNotes.concat(STARTER_NOTES);
+        var saved = allNotes.filter(function (n) { return window.appState.savedNoteIds.indexOf(n.id) !== -1; });
+        grid.innerHTML = saved.length === 0
+          ? '<div style="grid-column:span 2;text-align:center;padding:24px;font-size:12px;color:#9ca3af;">Bookmark notes to view them here.</div>'
+          : saved.map(function (n) {
+              return '<div onclick="openNoteReader(\'' + n.id + '\')" style="cursor:pointer;padding:10px;border-radius:14px;border:1px solid #e5e7eb;background:#f9fafb;"><span style="font-size:9px;font-weight:800;color:#db2777;">' + n.subject + '</span><p style="margin:4px 0 0 0;font-size:12px;font-weight:700;">' + n.titleEn + "</p></div>";
+            }).join("");
+      } else {
+        compTab.style.borderBottomColor = "#111827";
+        compTab.style.color = "#111827";
+        savedTab.style.borderBottomColor = "transparent";
+        savedTab.style.color = "#9ca3af";
+        var done = window.appState.completedUnits || [];
+        grid.innerHTML = done.length === 0
+          ? '<div style="grid-column:span 2;text-align:center;padding:24px;font-size:12px;color:#9ca3af;">Tick units in the Units tab to track progress here.</div>'
+          : done.map(function (k) {
+              var parts = k.split("::");
+              return '<div style="padding:10px;border-radius:14px;border:1px solid #fbcfe8;background:#fdf2f8;"><span style="font-size:9px;font-weight:800;color:#7e22ce;">' + parts[0] + '</span><p style="margin:4px 0 0 0;font-size:12px;font-weight:700;">' + parts[1] + "</p></div>";
+            }).join("");
+      }
+    };
+
+    window.editStatusNote = async function () {
+      var current = (window.appState.userProfile && window.appState.userProfile.statusNote) || "";
+      var next = prompt("Set your profile study note bubble (max 24 chars):", current);
+      if (next === null) return;
+      var trimmed = next.trim().slice(0, 24) || "Studying RUHS...";
+      window.appState.userProfile.statusNote = trimmed;
+      document.getElementById("profileNoteBubble").textContent = trimmed;
+      if (!window.appState.isSandbox && db && window.appState.userProfile && window.appState.userProfile.uid) {
+        await db.collection("users").doc(window.appState.userProfile.uid).update({ statusNote: trimmed });
+      }
+    };
+
+    window.openEditProfileModal = function () {
+      var p = window.appState.userProfile;
+      if (!p) return;
+      document.getElementById("editUsernameInput").value = p.username || "";
+      document.getElementById("editNameInput").value = p.name || "";
+      document.getElementById("editSemInput").value = p.semester || "Sem 1";
+      document.getElementById("editBioInput").value = p.bio || "";
+      document.getElementById("editProfileModal").classList.remove("hidden");
+    };
+
+    window.saveProfileEdits = async function () {
+      var rawUser = document.getElementById("editUsernameInput").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
+      if (rawUser.length < 3) {
+        window.showToast("Username must be at least 3 characters");
+        return;
+      }
+      var p = window.appState.userProfile;
+      p.username = rawUser;
+      p.name = document.getElementById("editNameInput").value.trim() || p.name;
+      p.semester = document.getElementById("editSemInput").value;
+      p.bio = document.getElementById("editBioInput").value.trim();
+      populateProfileUI();
+      window.closeModal("editProfileModal");
+      window.showToast("Profile updated!");
+      if (!window.appState.isSandbox && db && p.uid) {
+        try {
+          await db.collection("users").doc(p.uid).update({ username: p.username, name: p.name, semester: p.semester, bio: p.bio });
+        } catch (e) {}
+      }
+    };
+
+    window.shareUserProfile = function () {
+      var handle = (window.appState.userProfile && window.appState.userProfile.username) || "ruhs_nursingpro";
+      var temp = document.createElement("textarea");
+      temp.value = "Connect with me on NursingGram (@" + handle + ") for RUHS B.Sc. Nursing Notes & Practice!";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      window.showToast("Copied invite link for @" + handle + "!");
+    };
+
+    window.populateAdminUnitDropdown = function () {
+      var sub = document.getElementById("adminNoteSubject").value;
+      var units = SYLLABUS_UNITS[sub] || ["Unit 1: Core Concepts"];
+      document.getElementById("adminNoteUnit").innerHTML = units.map(function (u) { return '<option value="' + u + '">' + u + "</option>"; }).join("");
+    };
+
+    window.openAdminModal = function () {
+      var p = window.appState.userProfile;
+      if (!checkIsAdmin(p && p.email)) return;
+      window.populateAdminUnitDropdown();
+      document.getElementById("adminModal").classList.remove("hidden");
+      window.loadAdminRequests();
+    };
+
+    window.loadAdminRequests = async function () {
+      var box = document.getElementById("adminRequestsList");
+      if (!db || window.appState.isSandbox) {
+        box.innerHTML = '<p style="margin:0;font-size:11px;color:#9ca3af;">Sign in live to manage payment requests.</p>';
+        return;
+      }
+      try {
+        var snap = await db.collection("shared_ai_cache").where("type", "==", "SUBSCRIPTION_REQUEST").get();
+        var reqs = [];
+        snap.forEach(function (d) {
+          var item = d.data();
+          if (item.status === "PENDING") reqs.push(Object.assign({ id: d.id }, item));
+        });
+        box.innerHTML = reqs.length === 0
+          ? '<p style="margin:0;font-size:11px;color:#9ca3af;">No pending subscription approvals.</p>'
+          : reqs.map(function (r) {
+              return '<div style="padding:8px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+                '<div><p style="margin:0;font-size:11px;font-weight:800;">@' + (r.username || "student") + " • " + r.planName + " (₹" + r.price + ')</p><p style="margin:0;font-size:10px;color:#6b7280;">UTR: ' + r.utr + "</p></div>" +
+                '<button type="button" onclick="approveSubscription(\'' + r.id + '\', \'' + r.uid + '\', \'' + r.planName + '\', ' + r.days + ')" class="ig-gradient" style="color:#fff;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;">Approve</button>' +
+                "</div>";
+            }).join("");
+      } catch (e) {}
+    };
+
+    window.approveSubscription = async function (reqId, userUid, planName, days) {
+      if (!db) return;
+      try {
+        await db.collection("users").doc(userUid).update({ plan: planName, planExpiresAtMs: Date.now() + Number(days) * 86400000 });
+        await db.collection("shared_ai_cache").doc(reqId).update({ status: "APPROVED" });
+        window.showToast("Subscription activated!");
+        window.loadAdminRequests();
+      } catch (e) {}
+    };
+
+    window.adminPublishNote = async function () {
+      var sem = document.getElementById("adminNoteSem").value;
+      var subject = document.getElementById("adminNoteSubject").value;
+      var unit = document.getElementById("adminNoteUnit").value;
+      var titleEn = document.getElementById("adminNoteTitleEn").value.trim();
+      var contentEn = document.getElementById("adminNoteContentEn").value.trim();
+      var titleHi = document.getElementById("adminNoteTitleHi").value.trim();
+      var contentHi = document.getElementById("adminNoteContentHi").value.trim();
+      if (!titleEn || !contentEn) {
+        window.showToast("Enter English title and notes");
+        return;
+      }
+      if (!titleHi) titleHi = await translateEnglishToHindi(titleEn);
+      if (!contentHi) contentHi = await translateEnglishToHindi(contentEn);
+      if (window.appState.isSandbox || !db) {
+        window.showToast("Sign in with authorized Google account to publish live");
+        return;
+      }
+      try {
+        await db.collection("shared_ai_cache").add({
+          sem: sem,
+          subject: subject,
+          unit: unit,
+          titleEn: titleEn,
+          titleHi: titleHi,
+          summaryEn: contentEn.slice(0, 120) + "...",
+          summaryHi: contentHi.slice(0, 120) + "...",
+          contentEn: contentEn,
+          contentHi: contentHi,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        document.getElementById("adminNoteTitleEn").value = "";
+        document.getElementById("adminNoteContentEn").value = "";
+        document.getElementById("adminNoteTitleHi").value = "";
+        document.getElementById("adminNoteContentHi").value = "";
+        window.showToast("Bilingual note published!");
+        await fetchCloudNotes();
+      } catch (e) {
+        window.showToast("Error publishing note");
+      }
+    };
   </script>
 </body>
 </html>
