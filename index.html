@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUHS Nursing Pro — Study Feed</title>
+  <title>RUHS Nursing Pro</title>
   <style>
     :root {
-      --bg: #fafafa;
-      --card: #ffffff;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --soft: #f5f7fb;
       --text: #111827;
       --muted: #6b7280;
-      --line: #dbdbdb;
-      --ig-grad: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
-      --ig-blue: #0095f6;
-      --ig-blue-hover: #1877f2;
-      --ok: #16a34a;
-      --warn: #d97706;
-      --err: #dc2626;
-      --soft: #f3f4f6;
+      --line: #e5e7eb;
+      --accent: #0095f6;
+      --accent-soft: #eef6ff;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --warn: #b45309;
     }
 
     * {
@@ -31,124 +30,190 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 36px;
+      padding-bottom: 84px;
     }
 
-    /* Top Insta-style Navbar */
-    .navbar {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .nav-inner {
-      max-width: 540px;
+    .topbar-inner {
+      max-width: 680px;
       margin: 0 auto;
-      height: 56px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .brand-ring {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--ig-grad);
-      padding: 2px;
+      padding: 10px 12px;
       display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      grid-template-columns: auto minmax(120px, 1fr) auto;
+      align-items: center;
+      gap: 10px;
     }
 
-    .brand-inner {
-      width: 100%;
-      height: 100%;
-      background: #fff;
-      border-radius: 7px;
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0095f6, #2563eb);
+      color: #fff;
       display: grid;
       place-items: center;
       font-size: 0.72rem;
       font-weight: 800;
-      color: #dd2a7b;
     }
 
-    .brand-name {
-      font-size: 1.05rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+    .search-box {
+      position: relative;
+      width: 100%;
     }
 
-    .nav-right {
+    .search-input {
+      width: 100%;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .profile-trigger {
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .chip-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 999px;
       background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px 4px 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text);
-      border: 1px solid #e5e7eb;
       white-space: nowrap;
     }
 
-    .chip-pill.credits {
-      color: var(--ok);
-      background: #f0fdf4;
-      border-color: #bbf7d0;
+    .avatar-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #111827;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
     }
 
-    .chip-pill.soon {
-      color: var(--warn);
-      background: #fffbeb;
-      border-color: #fde68a;
+    .main-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-big-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #111827;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      border: 2px solid var(--line);
+    }
+
+    .profile-stats {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 6px;
+    }
+
+    .stat-num {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .profile-bio {
+      margin-top: 10px;
+    }
+
+    .profile-name {
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+
+    .profile-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .profile-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
     }
 
     button {
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 8px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.14s ease, background 0.14s ease, transform 0.1s ease;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-ig {
-      background: var(--ig-blue);
+    .btn-primary {
+      background: var(--accent);
       color: #fff;
     }
 
-    .btn-ig:hover:not(:disabled) {
-      background: var(--ig-blue-hover);
-    }
-
-    .btn-outline {
-      background: #fff;
+    .btn-secondary {
+      background: var(--soft);
       color: var(--text);
       border: 1px solid var(--line);
     }
@@ -158,471 +223,373 @@
       font-size: 0.78rem;
     }
 
-    .feed-wrap {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 12px 12px 0;
+    .section-head {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Stories Bar */
-    .stories-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
+    .section-title {
+      font-size: 0.96rem;
+      font-weight: 750;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .chip-row {
       display: flex;
-      gap: 12px;
+      gap: 7px;
       overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
 
-    .stories-card::-webkit-scrollbar {
+    .chip-row::-webkit-scrollbar {
       display: none;
     }
 
-    .story-item {
-      background: none;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      min-width: 68px;
-      color: var(--text);
-    }
-
-    .story-ring {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--ig-grad);
-      padding: 2.5px;
-      display: grid;
-      place-items: center;
-    }
-
-    .story-item.active .story-ring {
-      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #dd2a7b;
-    }
-
-    .story-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #111827;
-    }
-
-    .story-label {
-      font-size: 0.72rem;
-      font-weight: 600;
+    .chip {
+      background: var(--soft);
       color: var(--muted);
-      max-width: 72px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    .story-item.active .story-label {
-      color: var(--text);
-      font-weight: 700;
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #93c5fd;
     }
 
-    /* Switcher Bar */
-    .mode-bar {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 6px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 6px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .mode-btn.active {
+    .notes-box {
       background: var(--soft);
-      color: var(--text);
-    }
-
-    .dot-soon {
-      font-size: 0.65rem;
-      background: #fef3c7;
-      color: #b45309;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    /* Insta Post Card */
-    .post-card {
-      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .post-head {
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .post-author {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mini-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--ig-grad);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .post-title {
+      border-radius: 11px;
+      padding: 12px;
       font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
+      line-height: 1.58;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
     }
 
-    .post-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .post-media {
-      background: #f9fafb;
-      padding: 14px;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .diagram-canvas {
+    .diagram-box {
       background: #111827;
       color: #e0f2fe;
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 11px;
+      padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.76rem;
       line-height: 1.42;
-      overflow-x: auto;
       white-space: pre;
+      overflow-x: auto;
     }
 
-    .post-actions {
-      padding: 10px 14px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .unit-item {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      background: #fff;
     }
 
-    .action-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .post-body {
-      padding: 4px 14px 14px;
-    }
-
-    .notes-text {
+    .unit-title {
       font-size: 0.88rem;
-      line-height: 1.56;
-      color: var(--text);
-      white-space: pre-wrap;
-      margin-top: 8px;
+      font-weight: 750;
     }
 
-    /* Topic Pills inside Notes */
-    .topic-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .unit-topics {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .mcq-box {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px;
       margin-bottom: 10px;
     }
 
-    .t-pill {
-      background: var(--soft);
-      color: var(--text);
-      border: 1px solid #e5e7eb;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .t-pill.active {
-      background: #111827;
-      color: #fff;
-      border-color: #111827;
-    }
-
-    /* Quiz Styling */
-    .quiz-item {
-      padding: 14px;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .quiz-item:last-child {
-      border-bottom: none;
-    }
-
-    .q-text {
-      font-size: 0.9rem;
+    .mcq-q {
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .opt-list {
+    .mcq-opts {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .opt-choice {
-      background: #fff;
+    .mcq-opt {
+      background: var(--soft);
       color: var(--text);
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 9px 12px;
+      border-radius: 8px;
+      padding: 8px 10px;
       text-align: left;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 500;
     }
 
-    .opt-choice.selected {
-      border-color: var(--ig-blue);
-      background: #eff6ff;
-      font-weight: 600;
-    }
-
-    .opt-choice.correct {
-      border-color: var(--ok);
-      background: #f0fdf4;
-      color: #166534;
+    .mcq-opt.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
       font-weight: 700;
     }
 
-    .opt-choice.wrong {
-      border-color: var(--err);
-      background: #fef2f2;
-      color: #991b1b;
-      font-weight: 600;
+    .mcq-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
     }
 
-    .exp-note {
-      margin-top: 8px;
-      font-size: 0.79rem;
-      color: var(--muted);
+    .mcq-opt.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
       background: var(--soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-
-    /* Coming Soon Box */
-    .soon-card {
-      padding: 16px;
-    }
-
-    .soon-banner {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-    }
-
-    textarea {
-      width: 100%;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
       background: var(--soft);
-      color: var(--muted);
-      min-height: 76px;
-      resize: none;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      outline: none;
     }
 
-    .status-line {
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+      gap: 4px;
+    }
+
+    .nav-item {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status-msg {
       font-size: 0.78rem;
-      padding: 6px 14px 12px;
+      margin-top: 6px;
       color: var(--muted);
     }
 
-    .status-line.ok { color: var(--ok); font-weight: 600; }
-    .status-line.err { color: var(--err); font-weight: 600; }
+    .status-msg.ok { color: var(--ok); font-weight: 600; }
+    .status-msg.err { color: var(--err); font-weight: 600; }
+    .status-msg.warn { color: var(--warn); font-weight: 600; }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- Insta-style Top Header -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <div class="brand-wrap">
-        <div class="brand-ring">
-          <div class="brand-inner">RN</div>
-        </div>
-        <span class="brand-name">RUHS Nursing Pro</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <div class="brand-dot">RN</div>
+        <span>RUHS</span>
       </div>
 
-      <div class="nav-right">
-        <span id="creditPill" class="chip-pill credits hidden">10/10</span>
-        <span id="userPill" class="chip-pill hidden"></span>
-        <button id="googleLoginBtn" type="button" class="btn-ig btn-sm">Continue with Google</button>
-        <button id="googleLogoutBtn" type="button" class="btn-outline btn-sm hidden">Sign Out</button>
+      <div class="search-box">
+        <input id="notesSearchInput" type="search" class="search-input" placeholder="Search notes & diagrams..." />
       </div>
+
+      <button id="topProfileBtn" type="button" class="profile-trigger">
+        <span id="topAvatar" class="avatar-circle">G</span>
+        <span id="topProfileLabel">Profile</span>
+      </button>
     </div>
   </header>
 
-  <main class="feed-wrap">
-    <!-- Subject Stories Strip -->
-    <section class="stories-card" aria-label="Subjects">
-      <button type="button" class="story-item active" data-subject="Anatomy">
-        <div class="story-ring"><div class="story-avatar">AN</div></div>
-        <span class="story-label">Anatomy</span>
-      </button>
-      <button type="button" class="story-item" data-subject="Physiology">
-        <div class="story-ring"><div class="story-avatar">PH</div></div>
-        <span class="story-label">Physiology</span>
-      </button>
-      <button type="button" class="story-item" data-subject="Applied Sociology">
-        <div class="story-ring"><div class="story-avatar">SO</div></div>
-        <span class="story-label">Sociology</span>
-      </button>
-      <button type="button" class="story-item" data-subject="Psychology">
-        <div class="story-ring"><div class="story-avatar">PS</div></div>
-        <span class="story-label">Psychology</span>
-      </button>
-    </section>
-
-    <!-- 3-Tab Switcher -->
-    <section class="mode-bar" aria-label="Sections">
-      <button type="button" class="mode-btn active" data-view="notesView">Notes & Diagrams</button>
-      <button type="button" class="mode-btn" data-view="mockView">Mock Test</button>
-      <button type="button" class="mode-btn" data-view="aiView">AI Search <span class="dot-soon">Soon</span></button>
-    </section>
-
-    <!-- VIEW 1: Insta-style Notes & Diagram Post Card -->
-    <section id="notesView" class="post-card">
-      <div class="post-head">
-        <div class="post-author">
-          <div class="mini-avatar">RN</div>
+  <main class="main-wrap">
+    <section id="profileCard" class="card hidden">
+      <div class="profile-header">
+        <div id="profileBigAvatar" class="profile-big-avatar">RN</div>
+        <div class="profile-stats">
           <div>
-            <div id="postSubjectTitle" class="post-title">Anatomy • RUHS 1st Sem</div>
-            <div id="postTopicMeta" class="post-sub">0 Credits • Ready Notes & Diagram</div>
+            <div class="stat-num">4</div>
+            <div class="stat-lbl">Subjects</div>
+          </div>
+          <div>
+            <div id="statCredits" class="stat-num">10/10</div>
+            <div class="stat-lbl">Credits</div>
+          </div>
+          <div>
+            <div class="stat-num">1st Sem</div>
+            <div class="stat-lbl">RUHS</div>
           </div>
         </div>
-        <span class="chip-pill credits">0 Credits</span>
       </div>
 
-      <div class="post-body" style="padding-top:10px; padding-bottom:6px;">
-        <div id="topicPillsContainer" class="topic-pills"></div>
+      <div class="profile-bio">
+        <div id="profileDisplayName" class="profile-name">ruhs_nursingpro</div>
+        <div id="profileSubText" class="profile-sub">B.Sc. Nursing 1st Year • Notes, Diagrams & Mock Tests</div>
       </div>
 
-      <div id="diagramContainer" class="post-media">
-        <div id="diagramPre" class="diagram-canvas"></div>
+      <div class="profile-btns">
+        <button id="googleSignInBtn" type="button" class="btn-primary btn-sm">Continue with Google</button>
+        <button id="googleSignOutBtn" type="button" class="btn-secondary btn-sm hidden">Sign Out</button>
+        <button id="langToggleBtn" type="button" class="btn-secondary btn-sm">Language: English</button>
+        <button id="closeProfileBtn" type="button" class="btn-secondary btn-sm">Close</button>
       </div>
+      <div id="authStatusText" class="status-msg"></div>
+    </section>
 
-      <div class="post-actions">
-        <div class="action-left">
-          <button type="button" id="toggleViewModeBtn" class="btn-outline btn-sm">Diagram Only</button>
-          <button type="button" id="copyPostBtn" class="btn-outline btn-sm">Copy Notes</button>
-        </div>
-        <span id="activeTopicHeading" class="post-sub" style="font-weight:700; color:#111827;"></span>
-      </div>
-
-      <div id="notesContainer" class="post-body">
-        <div id="notesPre" class="notes-text"></div>
+    <section class="card" style="padding:10px 14px;">
+      <div id="subjectChips" class="chip-row" style="margin-bottom:0;">
+        <button type="button" class="chip active" data-subject="Anatomy">Anatomy</button>
+        <button type="button" class="chip" data-subject="Physiology">Physiology</button>
+        <button type="button" class="chip" data-subject="Applied Sociology">Applied Sociology</button>
+        <button type="button" class="chip" data-subject="Psychology">Psychology</button>
       </div>
     </section>
 
-    <!-- VIEW 2: Mock Test Feed Card -->
-    <section id="mockView" class="post-card hidden">
-      <div class="post-head">
-        <div class="post-author">
-          <div class="mini-avatar">MCQ</div>
-          <div>
-            <div class="post-title">RUHS Mock Test</div>
-            <div id="mockSubInfo" class="post-sub">Practice MCQs with instant explanation</div>
-          </div>
-        </div>
-        <span id="mockScorePill" class="chip-pill credits">Score: 0/0</span>
-      </div>
-
-      <div id="mockQuestionsList"></div>
-
-      <div class="post-actions" style="padding:12px 14px;">
-        <div class="action-left">
-          <button type="button" id="checkQuizBtn" class="btn-ig btn-sm">Submit Quiz</button>
-          <button type="button" id="clearQuizBtn" class="btn-outline btn-sm">Reset</button>
+    <section id="tab-notes" class="card">
+      <div class="section-head">
+        <span id="notesHeading" class="section-title">Notes & Diagrams</span>
+        <div style="display:flex; gap:6px;">
+          <button id="toggleDiagramBtn" type="button" class="btn-secondary btn-sm">Diagram Only</button>
+          <button id="copyNoteBtn" type="button" class="btn-secondary btn-sm">Copy</button>
         </div>
       </div>
-      <div id="mockStatusMsg" class="status-line"></div>
+
+      <div id="topicChips" class="chip-row"></div>
+      <div id="notesTextBox" class="notes-box"></div>
+      <div id="diagramTextBox" class="diagram-box"></div>
     </section>
 
-    <!-- VIEW 3: AI Search Coming Soon Card -->
-    <section id="aiView" class="post-card hidden">
-      <div class="post-head">
-        <div class="post-author">
-          <div class="mini-avatar">AI</div>
-          <div>
-            <div class="post-title">AI Search & Generator</div>
-            <div class="post-sub">Feature update in progress</div>
-          </div>
-        </div>
-        <span class="chip-pill soon">Coming Soon</span>
+    <section id="tab-units" class="card hidden">
+      <div class="section-head">
+        <span id="unitsHeading" class="section-title">Syllabus Units</span>
+        <span class="muted">RUHS 1st Sem</span>
       </div>
-
-      <div class="soon-card">
-        <div class="soon-banner">
-          <strong>AI Search — Coming Soon</strong><br />
-          Live AI generation abhi band hai. Notes, Diagrams aur Mock Test upar ke tabs mein poori tarah chal rahe hain.
-        </div>
-        <textarea disabled placeholder="AI Search coming soon..."></textarea>
-        <div style="margin-top:10px;">
-          <button type="button" class="btn-outline btn-sm" disabled>Search Coming Soon</button>
-        </div>
-      </div>
+      <div id="unitsListBox"></div>
     </section>
 
-    <div id="authDebugStatus" class="status-line" style="padding-left:4px;"></div>
+    <section id="tab-mocktest" class="card hidden">
+      <div class="section-head">
+        <span id="mockHeading" class="section-title">Mock Test</span>
+        <span id="mockScoreText" class="muted" style="font-weight:700;">Score: 0/0</span>
+      </div>
+      <div id="mockListBox"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="submitMockBtn" type="button" class="btn-primary btn-sm">Check Score</button>
+        <button id="resetMockBtn" type="button" class="btn-secondary btn-sm">Reset</button>
+      </div>
+      <div id="mockMsg" class="status-msg"></div>
+    </section>
+
+    <section id="tab-chat" class="card hidden">
+      <div class="section-head">
+        <span id="chatHeading" class="section-title">Study Chat</span>
+        <button id="chatLangBtn" type="button" class="btn-secondary btn-sm">EN / HI</button>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" class="chat-input" placeholder="Ask about notes, units, or mock test..." />
+        <button type="submit" class="btn-primary btn-sm">Send</button>
+      </form>
+      <div class="status-msg">Live AI Search: Coming Soon • Instant Notes & Study Helper Active</div>
+    </section>
   </main>
+
+  <nav class="bottom-nav" aria-label="Dynamic Dashboard">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-tab="tab-notes">
+        <span>Notes</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tab-units">
+        <span>Units</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tab-mocktest">
+        <span>Mock Test</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tab-chat">
+        <span>Chat</span>
+      </button>
+    </div>
+  </nav>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -654,208 +621,179 @@
 
     const DAILY_CREDIT_LIMIT = 10;
 
-    const NOTES_DATA = {
-      "Anatomy": [
-        {
-          id: "cell",
-          shortLabel: "Cell & Organelles",
-          title: "Human Cell & Organelles",
-          diagram: `+---------------------------------------+
-|       PLASMA MEMBRANE (Bilayer)       |
-|  [Mitochondria] ---> ATP Energy       |
-|                                       |
-|        +--------------------+         |
-|        |      NUCLEUS       |         |
-|        +---------+----------+         |
-|                  | mRNA               |
-|                  v                    |
-|        [Rough ER + Ribosomes]         |
-|                  | Proteins           |
-|                  v                    |
-|        [Golgi Body] ---> Packaging    |
-+---------------------------------------+`,
-          notes: `• Cell: Basic structural & functional unit of the body.
-• Plasma Membrane: Regulates selective transport.
-• Mitochondria: Powerhouse of the cell (ATP synthesis).
-• Nucleus: Contains DNA & controls cell activities.
-• Ribosomes & Rough ER: Protein synthesis.
-• Golgi Apparatus: Modifies & packages proteins.`
-        },
-        {
-          id: "heart",
-          shortLabel: "Heart & Circulation",
-          title: "Heart Chambers & Blood Flow",
-          diagram: `  [Body Venous Blood]
-          |
-          v
-   [Right Atrium] --(Tricuspid)--> [Right Ventricle]
-                                         |
-                                    (Pulmonary)
-                                         v
-                                   [Lungs: O2]
-                                         |
-                                   (Pulm. Veins)
-                                         v
-   [Aorta -> Body] <--(Aortic)-- [Left Ventricle] <--(Mitral)-- [Left Atrium]`,
-          notes: `• 4 Chambers: Right/Left Atrium & Right/Left Ventricle.
-• Left Ventricle has thickest wall (pumps to systemic circulation).
-• Tricuspid & Mitral (Bicuspid) = AV valves.
-• Pulmonary & Aortic = Semilunar valves.`
-        }
-      ],
-      "Physiology": [
-        {
-          id: "cardiac",
-          shortLabel: "Cardiac Cycle",
-          title: "Cardiac Cycle & Conduction",
-          diagram: `  [SA Node: 70-80/min]
-          |
-          v
-  [AV Node: 0.1s delay]
-          |
-          v
-  [Bundle of His] ---> [R/L Bundle Branches]
-                                |
-                                v
-                       [Purkinje Fibers]
-
-  Cycle (at 75 bpm = 0.8s):
-  Atrial Systole (0.1s) + Ventricular Systole (0.3s) + Diastole (0.4s)`,
-          notes: `• Normal Cardiac Cycle = 0.8 sec (at 75 bpm).
-• SA Node = Natural pacemaker.
-• AV Node delays impulse so atria empty into ventricles.
-• 'LUB' = Closure of AV valves; 'DUB' = Closure of semilunar valves.`
-        },
-        {
-          id: "homeostasis",
-          shortLabel: "Homeostasis",
-          title: "Negative Feedback Loop",
-          diagram: `  [Change / Stimulus]
-          |
-          v
-  [Receptor / Sensor]
-          |
-          v
-  [Control Center] ---> [Effector] ---> [Restores Normal State]`,
-          notes: `• Homeostasis keeps internal environment stable.
-• Negative feedback opposes initial change (e.g., body temp ~37°C, blood glucose).
-• Positive feedback amplifies change (e.g., childbirth oxytocin).`
-        }
-      ],
-      "Applied Sociology": [
-        {
-          id: "socialization",
-          shortLabel: "Socialization",
-          title: "Socialization & Agencies",
-          diagram: `            [ INDIVIDUAL ]
-                  |
-     +------------+------------+
-     |            |            |
-     v            v            v
-[Family]    [School/Coll] [Peer Group]
-(Primary)    (Secondary)   (Norms)
-                  |
-                  v
-           [Mass Media]`,
-          notes: `• Socialization: Lifelong learning of norms, values & roles.
-• Primary: Family (early childhood).
-• Secondary: School, college, peers, workplace.
-• Anticipatory: Preparing for future roles (e.g., nursing ethics).`
-        },
-        {
-          id: "family",
-          shortLabel: "Family Role",
-          title: "Family Types & Health Role",
-          diagram: `         [ FAMILY ]
-             |
-     +-------+-------+
-     |               |
-     v               v
-[Types]         [Health Care]
-* Nuclear       * Nutrition
-* Joint         * Emotional Support`,
-          notes: `• Nuclear: Parents & unmarried children.
-• Joint: Multiple generations living together.
-• Health role: Nutrition, hygiene, emotional support & recovery care.`
-        }
-      ],
-      "Psychology": [
-        {
-          id: "maslow",
-          shortLabel: "Maslow Pyramid",
-          title: "Maslow's Hierarchy of Needs",
-          diagram: `          /         /  \     5. Self-Actualization
-        /----       /      \   4. Esteem
-      /--------     /          \ 3. Love & Belonging
-    /------------   /              \ 2. Safety & Security
-  /---------------- /                  \ 1. Physiological (Top Nursing Priority)`,
-          notes: `• Bottom-to-top priority in nursing care.
-• Level 1 (Physiological): Air, water, food, sleep (1st priority).
-• Level 2 (Safety): Infection control, fall prevention.
-• Levels 3–5: Belongingness, Esteem, Self-actualization.`
-        },
-        {
-          id: "defense",
-          shortLabel: "Defense Mech.",
-          title: "Ego Defense Mechanisms",
-          diagram: `  [Anxiety] ---> [Unconscious Ego Defense]
-                    |-- Denial (Refusal)
-                    |-- Repression (Forgetting)
-                    |-- Projection (Blaming others)
-                    +-- Sublimation (Healthy outlet)`,
-          notes: `• Unconscious coping strategies used to reduce anxiety.
-• Denial: Rejecting reality of illness.
-• Repression: Pushing painful thoughts out of awareness.
-• Sublimation: Channeling stress into constructive activity.`
-        }
-      ]
-    };
-
-    const QUIZ_BANK = {
-      "Anatomy": [
-        {
-          q: "Which valve lies between the left atrium and left ventricle?",
-          options: ["Tricuspid valve", "Bicuspid (Mitral) valve", "Pulmonary valve", "Aortic valve"],
-          answer: 1,
-          exp: "Mitral (bicuspid) valve sits between the left atrium and left ventricle."
-        },
-        {
-          q: "Which organelle is known as the powerhouse of the cell?",
-          options: ["Lysosome", "Ribosome", "Mitochondria", "Golgi apparatus"],
-          answer: 2,
-          exp: "Mitochondria produce ATP energy for cellular work."
-        }
-      ],
-      "Physiology": [
-        {
-          q: "Duration of one cardiac cycle at 75 beats/min is:",
-          options: ["0.5 sec", "0.8 sec", "1.0 sec", "1.2 sec"],
-          answer: 1,
-          exp: "60 / 75 = 0.8 seconds."
-        },
-        {
-          q: "Natural pacemaker of the heart is:",
-          options: ["AV Node", "SA Node", "Purkinje fibers", "Bundle of His"],
-          answer: 1,
-          exp: "SA node initiates normal cardiac impulse."
-        }
-      ],
-      "Applied Sociology": [
-        {
-          q: "Most important primary agency of socialization is:",
-          options: ["Family", "Mass media", "Club", "Workplace"],
-          answer: 0,
-          exp: "Family shapes early personality, values, and language."
-        }
-      ],
-      "Psychology": [
-        {
-          q: "Highest priority need in Maslow's hierarchy for a sick patient:",
-          options: ["Esteem", "Physiological", "Love", "Self-actualization"],
-          answer: 1,
-          exp: "Basic physiological needs (air, water, breathing) come first."
-        }
-      ]
+    const DATA = {
+      "Anatomy": {
+        notes: [
+          {
+            id: "cell",
+            label: "Cell",
+            en: "Cell: Structural & functional unit of life.
+• Plasma membrane: Selective entry/exit.
+• Mitochondria: ATP energy powerhouse.
+• Nucleus: DNA & cellular control.
+• Ribosomes & Rough ER: Protein synthesis.",
+            hi: "Cell (कोशिका): शरीर की संरचनात्मक और क्रियात्मक इकाई है।
+• Plasma membrane: पदार्थों का आवागमन नियंत्रित करती है।
+• Mitochondria: ATP ऊर्जा बनाती है।
+• Nucleus: DNA और नियंत्रण केंद्र।
+• Ribosomes & Rough ER: प्रोटीन निर्माण।",
+            diagram: `  [Plasma Membrane]
+     |-- Mitochondria ---> ATP
+     |-- Nucleus (DNA) ---> mRNA ---> [Rough ER] ---> Protein`
+          },
+          {
+            id: "heart",
+            label: "Heart",
+            en: "Heart: 4 chambers & 4 valves.
+• Right Atrium -> Tricuspid -> Right Ventricle -> Lungs.
+• Lungs -> Left Atrium -> Mitral -> Left Ventricle -> Aorta.",
+            hi: "Heart (हृदय): 4 कक्ष और 4 वाल्व होते हैं।
+• Right Atrium -> Tricuspid -> Right Ventricle -> फेफड़े।
+• फेफड़े -> Left Atrium -> Mitral -> Left Ventricle -> महाधमनी (Aorta)।",
+            diagram: `  [RA] --(Tricuspid)--> [RV] --(Pulmonary)--> [Lungs]
+   ^                                                  |
+   +---(Mitral)-- [LA] <--(Pulm. Veins)--------------+
+                   |
+               [LV] --(Aortic)--> [Body]`
+          }
+        ],
+        units: [
+          { unit: "Unit 1", title: "Introduction to Anatomical Terms & Cell", topics: "Body planes, cavities, cell organelles, tissues" },
+          { unit: "Unit 2", title: "Cardiovascular & Respiratory System", topics: "Heart, blood vessels, lungs, pleura" },
+          { unit: "Unit 3", title: "Musculoskeletal & Nervous System", topics: "Bones, joints, brain, spinal cord" }
+        ],
+        mcqs: [
+          { q: "Valve between left atrium and left ventricle?", opts: ["Tricuspid", "Mitral (Bicuspid)", "Aortic", "Pulmonary"], ans: 1 },
+          { q: "Powerhouse of the cell is?", opts: ["Golgi", "Lysosome", "Mitochondria", "Ribosome"], ans: 2 }
+        ]
+      },
+      "Physiology": {
+        notes: [
+          {
+            id: "cardiac-cycle",
+            label: "Cardiac Cycle",
+            en: "Cardiac Cycle (0.8s at 75 bpm):
+• Atrial systole: 0.1s
+• Ventricular systole: 0.3s ('LUB')
+• Joint diastole: 0.4s ('DUB')
+• SA Node is the natural pacemaker.",
+            hi: "Cardiac Cycle (75 bpm पर 0.8 सेकंड):
+• Atrial systole: 0.1s
+• Ventricular systole: 0.3s ('LUB' ध्वनि)
+• Joint diastole: 0.4s ('DUB' ध्वनि)
+• SA Node प्राकृतिक पेसमेकर है।",
+            diagram: `  [SA Node] -> [AV Node] -> [Bundle of His] -> [Purkinje Fibers]
+  0.8s Cycle = Atrial Systole (0.1s) + Ventricular (0.3s) + Diastole (0.4s)`
+          },
+          {
+            id: "homeostasis",
+            label: "Homeostasis",
+            en: "Homeostasis: Maintaining internal stability.
+• Negative feedback opposes change (temp ~37°C, blood sugar).
+• Positive feedback amplifies change (labor contractions).",
+            hi: "Homeostasis: आंतरिक संतुलन बनाए रखना।
+• Negative feedback बदलाव को रोकता है (तापमान 37°C, शुगर)।
+• Positive feedback बदलाव बढ़ाता है (प्रसव संकुचन)।",
+            diagram: `  [Stimulus] -> [Receptor] -> [Control Center] -> [Effector] -> [Balance]`
+          }
+        ],
+        units: [
+          { unit: "Unit 1", title: "Cell Physiology & Homeostasis", topics: "Transport across membrane, feedback loops" },
+          { unit: "Unit 2", title: "Blood & Cardiovascular Physiology", topics: "RBC, WBC, platelets, cardiac output, BP" },
+          { unit: "Unit 3", title: "Respiration, Renal & Neuro Physiology", topics: "Lung volumes, nephron, synapse, reflexes" }
+        ],
+        mcqs: [
+          { q: "Normal cardiac cycle duration at 75/min is?", opts: ["0.5s", "0.8s", "1.0s", "1.2s"], ans: 1 },
+          { q: "Natural pacemaker of heart?", opts: ["AV Node", "SA Node", "Bundle of His", "Chordae"], ans: 1 }
+        ]
+      },
+      "Applied Sociology": {
+        notes: [
+          {
+            id: "socialization",
+            label: "Socialization",
+            en: "Socialization: Learning norms, values & roles.
+• Primary: Family
+• Secondary: School, college, peers
+• Anticipatory: Preparing for future nursing role",
+            hi: "Socialization (समाजीकरण): समाज के नियम, मूल्य और भूमिकाएँ सीखना।
+• Primary: परिवार
+• Secondary: स्कूल, कॉलेज, साथी
+• Anticipatory: भविष्य की नर्सिंग भूमिका की तैयारी",
+            diagram: `  [Individual] ---> Family (Primary)
+               ---> School/College (Secondary)
+               ---> Future Nursing Role (Anticipatory)`
+          },
+          {
+            id: "family",
+            label: "Family",
+            en: "Family: Core social unit affecting health.
+• Nuclear vs Joint family.
+• Supports nutrition, hygiene, recovery & emotional care.",
+            hi: "Family (परिवार): स्वास्थ्य को प्रभावित करने वाली मुख्य इकाई।
+• Nuclear और Joint परिवार।
+• पोषण, स्वच्छता और मानसिक सहारे में भूमिका।",
+            diagram: `  [Family] ---> Nutrition & Hygiene
+           ---> Emotional & Recovery Support`
+          }
+        ],
+        units: [
+          { unit: "Unit 1", title: "Introduction to Sociology & Society", topics: "Culture, society, community, social groups" },
+          { unit: "Unit 2", title: "Socialization, Family & Marriage", topics: "Types of socialization, family functions, kinship" },
+          { unit: "Unit 3", title: "Social Stratification & Health", topics: "Caste, class, social change, medical sociology" }
+        ],
+        mcqs: [
+          { q: "Most important primary agency of socialization?", opts: ["Media", "Family", "Club", "Office"], ans: 1 },
+          { q: "Preparing for future nursing ethics is?", opts: ["Resocialization", "Anticipatory", "Isolation", "Deviance"], ans: 1 }
+        ]
+      },
+      "Psychology": {
+        notes: [
+          {
+            id: "maslow",
+            label: "Maslow Needs",
+            en: "Maslow's Hierarchy (Bottom to Top):
+1. Physiological (Air, water, food — Top priority)
+2. Safety & Security
+3. Love & Belonging
+4. Esteem
+5. Self-Actualization",
+            hi: "Maslow आवश्यकता पदानुक्रम (नीचे से ऊपर):
+1. Physiological (हवा, पानी, भोजन — सर्वोच्च प्राथमिकता)
+2. Safety (सुरक्षा)
+3. Love & Belonging (अपनापन)
+4. Esteem (सम्मान)
+5. Self-Actualization (आत्म-सिद्धि)",
+            diagram: `      /\        5. Self-Actualization
+     /  \       4. Esteem
+    /----\      3. Love & Belonging
+   /      \     2. Safety
+  /--------\    1. Physiological (1st Priority)`
+          },
+          {
+            id: "defense",
+            label: "Defense Mech.",
+            en: "Ego Defense Mechanisms (Unconscious):
+• Denial: Refusing reality.
+• Repression: Forgetting painful thoughts.
+• Sublimation: Channeling energy positively.",
+            hi: "रक्षा युक्तियाँ (अचेतन):
+• Denial: वास्तविकता को नकारना।
+• Repression: कष्टदायक बातें दबाना।
+• Sublimation: ऊर्जा को सकारात्मक दिशा देना।",
+            diagram: `  [Stress/Anxiety] ---> Denial | Repression | Sublimation`
+          }
+        ],
+        units: [
+          { unit: "Unit 1", title: "Introduction to Psychology in Nursing", topics: "Scope, branches, behavior, observation" },
+          { unit: "Unit 2", title: "Learning, Memory, Motivation & Emotion", topics: "Conditioning, forgetting, Maslow, stress" },
+          { unit: "Unit 3", title: "Personality, Defense & Mental Health", topics: "Freud, defense mechanisms, adjustment" }
+        ],
+        mcqs: [
+          { q: "Top nursing priority in Maslow's hierarchy?", opts: ["Esteem", "Physiological", "Love", "Self-actualization"], ans: 1 },
+          { q: "Denying a serious diagnosis is?", opts: ["Denial", "Projection", "Humor", "Regression"], ans: 0 }
+        ]
+      }
     };
 
     const app = initializeApp(firebaseConfig);
@@ -863,203 +801,315 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    const creditPill = document.getElementById("creditPill");
-    const userPill = document.getElementById("userPill");
-    const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const googleLogoutBtn = document.getElementById("googleLogoutBtn");
-    const authDebugStatus = document.getElementById("authDebugStatus");
-
-    // Subject & View State
+    let lang = "en";
     let currentSubject = "Anatomy";
-    let currentTopic = NOTES_DATA["Anatomy"][0];
-    let diagramOnlyMode = false;
+    let currentNoteObj = DATA["Anatomy"].notes[0];
+    let diagramOnly = false;
+    let selectedMcq = {};
+    let mcqChecked = false;
 
-    const storyItems = document.querySelectorAll(".story-item");
-    const modeBtns = document.querySelectorAll(".mode-btn");
-    const views = {
-      notesView: document.getElementById("notesView"),
-      mockView: document.getElementById("mockView"),
-      aiView: document.getElementById("aiView")
+    const notesSearchInput = document.getElementById("notesSearchInput");
+    const topProfileBtn = document.getElementById("topProfileBtn");
+    const topAvatar = document.getElementById("topAvatar");
+    const topProfileLabel = document.getElementById("topProfileLabel");
+
+    const profileCard = document.getElementById("profileCard");
+    const profileBigAvatar = document.getElementById("profileBigAvatar");
+    const profileDisplayName = document.getElementById("profileDisplayName");
+    const profileSubText = document.getElementById("profileSubText");
+    const statCredits = document.getElementById("statCredits");
+    const googleSignInBtn = document.getElementById("googleSignInBtn");
+    const googleSignOutBtn = document.getElementById("googleSignOutBtn");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const closeProfileBtn = document.getElementById("closeProfileBtn");
+    const authStatusText = document.getElementById("authStatusText");
+
+    const subjectChips = document.querySelectorAll("#subjectChips .chip");
+    const topicChips = document.getElementById("topicChips");
+    const notesTextBox = document.getElementById("notesTextBox");
+    const diagramTextBox = document.getElementById("diagramTextBox");
+    const toggleDiagramBtn = document.getElementById("toggleDiagramBtn");
+    const copyNoteBtn = document.getElementById("copyNoteBtn");
+
+    const unitsListBox = document.getElementById("unitsListBox");
+    const mockListBox = document.getElementById("mockListBox");
+    const mockScoreText = document.getElementById("mockScoreText");
+    const submitMockBtn = document.getElementById("submitMockBtn");
+    const resetMockBtn = document.getElementById("resetMockBtn");
+    const mockMsg = document.getElementById("mockMsg");
+
+    const chatLangBtn = document.getElementById("chatLangBtn");
+    const chatLog = document.getElementById("chatLog");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    const navItems = document.querySelectorAll(".nav-item");
+    const tabPanels = {
+      "tab-notes": document.getElementById("tab-notes"),
+      "tab-units": document.getElementById("tab-units"),
+      "tab-mocktest": document.getElementById("tab-mocktest"),
+      "tab-chat": document.getElementById("tab-chat")
     };
 
-    const postSubjectTitle = document.getElementById("postSubjectTitle");
-    const postTopicMeta = document.getElementById("postTopicMeta");
-    const topicPillsContainer = document.getElementById("topicPillsContainer");
-    const diagramPre = document.getElementById("diagramPre");
-    const notesContainer = document.getElementById("notesContainer");
-    const notesPre = document.getElementById("notesPre");
-    const activeTopicHeading = document.getElementById("activeTopicHeading");
-    const toggleViewModeBtn = document.getElementById("toggleViewModeBtn");
-    const copyPostBtn = document.getElementById("copyPostBtn");
-
-    function renderNotesView() {
-      const list = NOTES_DATA[currentSubject] || [];
-      if (!list.some(t => t.id === currentTopic?.id)) {
-        currentTopic = list[0] || null;
-      }
-
-      postSubjectTitle.textContent = `${currentSubject} • RUHS 1st Sem`;
-      postTopicMeta.textContent = currentTopic ? `${currentTopic.title} • 0 Credits` : "0 Credits";
-      activeTopicHeading.textContent = currentTopic ? currentTopic.title : "";
-
-      topicPillsContainer.innerHTML = "";
-      list.forEach(item => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `t-pill ${currentTopic && currentTopic.id === item.id ? "active" : ""}`;
-        b.textContent = item.shortLabel;
-        b.addEventListener("click", () => {
-          currentTopic = item;
-          renderNotesView();
-        });
-        topicPillsContainer.appendChild(b);
-      });
-
-      if (currentTopic) {
-        diagramPre.textContent = currentTopic.diagram;
-        notesPre.textContent = currentTopic.notes;
-      }
-
-      notesContainer.classList.toggle("hidden", diagramOnlyMode);
-      toggleViewModeBtn.textContent = diagramOnlyMode ? "Notes + Diagram" : "Diagram Only";
+    function appendChat(sender, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
     }
 
-    storyItems.forEach(item => {
-      item.addEventListener("click", () => {
-        storyItems.forEach(s => s.classList.remove("active"));
-        item.classList.add("active");
-        currentSubject = item.dataset.subject;
-        currentTopic = (NOTES_DATA[currentSubject] || [])[0] || null;
-        renderNotesView();
-        resetAndRenderQuiz();
-      });
-    });
+    function initChatGreeting() {
+      chatLog.innerHTML = "";
+      appendChat(
+        "bot",
+        lang === "hi"
+          ? "नमस्ते! किसी भी topic (जैसे heart, cell, socialization, maslow) का नाम लिखें। Live AI Search: Coming Soon।"
+          : "Hi! Type a topic name (like heart, cell, socialization, maslow) for quick notes. Live AI Search: Coming Soon."
+      );
+    }
 
-    modeBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        modeBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const targetView = btn.dataset.view;
-        Object.entries(views).forEach(([key, el]) => {
-          el.classList.toggle("hidden", key !== targetView);
+    function updateLangLabels() {
+      langToggleBtn.textContent = lang === "hi" ? "Language: हिंदी" : "Language: English";
+      notesSearchInput.placeholder = lang === "hi" ? "Notes व diagrams खोजें..." : "Search notes & diagrams...";
+      chatInput.placeholder = lang === "hi" ? "Topic या सवाल लिखें..." : "Ask about notes, units, or mock test...";
+      renderNotes(notesSearchInput.value);
+      initChatGreeting();
+    }
+
+    function renderNotes(filterQuery = "") {
+      const q = filterQuery.trim().toLowerCase();
+      let notesList = DATA[currentSubject].notes;
+
+      if (q) {
+        const matches = [];
+        Object.entries(DATA).forEach(([subj, obj]) => {
+          obj.notes.forEach(n => {
+            const hay = `${subj} ${n.label} ${n.en} ${n.hi}`.toLowerCase();
+            if (hay.includes(q)) matches.push({ ...n, subj });
+          });
         });
-      });
-    });
-
-    toggleViewModeBtn.addEventListener("click", () => {
-      diagramOnlyMode = !diagramOnlyMode;
-      renderNotesView();
-    });
-
-    copyPostBtn.addEventListener("click", async () => {
-      if (!currentTopic) return;
-      try {
-        await navigator.clipboard.writeText(`${currentTopic.title}
-
-${currentTopic.notes}
-
-${currentTopic.diagram}`);
-        copyPostBtn.textContent = "Copied";
-        setTimeout(() => { copyPostBtn.textContent = "Copy Notes"; }, 1300);
-      } catch {
-        authDebugStatus.textContent = "Clipboard copy blocked.";
+        if (matches.length > 0) {
+          notesList = matches;
+        }
       }
-    });
 
-    // Mock Quiz State
-    const mockSubInfo = document.getElementById("mockSubInfo");
-    const mockScorePill = document.getElementById("mockScorePill");
-    const mockQuestionsList = document.getElementById("mockQuestionsList");
-    const checkQuizBtn = document.getElementById("checkQuizBtn");
-    const clearQuizBtn = document.getElementById("clearQuizBtn");
-    const mockStatusMsg = document.getElementById("mockStatusMsg");
+      if (!notesList.some(n => n.id === currentNoteObj?.id)) {
+        currentNoteObj = notesList[0] || null;
+      }
 
-    let chosenQuiz = {};
-    let submittedQuiz = false;
+      topicChips.innerHTML = "";
+      notesList.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${currentNoteObj && currentNoteObj.id === item.id ? "active" : ""}`;
+        btn.textContent = item.subj ? `${item.label} (${item.subj})` : item.label;
+        btn.addEventListener("click", () => {
+          currentNoteObj = item;
+          renderNotes(notesSearchInput.value);
+        });
+        topicChips.appendChild(btn);
+      });
 
-    function renderQuizView() {
-      const qs = QUIZ_BANK[currentSubject] || [];
-      mockSubInfo.textContent = `${currentSubject} • ${qs.length} Questions`;
-      mockScorePill.textContent = `Score: 0/${qs.length}`;
-      mockQuestionsList.innerHTML = "";
+      if (currentNoteObj) {
+        notesTextBox.textContent = lang === "hi" ? currentNoteObj.hi : currentNoteObj.en;
+        diagramTextBox.textContent = currentNoteObj.diagram;
+      } else {
+        notesTextBox.textContent = lang === "hi" ? "कोई topic नहीं मिला।" : "No matching topic found.";
+        diagramTextBox.textContent = "";
+      }
 
-      qs.forEach((qObj, idx) => {
-        const block = document.createElement("div");
-        block.className = "quiz-item";
+      notesTextBox.classList.toggle("hidden", diagramOnly);
+      toggleDiagramBtn.textContent = diagramOnly ? (lang === "hi" ? "Notes + Diagram" : "Notes + Diagram") : (lang === "hi" ? "सिर्फ Diagram" : "Diagram Only");
+    }
 
-        const qt = document.createElement("div");
-        qt.className = "q-text";
-        qt.textContent = `${idx + 1}. ${qObj.q}`;
-        block.appendChild(qt);
+    function renderUnits() {
+      const units = DATA[currentSubject].units || [];
+      unitsListBox.innerHTML = "";
+      units.forEach(u => {
+        const div = document.createElement("div");
+        div.className = "unit-item";
+        div.innerHTML = `
+          <div class="unit-title">${u.unit}: ${u.title}</div>
+          <div class="unit-topics">${u.topics}</div>
+        `;
+        unitsListBox.appendChild(div);
+      });
+    }
 
-        const list = document.createElement("div");
-        list.className = "opt-list";
+    function renderMock() {
+      const mcqs = DATA[currentSubject].mcqs || [];
+      mockScoreText.textContent = `Score: 0/${mcqs.length}`;
+      mockListBox.innerHTML = "";
 
-        qObj.options.forEach((opt, oIdx) => {
-          const ob = document.createElement("button");
-          ob.type = "button";
-          ob.className = "opt-choice";
-          ob.textContent = `${String.fromCharCode(65 + oIdx)}. ${opt}`;
+      mcqs.forEach((m, idx) => {
+        const box = document.createElement("div");
+        box.className = "mcq-box";
 
-          if (chosenQuiz[idx] === oIdx) ob.classList.add("selected");
+        const qEl = document.createElement("div");
+        qEl.className = "mcq-q";
+        qEl.textContent = `${idx + 1}. ${m.q}`;
+        box.appendChild(qEl);
 
-          if (submittedQuiz) {
-            ob.disabled = true;
-            if (oIdx === qObj.answer) ob.classList.add("correct");
-            else if (chosenQuiz[idx] === oIdx) ob.classList.add("wrong");
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "mcq-opts";
+
+        m.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-opt";
+          btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+
+          if (selectedMcq[idx] === oIdx) btn.classList.add("selected");
+
+          if (mcqChecked) {
+            btn.disabled = true;
+            if (oIdx === m.ans) btn.classList.add("correct");
+            else if (selectedMcq[idx] === oIdx) btn.classList.add("wrong");
           } else {
-            ob.addEventListener("click", () => {
-              chosenQuiz[idx] = oIdx;
-              renderQuizView();
+            btn.addEventListener("click", () => {
+              selectedMcq[idx] = oIdx;
+              renderMock();
             });
           }
-          list.appendChild(ob);
+          optsWrap.appendChild(btn);
         });
 
-        block.appendChild(list);
-
-        if (submittedQuiz) {
-          const exp = document.createElement("div");
-          exp.className = "exp-note";
-          exp.textContent = qObj.exp;
-          block.appendChild(exp);
-        }
-
-        mockQuestionsList.appendChild(block);
+        box.appendChild(optsWrap);
+        mockListBox.appendChild(box);
       });
 
-      if (submittedQuiz) {
-        let right = 0;
-        qs.forEach((qObj, idx) => {
-          if (chosenQuiz[idx] === qObj.answer) right++;
+      if (mcqChecked) {
+        let score = 0;
+        mcqs.forEach((m, idx) => {
+          if (selectedMcq[idx] === m.ans) score++;
         });
-        mockScorePill.textContent = `Score: ${right}/${qs.length}`;
+        mockScoreText.textContent = `Score: ${score}/${mcqs.length}`;
       }
     }
 
-    function resetAndRenderQuiz() {
-      chosenQuiz = {};
-      submittedQuiz = false;
-      mockStatusMsg.textContent = "";
-      mockStatusMsg.className = "status-line";
-      renderQuizView();
-    }
-
-    checkQuizBtn.addEventListener("click", () => {
-      if (Object.keys(chosenQuiz).length === 0) {
-        mockStatusMsg.textContent = "Pehle koi option select karein.";
-        mockStatusMsg.className = "status-line err";
-        return;
-      }
-      submittedQuiz = true;
-      renderQuizView();
-      mockStatusMsg.textContent = "Quiz checked!";
-      mockStatusMsg.className = "status-line ok";
+    subjectChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        subjectChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentSubject = chip.dataset.subject;
+        currentNoteObj = DATA[currentSubject].notes[0];
+        selectedMcq = {};
+        mcqChecked = false;
+        mockMsg.textContent = "";
+        renderNotes(notesSearchInput.value);
+        renderUnits();
+        renderMock();
+      });
     });
 
-    clearQuizBtn.addEventListener("click", resetAndRenderQuiz);
+    notesSearchInput.addEventListener("input", () => {
+      navItems.forEach(n => n.classList.toggle("active", n.dataset.tab === "tab-notes"));
+      Object.entries(tabPanels).forEach(([k, el]) => el.classList.toggle("hidden", k !== "tab-notes"));
+      renderNotes(notesSearchInput.value);
+    });
 
-    // Google Sign-In (Popup with Redirect fallback for mobile/webviews)
+    toggleDiagramBtn.addEventListener("click", () => {
+      diagramOnly = !diagramOnly;
+      renderNotes(notesSearchInput.value);
+    });
+
+    copyNoteBtn.addEventListener("click", async () => {
+      if (!currentNoteObj) return;
+      const body = lang === "hi" ? currentNoteObj.hi : currentNoteObj.en;
+      try {
+        await navigator.clipboard.writeText(`${body}
+
+${currentNoteObj.diagram}`);
+        copyNoteBtn.textContent = lang === "hi" ? "कॉपी हुआ" : "Copied";
+        setTimeout(() => { copyNoteBtn.textContent = "Copy"; }, 1200);
+      } catch {
+        authStatusText.textContent = "Copy failed.";
+      }
+    });
+
+    submitMockBtn.addEventListener("click", () => {
+      if (Object.keys(selectedMcq).length === 0) {
+        mockMsg.textContent = lang === "hi" ? "पहले कोई विकल्प चुनें।" : "Select an option first.";
+        mockMsg.className = "status-msg err";
+        return;
+      }
+      mcqChecked = true;
+      renderMock();
+      mockMsg.textContent = lang === "hi" ? "स्कोर अपडेट हो गया।" : "Score checked.";
+      mockMsg.className = "status-msg ok";
+    });
+
+    resetMockBtn.addEventListener("click", () => {
+      selectedMcq = {};
+      mcqChecked = false;
+      mockMsg.textContent = "";
+      renderMock();
+    });
+
+    chatLangBtn.addEventListener("click", () => {
+      lang = lang === "en" ? "hi" : "en";
+      updateLangLabels();
+    });
+
+    langToggleBtn.addEventListener("click", () => {
+      lang = lang === "en" ? "hi" : "en";
+      updateLangLabels();
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendChat("user", text);
+      chatInput.value = "";
+
+      const queryLower = text.toLowerCase();
+      let found = null;
+      Object.entries(DATA).forEach(([subj, obj]) => {
+        obj.notes.forEach(n => {
+          if (
+            queryLower.includes(n.label.toLowerCase()) ||
+            n.en.toLowerCase().includes(queryLower) ||
+            n.hi.toLowerCase().includes(queryLower)
+          ) {
+            found = { ...n, subj };
+          }
+        });
+      });
+
+      if (found) {
+        appendChat("bot", `${found.subj} — ${found.label}:
+${lang === "hi" ? found.hi : found.en}`);
+      } else {
+        appendChat(
+          "bot",
+          lang === "hi"
+            ? "Live AI Search अभी Coming Soon है। Notes या Units में heart, cell, socialization या maslow देखें।"
+            : "Live AI Search is Coming Soon. Try topics like heart, cell, socialization, or maslow in Notes or Units."
+        );
+      }
+    });
+
+    navItems.forEach(btn => {
+      btn.addEventListener("click", () => {
+        navItems.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        Object.entries(tabPanels).forEach(([k, el]) => {
+          el.classList.toggle("hidden", k !== target);
+        });
+      });
+    });
+
+    topProfileBtn.addEventListener("click", () => {
+      profileCard.classList.toggle("hidden");
+    });
+
+    closeProfileBtn.addEventListener("click", () => {
+      profileCard.classList.add("hidden");
+    });
+
     function getISTDateKey() {
       const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Kolkata",
@@ -1073,13 +1123,12 @@ ${currentTopic.diagram}`);
       return `${y}-${m}-${d}`;
     }
 
-    async function syncUserCredits(user) {
+    async function syncCredits(user) {
       const todayIST = getISTDateKey();
-      const userRef = doc(db, "users", user.uid);
-      const snap = await getDoc(userRef);
-
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
       if (!snap.exists()) {
-        await setDoc(userRef, {
+        await setDoc(ref, {
           name: user.displayName || "Student",
           email: user.email || "",
           lastResetDate: todayIST,
@@ -1088,34 +1137,29 @@ ${currentTopic.diagram}`);
         });
         return DAILY_CREDIT_LIMIT;
       }
-
-      const data = snap.data();
-      if (data.lastResetDate !== todayIST) {
-        await setDoc(userRef, {
-          name: user.displayName || data.name || "Student",
-          email: user.email || data.email || "",
+      const d = snap.data();
+      if (d.lastResetDate !== todayIST) {
+        await setDoc(ref, {
           lastResetDate: todayIST,
           creditsRemaining: DAILY_CREDIT_LIMIT,
           updatedAt: serverTimestamp()
         }, { merge: true });
         return DAILY_CREDIT_LIMIT;
       }
-
-      return typeof data.creditsRemaining === "number" ? data.creditsRemaining : DAILY_CREDIT_LIMIT;
+      return typeof d.creditsRemaining === "number" ? d.creditsRemaining : DAILY_CREDIT_LIMIT;
     }
 
     getRedirectResult(auth).catch((err) => {
       if (err && err.message) {
-        authDebugStatus.textContent = `Login redirect notice: ${err.message}`;
-        authDebugStatus.className = "status-line err";
+        authStatusText.textContent = `Auth redirect: ${err.message}`;
+        authStatusText.className = "status-msg err";
       }
     });
 
-    googleLoginBtn.addEventListener("click", async () => {
-      googleLoginBtn.disabled = true;
-      authDebugStatus.textContent = "Opening Google sign-in...";
-      authDebugStatus.className = "status-line";
-
+    googleSignInBtn.addEventListener("click", async () => {
+      googleSignInBtn.disabled = true;
+      authStatusText.textContent = "Signing in with Google...";
+      authStatusText.className = "status-msg";
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
@@ -1129,52 +1173,62 @@ ${currentTopic.diagram}`);
           try {
             await signInWithRedirect(auth, provider);
             return;
-          } catch (redirErr) {
-            authDebugStatus.textContent = `Sign-in failed (${redirErr.code || "error"}): ${redirErr.message}`;
-            authDebugStatus.className = "status-line err";
+          } catch (rErr) {
+            authStatusText.textContent = `Sign-in failed: ${rErr.message}`;
+            authStatusText.className = "status-msg err";
           }
         } else {
-          authDebugStatus.textContent = `Sign-in failed (${code || "error"}): ${err.message}`;
-          authDebugStatus.className = "status-line err";
+          authStatusText.textContent = `Sign-in failed (${code}): ${err.message}`;
+          authStatusText.className = "status-msg err";
         }
       } finally {
-        googleLoginBtn.disabled = false;
+        googleSignInBtn.disabled = false;
       }
     });
 
-    googleLogoutBtn.addEventListener("click", async () => {
+    googleSignOutBtn.addEventListener("click", async () => {
       await signOut(auth);
-      authDebugStatus.textContent = "Signed out.";
-      authDebugStatus.className = "status-line";
+      authStatusText.textContent = "Signed out.";
+      authStatusText.className = "status-msg";
     });
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        googleLoginBtn.classList.add("hidden");
-        googleLogoutBtn.classList.remove("hidden");
-        userPill.textContent = (user.displayName || user.email || "Student").split(" ")[0];
-        userPill.classList.remove("hidden");
-        authDebugStatus.textContent = `Signed in as ${user.displayName || user.email}`;
-        authDebugStatus.className = "status-line ok";
+        const name = user.displayName || user.email || "Student";
+        const initial = name.trim().charAt(0).toUpperCase() || "S";
+        topAvatar.textContent = initial;
+        topProfileLabel.textContent = name.split(" ")[0];
+        profileBigAvatar.textContent = initial;
+        profileDisplayName.textContent = name;
+        profileSubText.textContent = user.email || "B.Sc. Nursing 1st Year";
+        googleSignInBtn.classList.add("hidden");
+        googleSignOutBtn.classList.remove("hidden");
+        authStatusText.textContent = "Signed in";
+        authStatusText.className = "status-msg ok";
 
         try {
-          const credits = await syncUserCredits(user);
-          creditPill.textContent = `${credits}/${DAILY_CREDIT_LIMIT}`;
-          creditPill.classList.remove("hidden");
+          const c = await syncCredits(user);
+          statCredits.textContent = `${c}/${DAILY_CREDIT_LIMIT}`;
         } catch (err) {
-          authDebugStatus.textContent = `Signed in, Firestore sync error: ${err.message}`;
-          authDebugStatus.className = "status-line err";
+          authStatusText.textContent = `Firestore error: ${err.message}`;
+          authStatusText.className = "status-msg err";
         }
       } else {
-        googleLoginBtn.classList.remove("hidden");
-        googleLogoutBtn.classList.add("hidden");
-        userPill.classList.add("hidden");
-        creditPill.classList.add("hidden");
+        topAvatar.textContent = "G";
+        topProfileLabel.textContent = "Profile";
+        profileBigAvatar.textContent = "RN";
+        profileDisplayName.textContent = "ruhs_nursingpro";
+        profileSubText.textContent = "B.Sc. Nursing 1st Year • Notes, Diagrams & Mock Tests";
+        statCredits.textContent = "10/10";
+        googleSignInBtn.classList.remove("hidden");
+        googleSignOutBtn.classList.add("hidden");
       }
     });
 
-    renderNotesView();
-    renderQuizView();
+    renderNotes();
+    renderUnits();
+    renderMock();
+    initChatGreeting();
   </script>
 </body>
 </html>
