@@ -3,135 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUHS Nursing Pro — Notes, Diagrams & Mock Tests</title>
+  <title>RUHS Nursing Pro — Study Feed</title>
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #101a2e;
-      --surface-2: #16233d;
-      --surface-3: #0a1222;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-ink: #041824;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --danger: #f87171;
-      --border: rgba(148, 163, 184, 0.18);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #dbdbdb;
+      --ig-grad: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      --ig-blue: #0095f6;
+      --ig-blue-hover: #1877f2;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
+      --soft: #f3f4f6;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background:
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.10), transparent 34%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
-      line-height: 1.5;
+      padding-bottom: 36px;
     }
 
-    .app-shell {
-      max-width: 880px;
+    /* Top Insta-style Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 540px;
       margin: 0 auto;
+      height: 56px;
+      padding: 0 14px;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .panel {
-      background: rgba(16, 26, 46, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .header {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      gap: 8px;
     }
 
-    .brand {
+    .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
     }
 
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--primary), #0284c7);
-      color: var(--primary-ink);
+    .brand-ring {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ig-grad);
+      padding: 2px;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      font-size: 1.2rem;
+    .brand-inner {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #dd2a7b;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
       font-weight: 750;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .brand p {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .pill {
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
+    .chip-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      background: var(--soft);
       color: var(--text);
+      border: 1px solid #e5e7eb;
       white-space: nowrap;
     }
 
-    .pill.credits {
-      color: var(--success);
-      border-color: rgba(34, 197, 94, 0.35);
-      background: rgba(34, 197, 94, 0.08);
+    .chip-pill.credits {
+      color: var(--ok);
+      background: #f0fdf4;
+      border-color: #bbf7d0;
     }
 
-    .pill.soon {
-      color: var(--warning);
-      border-color: rgba(245, 158, 11, 0.38);
-      background: rgba(245, 158, 11, 0.10);
+    .chip-pill.soon {
+      color: var(--warn);
+      background: #fffbeb;
+      border-color: #fde68a;
     }
 
     button {
       border: none;
-      border-radius: 11px;
-      padding: 10px 15px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: opacity 0.14s ease, background 0.14s ease, transform 0.1s ease;
     }
 
     button:active:not(:disabled) {
@@ -143,422 +138,491 @@
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-ink);
+    .btn-ig {
+      background: var(--ig-blue);
+      color: #fff;
     }
 
-    .btn-ghost {
-      background: var(--surface-2);
+    .btn-ig:hover:not(:disabled) {
+      background: var(--ig-blue-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
     }
 
-    .btn-small {
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      border-radius: 9px;
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
     }
 
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: var(--surface-3);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 9px 15px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--primary);
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-
-    .mini-tag {
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--warning);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .section-title h2 {
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
-
-    .hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .subject-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .chip {
-      background: var(--surface-3);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .chip.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--primary);
-      border-color: rgba(56, 189, 248, 0.5);
-    }
-
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .topic-card {
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px;
-      text-align: left;
-      color: var(--text);
+    .feed-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 12px 0;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Stories Bar */
+    .stories-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stories-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-item {
+      background: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 68px;
+      color: var(--text);
+    }
+
+    .story-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+      padding: 2.5px;
+      display: grid;
+      place-items: center;
+    }
+
+    .story-item.active .story-ring {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #dd2a7b;
+    }
+
+    .story-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .story-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .story-item.active .story-label {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Switcher Bar */
+    .mode-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .topic-card:hover, .topic-card.selected {
-      border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.08);
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
-    .topic-card-title {
-      font-size: 0.93rem;
+    .mode-btn.active {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .dot-soon {
+      font-size: 0.65rem;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 1px 6px;
+      border-radius: 999px;
       font-weight: 700;
     }
 
-    .topic-card-meta {
+    /* Insta Post Card */
+    .post-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .post-head {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ig-grad);
+      color: #fff;
       font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .post-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .post-sub {
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .study-viewer {
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .viewer-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .pre-box {
-      background: #060b16;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .post-media {
+      background: #f9fafb;
       padding: 14px;
-      white-space: pre-wrap;
-      font-size: 0.92rem;
-      line-height: 1.62;
-      overflow-x: auto;
+      border-bottom: 1px solid #f3f4f6;
     }
 
-    .diagram-box {
+    .diagram-canvas {
+      background: #111827;
+      color: #e0f2fe;
+      border-radius: 10px;
+      padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      color: #bae6fd;
+      font-size: 0.76rem;
+      line-height: 1.42;
+      overflow-x: auto;
+      white-space: pre;
     }
 
-    /* Mock Test Styles */
-    .quiz-card {
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
+    .post-actions {
+      padding: 10px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .quiz-q {
-      font-weight: 700;
-      font-size: 0.96rem;
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .post-body {
+      padding: 4px 14px 14px;
+    }
+
+    .notes-text {
+      font-size: 0.88rem;
+      line-height: 1.56;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-top: 8px;
+    }
+
+    /* Topic Pills inside Notes */
+    .topic-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
-    .quiz-options {
+    .t-pill {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .t-pill.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    /* Quiz Styling */
+    .quiz-item {
+      padding: 14px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .quiz-item:last-child {
+      border-bottom: none;
+    }
+
+    .q-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .opt-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .opt-btn {
-      background: var(--surface);
+    .opt-choice {
+      background: #fff;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
       text-align: left;
+      font-size: 0.85rem;
       font-weight: 500;
-      font-size: 0.9rem;
     }
 
-    .opt-btn.selected {
-      border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.14);
+    .opt-choice.selected {
+      border-color: var(--ig-blue);
+      background: #eff6ff;
+      font-weight: 600;
     }
 
-    .opt-btn.correct {
-      border-color: var(--success);
-      background: rgba(34, 197, 94, 0.16);
-      color: #dcfce7;
+    .opt-choice.correct {
+      border-color: var(--ok);
+      background: #f0fdf4;
+      color: #166534;
+      font-weight: 700;
     }
 
-    .opt-btn.wrong {
-      border-color: var(--danger);
-      background: rgba(248, 113, 113, 0.16);
-      color: #fee2e2;
+    .opt-choice.wrong {
+      border-color: var(--err);
+      background: #fef2f2;
+      color: #991b1b;
+      font-weight: 600;
     }
 
-    .quiz-exp {
+    .exp-note {
       margin-top: 8px;
-      font-size: 0.83rem;
+      font-size: 0.79rem;
       color: var(--muted);
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      background: var(--soft);
+      padding: 8px 10px;
+      border-radius: 8px;
     }
 
-    /* Coming Soon AI Search Box */
-    .soon-box {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
+    /* Coming Soon Box */
+    .soon-card {
+      padding: 16px;
     }
 
-    .soon-box h3 {
-      color: var(--warning);
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
-
-    .soon-box p {
-      color: var(--muted);
-      font-size: 0.88rem;
+    .soon-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
       margin-bottom: 12px;
     }
 
-    textarea, input {
-      width: 100%;
-      background: var(--surface-3);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.94rem;
-      outline: none;
-    }
-
     textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
-
-    .cache-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 10px;
-    }
-
-    .cache-row {
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      text-align: left;
       width: 100%;
-      color: var(--text);
-    }
-
-    .cache-row:hover {
-      border-color: var(--primary);
-    }
-
-    .status {
-      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 0.86rem;
+      background: var(--soft);
       color: var(--muted);
-      min-height: 20px;
+      min-height: 76px;
+      resize: none;
     }
 
-    .status.ok { color: var(--success); }
-    .status.err { color: var(--danger); }
-
-    .hidden {
-      display: none !important;
+    .status-line {
+      font-size: 0.78rem;
+      padding: 6px 14px 12px;
+      color: var(--muted);
     }
+
+    .status-line.ok { color: var(--ok); font-weight: 600; }
+    .status-line.err { color: var(--err); font-weight: 600; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="panel header">
-      <div class="brand">
-        <div class="brand-mark">RN</div>
-        <div>
-          <h1>RUHS Nursing Pro</h1>
-          <p>1st Semester Notes, Diagrams & Mock Tests</p>
+  <!-- Insta-style Top Header -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand-wrap">
+        <div class="brand-ring">
+          <div class="brand-inner">RN</div>
         </div>
+        <span class="brand-name">RUHS Nursing Pro</span>
       </div>
 
-      <div class="header-actions">
-        <span id="creditBadge" class="pill credits hidden">Credits: --/10</span>
-        <span id="userBadge" class="pill hidden"></span>
-        <button id="loginBtn" type="button" class="btn-primary btn-small">Continue with Google</button>
-        <button id="logoutBtn" type="button" class="btn-ghost btn-small hidden">Sign Out</button>
+      <div class="nav-right">
+        <span id="creditPill" class="chip-pill credits hidden">10/10</span>
+        <span id="userPill" class="chip-pill hidden"></span>
+        <button id="googleLoginBtn" type="button" class="btn-ig btn-sm">Continue with Google</button>
+        <button id="googleLogoutBtn" type="button" class="btn-outline btn-sm hidden">Sign Out</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Main Navigation Tabs (Works immediately, optional Google Login at top) -->
-    <nav class="panel nav-tabs" aria-label="App Sections">
-      <button type="button" class="tab-btn active" data-tab="notesTab">Notes & Diagrams</button>
-      <button type="button" class="tab-btn" data-tab="mockTab">Mock Test (MCQ)</button>
-      <button type="button" class="tab-btn" data-tab="aiTab">
-        AI Search <span class="mini-tag">Coming Soon</span>
+  <main class="feed-wrap">
+    <!-- Subject Stories Strip -->
+    <section class="stories-card" aria-label="Subjects">
+      <button type="button" class="story-item active" data-subject="Anatomy">
+        <div class="story-ring"><div class="story-avatar">AN</div></div>
+        <span class="story-label">Anatomy</span>
       </button>
-    </nav>
+      <button type="button" class="story-item" data-subject="Physiology">
+        <div class="story-ring"><div class="story-avatar">PH</div></div>
+        <span class="story-label">Physiology</span>
+      </button>
+      <button type="button" class="story-item" data-subject="Applied Sociology">
+        <div class="story-ring"><div class="story-avatar">SO</div></div>
+        <span class="story-label">Sociology</span>
+      </button>
+      <button type="button" class="story-item" data-subject="Psychology">
+        <div class="story-ring"><div class="story-avatar">PS</div></div>
+        <span class="story-label">Psychology</span>
+      </button>
+    </section>
 
-    <!-- TAB 1: Built-in Notes & Diagrams -->
-    <section id="notesTab" class="panel">
-      <div class="section-title">
-        <h2>RUHS 1st Sem Study Notes & Diagrams</h2>
-        <span class="hint">0 Credits • Instant Study</span>
-      </div>
+    <!-- 3-Tab Switcher -->
+    <section class="mode-bar" aria-label="Sections">
+      <button type="button" class="mode-btn active" data-view="notesView">Notes & Diagrams</button>
+      <button type="button" class="mode-btn" data-view="mockView">Mock Test</button>
+      <button type="button" class="mode-btn" data-view="aiView">AI Search <span class="dot-soon">Soon</span></button>
+    </section>
 
-      <div class="subject-chips" id="notesSubjectChips">
-        <button type="button" class="chip active" data-subject="Anatomy">Anatomy</button>
-        <button type="button" class="chip" data-subject="Physiology">Physiology</button>
-        <button type="button" class="chip" data-subject="Applied Sociology">Applied Sociology</button>
-        <button type="button" class="chip" data-subject="Psychology">Psychology</button>
-      </div>
-
-      <div id="topicGrid" class="topic-grid"></div>
-
-      <div id="studyViewer" class="study-viewer">
-        <div class="section-title">
-          <h2 id="viewerTopicTitle">Select a Topic</h2>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="showBothBtn" class="btn-primary btn-small">Notes + Diagram</button>
-            <button type="button" id="showDiagramOnlyBtn" class="btn-ghost btn-small">Diagram Only</button>
-            <button type="button" id="copyNotesBtn" class="btn-ghost btn-small">Copy</button>
+    <!-- VIEW 1: Insta-style Notes & Diagram Post Card -->
+    <section id="notesView" class="post-card">
+      <div class="post-head">
+        <div class="post-author">
+          <div class="mini-avatar">RN</div>
+          <div>
+            <div id="postSubjectTitle" class="post-title">Anatomy • RUHS 1st Sem</div>
+            <div id="postTopicMeta" class="post-sub">0 Credits • Ready Notes & Diagram</div>
           </div>
         </div>
+        <span class="chip-pill credits">0 Credits</span>
+      </div>
 
-        <div id="notesSection">
-          <div class="hint" style="margin-bottom:6px;">Exam-Oriented Notes</div>
-          <div id="viewerNotesBody" class="pre-box"></div>
-        </div>
+      <div class="post-body" style="padding-top:10px; padding-bottom:6px;">
+        <div id="topicPillsContainer" class="topic-pills"></div>
+      </div>
 
-        <div id="diagramSection" style="margin-top:12px;">
-          <div class="hint" style="margin-bottom:6px;">Flowchart & ASCII Diagram</div>
-          <div id="viewerDiagramBody" class="pre-box diagram-box"></div>
+      <div id="diagramContainer" class="post-media">
+        <div id="diagramPre" class="diagram-canvas"></div>
+      </div>
+
+      <div class="post-actions">
+        <div class="action-left">
+          <button type="button" id="toggleViewModeBtn" class="btn-outline btn-sm">Diagram Only</button>
+          <button type="button" id="copyPostBtn" class="btn-outline btn-sm">Copy Notes</button>
         </div>
+        <span id="activeTopicHeading" class="post-sub" style="font-weight:700; color:#111827;"></span>
+      </div>
+
+      <div id="notesContainer" class="post-body">
+        <div id="notesPre" class="notes-text"></div>
       </div>
     </section>
 
-    <!-- TAB 2: Interactive Mock Test -->
-    <section id="mockTab" class="panel hidden">
-      <div class="section-title">
-        <h2>RUHS Nursing Mock Test</h2>
-        <span id="quizScoreBadge" class="pill credits">Score: 0/0</span>
+    <!-- VIEW 2: Mock Test Feed Card -->
+    <section id="mockView" class="post-card hidden">
+      <div class="post-head">
+        <div class="post-author">
+          <div class="mini-avatar">MCQ</div>
+          <div>
+            <div class="post-title">RUHS Mock Test</div>
+            <div id="mockSubInfo" class="post-sub">Practice MCQs with instant explanation</div>
+          </div>
+        </div>
+        <span id="mockScorePill" class="chip-pill credits">Score: 0/0</span>
       </div>
 
-      <div class="subject-chips" id="quizSubjectChips">
-        <button type="button" class="chip active" data-subject="All">All Subjects</button>
-        <button type="button" class="chip" data-subject="Anatomy">Anatomy</button>
-        <button type="button" class="chip" data-subject="Physiology">Physiology</button>
-        <button type="button" class="chip" data-subject="Applied Sociology">Applied Sociology</button>
-        <button type="button" class="chip" data-subject="Psychology">Psychology</button>
-      </div>
+      <div id="mockQuestionsList"></div>
 
-      <div id="quizContainer"></div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-        <button type="button" id="submitQuizBtn" class="btn-primary">Submit Mock Test</button>
-        <button type="button" id="resetQuizBtn" class="btn-ghost">Reset Answers</button>
+      <div class="post-actions" style="padding:12px 14px;">
+        <div class="action-left">
+          <button type="button" id="checkQuizBtn" class="btn-ig btn-sm">Submit Quiz</button>
+          <button type="button" id="clearQuizBtn" class="btn-outline btn-sm">Reset</button>
+        </div>
       </div>
-      <div id="quizStatus" class="status"></div>
+      <div id="mockStatusMsg" class="status-line"></div>
     </section>
 
-    <!-- TAB 3: AI Search (Coming Soon) + Shared Batch Cache -->
-    <section id="aiTab" class="panel hidden">
-      <div class="soon-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-          <h3>AI Search & Custom Topic Generator</h3>
-          <span class="pill soon">Coming Soon</span>
+    <!-- VIEW 3: AI Search Coming Soon Card -->
+    <section id="aiView" class="post-card hidden">
+      <div class="post-head">
+        <div class="post-author">
+          <div class="mini-avatar">AI</div>
+          <div>
+            <div class="post-title">AI Search & Generator</div>
+            <div class="post-sub">Feature update in progress</div>
+          </div>
         </div>
-        <p>Live AI Search abhi <strong>Coming Soon</strong> mode mein hai. Tab tak aap <strong>Notes & Diagrams</strong> aur <strong>Mock Test</strong> tabs se poori taiyari kar sakte hain, aur neeche Shared Batch Cache bhi dekh sakte hain.</p>
+        <span class="chip-pill soon">Coming Soon</span>
+      </div>
+
+      <div class="soon-card">
+        <div class="soon-banner">
+          <strong>AI Search — Coming Soon</strong><br />
+          Live AI generation abhi band hai. Notes, Diagrams aur Mock Test upar ke tabs mein poori tarah chal rahe hain.
+        </div>
         <textarea disabled placeholder="AI Search coming soon..."></textarea>
         <div style="margin-top:10px;">
-          <button type="button" class="btn-ghost" disabled>AI Search — Coming Soon</button>
+          <button type="button" class="btn-outline btn-sm" disabled>Search Coming Soon</button>
         </div>
-      </div>
-
-      <div class="section-title">
-        <h2>Shared Batch Cache (0 Credits)</h2>
-        <button type="button" id="refreshCacheBtn" class="btn-ghost btn-small">Refresh</button>
-      </div>
-      <div id="cacheList" class="cache-list"></div>
-      <div id="cacheViewer" class="study-viewer hidden" style="margin-top:12px;">
-        <div class="section-title">
-          <h2 id="cacheViewerTitle">Cached Topic</h2>
-          <span class="pill credits">0 Credits</span>
-        </div>
-        <div id="cacheViewerBody" class="pre-box"></div>
       </div>
     </section>
 
-    <div id="globalStatus" class="status"></div>
-  </div>
+    <div id="authDebugStatus" class="status-line" style="padding-left:4px;"></div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -566,6 +630,8 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -574,15 +640,9 @@
       doc,
       getDoc,
       setDoc,
-      collection,
-      query,
-      orderBy,
-      limit,
-      getDocs,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Pre-filled Firebase Web Config for ruhs-nursing-pro
     const firebaseConfig = {
       apiKey: "AIzaSyAUKVpqMr06oC9ycyrm6E7jo11OxS3AUoQ",
       authDomain: "ruhs-nursing-pro.firebaseapp.com",
@@ -594,527 +654,412 @@
 
     const DAILY_CREDIT_LIMIT = 10;
 
-    // Built-in RUHS 1st Semester Notes & ASCII Diagrams
-    const STUDY_BANK = {
+    const NOTES_DATA = {
       "Anatomy": [
         {
-          id: "anat-cell",
-          title: "Structure of a Human Cell & Organelles",
-          meta: "Unit 1 • Short/Long Answer",
-          notes: `1. Definition: The cell is the basic structural and functional unit of the human body.
-2. Main Parts of a Cell:
-   • Plasma Membrane: Semi-permeable phospholipid bilayer controlling entry/exit of substances.
-   • Cytoplasm: Jelly-like cytosol containing cell organelles.
-   • Nucleus: Control center containing DNA/chromatin and nucleolus.
-3. Key Organelles & Functions:
-   • Mitochondria: Powerhouse of the cell (ATP synthesis via cellular respiration).
-   • Ribosomes: Site of protein synthesis (free or attached to Rough ER).
-   • Endoplasmic Reticulum (ER): Rough ER synthesizes proteins; Smooth ER synthesizes lipids & detoxifies drugs.
-   • Golgi Apparatus: Modifies, packages, and transports proteins/secretions.
-   • Lysosomes: Suicidal bags containing digestive hydrolytic enzymes.`,
-          diagram: `       +-----------------------------------------------+
-       |           PLASMA MEMBRANE (Lipid Bilayer)     |
-       |                                               |
-       |   [Mitochondria] ---> ATP Energy              |
-       |                                               |
-       |          +-------------------------+          |
-       |          |         NUCLEUS         |          |
-       |          |  (DNA + Nucleolus)      |          |
-       |          +------------+------------+          |
-       |                       | mRNA                  |
-       |                       v                       |
-       |          [Rough ER + Ribosomes]               |
-       |                       | Proteins              |
-       |                       v                       |
-       |          [Golgi Apparatus] ---> Secretion     |
-       |                                               |
-       |   [Lysosomes] ---> Intracellular Digestion    |
-       +-----------------------------------------------+`
+          id: "cell",
+          shortLabel: "Cell & Organelles",
+          title: "Human Cell & Organelles",
+          diagram: `+---------------------------------------+
+|       PLASMA MEMBRANE (Bilayer)       |
+|  [Mitochondria] ---> ATP Energy       |
+|                                       |
+|        +--------------------+         |
+|        |      NUCLEUS       |         |
+|        +---------+----------+         |
+|                  | mRNA               |
+|                  v                    |
+|        [Rough ER + Ribosomes]         |
+|                  | Proteins           |
+|                  v                    |
+|        [Golgi Body] ---> Packaging    |
++---------------------------------------+`,
+          notes: `• Cell: Basic structural & functional unit of the body.
+• Plasma Membrane: Regulates selective transport.
+• Mitochondria: Powerhouse of the cell (ATP synthesis).
+• Nucleus: Contains DNA & controls cell activities.
+• Ribosomes & Rough ER: Protein synthesis.
+• Golgi Apparatus: Modifies & packages proteins.`
         },
         {
-          id: "anat-heart",
-          title: "Chambers, Valves & Blood Flow of Heart",
-          meta: "Cardiovascular System • High Yield",
-          notes: `1. Location: Mediastinum of thoracic cavity, tilted slightly to the left (weight ~250–300 g).
-2. Four Chambers:
-   • Right Atrium (RA): Receives deoxygenated blood via SVC, IVC, and coronary sinus.
-   • Right Ventricle (RV): Pumps deoxygenated blood into pulmonary trunk.
-   • Left Atrium (LA): Receives oxygenated blood from 4 pulmonary veins.
-   • Left Ventricle (LV): Thickest myocardium; pumps oxygenated blood into aorta.
-3. Heart Valves (Prevent Backflow):
-   • Tricuspid Valve: Between RA and RV (3 cusps).
-   • Pulmonary Semilunar Valve: Between RV and pulmonary artery.
-   • Bicuspid (Mitral) Valve: Between LA and LV (2 cusps).
-   • Aortic Semilunar Valve: Between LV and aorta.`,
-          diagram: `  Body (Deoxygenated)
-         |
-   [SVC / IVC] ---> [ RIGHT ATRIUM ]
-                           | (Tricuspid Valve)
-                           v
-                    [ RIGHT VENTRICLE ]
-                           | (Pulmonary Valve)
-                           v
-                   [ LUNGS: O2 Exchange ]
-                           | (Pulmonary Veins)
-                           v
-                    [ LEFT ATRIUM ]
-                           | (Mitral / Bicuspid Valve)
-                           v
-                    [ LEFT VENTRICLE ]
-                           | (Aortic Valve)
-                           v
-                    [ AORTA ---> Systemic Body ]`
+          id: "heart",
+          shortLabel: "Heart & Circulation",
+          title: "Heart Chambers & Blood Flow",
+          diagram: `  [Body Venous Blood]
+          |
+          v
+   [Right Atrium] --(Tricuspid)--> [Right Ventricle]
+                                         |
+                                    (Pulmonary)
+                                         v
+                                   [Lungs: O2]
+                                         |
+                                   (Pulm. Veins)
+                                         v
+   [Aorta -> Body] <--(Aortic)-- [Left Ventricle] <--(Mitral)-- [Left Atrium]`,
+          notes: `• 4 Chambers: Right/Left Atrium & Right/Left Ventricle.
+• Left Ventricle has thickest wall (pumps to systemic circulation).
+• Tricuspid & Mitral (Bicuspid) = AV valves.
+• Pulmonary & Aortic = Semilunar valves.`
         }
       ],
       "Physiology": [
         {
-          id: "phys-cardiac",
-          title: "Cardiac Cycle & Conduction System",
-          meta: "Cardiovascular Physiology • 0.8 sec",
-          notes: `1. Cardiac Cycle Duration: At HR 75 bpm, one cardiac cycle takes 0.8 seconds:
-   • Atrial Systole: 0.1 sec (Atria contract, pushing remaining 30% blood into ventricles).
-   • Ventricular Systole: 0.3 sec (Isovolumetric contraction + ventricular ejection; produces 'LUB' sound).
-   • Joint Diastole: 0.4 sec (All 4 chambers relax; semilunar valves close producing 'DUB' sound).
-2. Conduction Pathway:
-   • SA Node (Pacemaker, 70–80/min) -> Internodal pathways -> AV Node (0.1s delay) -> Bundle of His -> Right & Left Bundle Branches -> Purkinje Fibers.`,
-          diagram: `  [ SA NODE (Pacemaker: 70-80 bpm) ]
-                 |
-                 v
-  [ AV NODE (0.1 sec physiological delay) ]
-                 |
-                 v
-  [ BUNDLE OF HIS ] ---> Left & Right Bundle Branches
-                 |
-                 v
-  [ PURKINJE FIBERS ] ---> Ventricular Contraction (0.3s)
-                 |
-                 v
-  [ JOINT DIASTOLE (0.4s) ] ---> Cycle Repeats (Total = 0.8s)`
+          id: "cardiac",
+          shortLabel: "Cardiac Cycle",
+          title: "Cardiac Cycle & Conduction",
+          diagram: `  [SA Node: 70-80/min]
+          |
+          v
+  [AV Node: 0.1s delay]
+          |
+          v
+  [Bundle of His] ---> [R/L Bundle Branches]
+                                |
+                                v
+                       [Purkinje Fibers]
+
+  Cycle (at 75 bpm = 0.8s):
+  Atrial Systole (0.1s) + Ventricular Systole (0.3s) + Diastole (0.4s)`,
+          notes: `• Normal Cardiac Cycle = 0.8 sec (at 75 bpm).
+• SA Node = Natural pacemaker.
+• AV Node delays impulse so atria empty into ventricles.
+• 'LUB' = Closure of AV valves; 'DUB' = Closure of semilunar valves.`
         },
         {
-          id: "phys-homeostasis",
-          title: "Homeostasis & Negative Feedback Mechanism",
-          meta: "General Physiology • Foundation",
-          notes: `1. Definition: Homeostasis is the maintenance of a stable internal environment despite external changes.
-2. Components of Feedback Loop:
-   • Receptor (Sensor): Detects change/stimulus (e.g., thermoreceptors, baroreceptors).
-   • Control Center: Integrates signal and sets normal range (e.g., hypothalamus, medulla).
-   • Effector: Executes response to restore balance (e.g., sweat glands, blood vessels).
-3. Examples:
-   • Negative Feedback: Body temperature regulation (37°C), blood glucose via insulin/glucagon, blood pressure control.
-   • Positive Feedback: Oxytocin release during childbirth (labor contractions), blood clotting cascade.`,
-          diagram: `  [ STIMULUS: Body Temp Rises > 37°C ]
-                   |
-                   v
-  [ RECEPTOR: Skin & Hypothalamic Thermoreceptors ]
-                   |
-                   v
-  [ CONTROL CENTER: Hypothalamus ]
-                   |
-                   v
-  [ EFFECTORS: Sweat Glands + Skin Vasodilation ]
-                   |
-                   v
-  [ RESPONSE: Heat Loss ---> Temp Returns to 37°C ]`
+          id: "homeostasis",
+          shortLabel: "Homeostasis",
+          title: "Negative Feedback Loop",
+          diagram: `  [Change / Stimulus]
+          |
+          v
+  [Receptor / Sensor]
+          |
+          v
+  [Control Center] ---> [Effector] ---> [Restores Normal State]`,
+          notes: `• Homeostasis keeps internal environment stable.
+• Negative feedback opposes initial change (e.g., body temp ~37°C, blood glucose).
+• Positive feedback amplifies change (e.g., childbirth oxytocin).`
         }
       ],
       "Applied Sociology": [
         {
-          id: "soc-socialization",
-          title: "Socialization: Meaning, Types & Agencies",
-          meta: "Unit 2 • Long Essay Question",
-          notes: `1. Meaning: Socialization is the lifelong process through which an individual learns the norms, values, language, behaviors, and social skills of society.
-2. Types of Socialization:
-   • Primary Socialization: Occurs in early childhood within the family (basic language, manners).
-   • Secondary Socialization: Occurs outside family via school, peers, college, and workplace.
-   • Anticipatory Socialization: Preparing for future roles (e.g., nursing students learning hospital ethics).
-   • Resocialization: Unlearning old behaviors and adopting new ones (e.g., rehabilitation, military).
-3. Agencies of Socialization:
-   • Family (most important primary agency), School/College, Peer Group, Religion, Mass Media, and State/Law.`,
-          diagram: `              +-----------------------------+
-              |      INDIVIDUAL (CHILD)     |
-              +--------------+--------------+
-                             |
-        +--------------------+--------------------+
-        |                    |                    |
-        v                    v                    v
-  [ FAMILY ]          [ SCHOOL/COLLEGE ]    [ PEER GROUP ]
-  (Primary)            (Secondary)          (Social Norms)
-        |                    |                    |
-        +--------------------+--------------------+
-                             |
-                             v
-              [ MASS MEDIA & COMMUNITY ]
-                             |
-                             v
-        +-----------------------------------------+
-        |   SOCIALLY ADJUSTED NURSING / CITIZEN   |
-        +-----------------------------------------+`
+          id: "socialization",
+          shortLabel: "Socialization",
+          title: "Socialization & Agencies",
+          diagram: `            [ INDIVIDUAL ]
+                  |
+     +------------+------------+
+     |            |            |
+     v            v            v
+[Family]    [School/Coll] [Peer Group]
+(Primary)    (Secondary)   (Norms)
+                  |
+                  v
+           [Mass Media]`,
+          notes: `• Socialization: Lifelong learning of norms, values & roles.
+• Primary: Family (early childhood).
+• Secondary: School, college, peers, workplace.
+• Anticipatory: Preparing for future roles (e.g., nursing ethics).`
         },
         {
-          id: "soc-family",
-          title: "Family: Types, Functions & Role in Health",
-          meta: "Unit 3 • RUHS Exam Favorite",
-          notes: `1. Definition: A primary social group united by ties of marriage, blood, or adoption, sharing a common household.
-2. Types of Family:
-   • Nuclear Family: Parents and their unmarried children.
-   • Joint / Extended Family: Multiple generations living together under one roof.
-   • Matriarchal vs Patriarchal: Based on authority and descent.
-3. Functions in Health & Illness:
-   • Nutritional care, emotional support during hospitalization, maternal & child care, immunization awareness, and rehabilitation support.`,
-          diagram: `                    [ FAMILY SYSTEM ]
-                            |
-          +-----------------+-----------------+
-          |                                   |
-          v                                   v
-  [ STRUCTURE ]                     [ HEALTH FUNCTIONS ]
-  * Nuclear Family                  * Nutrition & Hygiene
-  * Joint / Extended                * Emotional Support
-  * Single-Parent                   * Care of Sick & Elderly`
+          id: "family",
+          shortLabel: "Family Role",
+          title: "Family Types & Health Role",
+          diagram: `         [ FAMILY ]
+             |
+     +-------+-------+
+     |               |
+     v               v
+[Types]         [Health Care]
+* Nuclear       * Nutrition
+* Joint         * Emotional Support`,
+          notes: `• Nuclear: Parents & unmarried children.
+• Joint: Multiple generations living together.
+• Health role: Nutrition, hygiene, emotional support & recovery care.`
         }
       ],
       "Psychology": [
         {
-          id: "psy-maslow",
-          title: "Maslow's Hierarchy of Needs (Nursing Application)",
-          meta: "Motivation & Emotion • Essential Chart",
-          notes: `1. Concept: Proposed by Abraham Maslow; human needs are arranged in a 5-tier pyramid where basic survival needs must be met before higher psychological needs.
-2. Five Levels (Bottom to Top):
-   • Physiological Needs: Air, water, food, sleep, elimination (Top priority in nursing care!).
-   • Safety & Security: Fall prevention, infection control, emotional & financial security.
-   • Love & Belongingness: Family support, therapeutic nurse-patient relationship.
-   • Esteem Needs: Self-respect, dignity, independence, recognition.
-   • Self-Actualization: Achieving full personal potential and growth.`,
-          diagram: `                    /\
-                   /  \      5. Self-Actualization
-                  /----\
-                 /      \    4. Esteem Needs (Dignity)
-                /--------\
-               /          \  3. Love & Belongingness
-              /------------\
-             /              \ 2. Safety & Security (Infection/Fall)
-            /----------------\
-           /                  \ 1. Physiological (Air, Water, Food)`
+          id: "maslow",
+          shortLabel: "Maslow Pyramid",
+          title: "Maslow's Hierarchy of Needs",
+          diagram: `          /         /  \     5. Self-Actualization
+        /----       /      \   4. Esteem
+      /--------     /          \ 3. Love & Belonging
+    /------------   /              \ 2. Safety & Security
+  /---------------- /                  \ 1. Physiological (Top Nursing Priority)`,
+          notes: `• Bottom-to-top priority in nursing care.
+• Level 1 (Physiological): Air, water, food, sleep (1st priority).
+• Level 2 (Safety): Infection control, fall prevention.
+• Levels 3–5: Belongingness, Esteem, Self-actualization.`
         },
         {
-          id: "psy-defense",
-          title: "Ego Defense Mechanisms (Sigmund Freud)",
-          meta: "Personality & Mental Health • Short Notes",
-          notes: `1. Definition: Unconscious psychological strategies used by the ego to protect a person from anxiety and emotional conflict.
-2. Common Defense Mechanisms:
-   • Denial: Refusing to accept reality (e.g., patient ignoring a serious diagnosis).
-   • Repression: Unconsciously pushing painful memories out of awareness.
-   • Rationalization: Making logical-sounding excuses for failure.
-   • Displacement: Shifting anger from a threatening target to a safer one.
-   • Projection: Attributing one's own unacceptable feelings onto others.
-   • Sublimation: Channeling negative impulses into constructive activities (sports, art).`,
-          diagram: `  [ ANXIETY / INTERNAL CONFLICT ]
-                 |
-                 v
-  [ EGO DEFENSE MECHANISM (Unconscious) ]
-     |           |            |           |
-     v           v            v           v
-  [Denial]  [Repression] [Projection] [Sublimation]
-  (Refusal) (Forgetting) (Blaming)    (Positive Outlet)`
+          id: "defense",
+          shortLabel: "Defense Mech.",
+          title: "Ego Defense Mechanisms",
+          diagram: `  [Anxiety] ---> [Unconscious Ego Defense]
+                    |-- Denial (Refusal)
+                    |-- Repression (Forgetting)
+                    |-- Projection (Blaming others)
+                    +-- Sublimation (Healthy outlet)`,
+          notes: `• Unconscious coping strategies used to reduce anxiety.
+• Denial: Rejecting reality of illness.
+• Repression: Pushing painful thoughts out of awareness.
+• Sublimation: Channeling stress into constructive activity.`
         }
       ]
     };
 
-    // Built-in RUHS 1st Sem Mock Test MCQs
-    const MOCK_QUESTIONS = [
-      {
-        subject: "Anatomy",
-        q: "Which valve prevents backflow of blood from the left ventricle into the left atrium?",
-        options: ["Tricuspid valve", "Bicuspid (Mitral) valve", "Pulmonary valve", "Aortic valve"],
-        answer: 1,
-        explanation: "The bicuspid (mitral) valve lies between the left atrium and left ventricle."
-      },
-      {
-        subject: "Anatomy",
-        q: "Which cell organelle is primarily responsible for ATP energy production?",
-        options: ["Golgi apparatus", "Lysosome", "Mitochondria", "Smooth ER"],
-        answer: 2,
-        explanation: "Mitochondria generate ATP through oxidative phosphorylation."
-      },
-      {
-        subject: "Physiology",
-        q: "What is the normal duration of one complete cardiac cycle at a heart rate of 75 beats/min?",
-        options: ["0.4 seconds", "0.6 seconds", "0.8 seconds", "1.2 seconds"],
-        answer: 2,
-        explanation: "60 seconds / 75 beats = 0.8 seconds per cardiac cycle."
-      },
-      {
-        subject: "Physiology",
-        q: "Which structure acts as the natural pacemaker of the human heart?",
-        options: ["AV Node", "SA Node", "Bundle of His", "Purkinje Fibers"],
-        answer: 1,
-        explanation: "The Sinoatrial (SA) node generates impulses at 70–80 bpm and initiates each heartbeat."
-      },
-      {
-        subject: "Applied Sociology",
-        q: "Which is considered the most important primary agency of socialization?",
-        options: ["Mass Media", "Workplace", "Family", "Political Party"],
-        answer: 2,
-        explanation: "Family is the primary agency where early language, values, and behavior are learned."
-      },
-      {
-        subject: "Applied Sociology",
-        q: "A nursing student learning hospital etiquette before clinical posting is an example of:",
-        options: ["Resocialization", "Anticipatory socialization", "Reverse socialization", "Desocialization"],
-        answer: 1,
-        explanation: "Anticipatory socialization prepares individuals for future social or professional roles."
-      },
-      {
-        subject: "Psychology",
-        q: "According to Maslow's Hierarchy of Needs, which need takes the highest nursing priority?",
-        options: ["Esteem needs", "Self-actualization", "Physiological needs", "Love and belongingness"],
-        answer: 2,
-        explanation: "Physiological needs (airway, breathing, circulation, water, nutrition) are essential for survival."
-      },
-      {
-        subject: "Psychology",
-        q: "Refusing to accept a newly diagnosed illness is an example of which defense mechanism?",
-        options: ["Sublimation", "Denial", "Projection", "Rationalization"],
-        answer: 1,
-        explanation: "Denial involves unconsciously refusing to acknowledge painful reality."
-      }
-    ];
+    const QUIZ_BANK = {
+      "Anatomy": [
+        {
+          q: "Which valve lies between the left atrium and left ventricle?",
+          options: ["Tricuspid valve", "Bicuspid (Mitral) valve", "Pulmonary valve", "Aortic valve"],
+          answer: 1,
+          exp: "Mitral (bicuspid) valve sits between the left atrium and left ventricle."
+        },
+        {
+          q: "Which organelle is known as the powerhouse of the cell?",
+          options: ["Lysosome", "Ribosome", "Mitochondria", "Golgi apparatus"],
+          answer: 2,
+          exp: "Mitochondria produce ATP energy for cellular work."
+        }
+      ],
+      "Physiology": [
+        {
+          q: "Duration of one cardiac cycle at 75 beats/min is:",
+          options: ["0.5 sec", "0.8 sec", "1.0 sec", "1.2 sec"],
+          answer: 1,
+          exp: "60 / 75 = 0.8 seconds."
+        },
+        {
+          q: "Natural pacemaker of the heart is:",
+          options: ["AV Node", "SA Node", "Purkinje fibers", "Bundle of His"],
+          answer: 1,
+          exp: "SA node initiates normal cardiac impulse."
+        }
+      ],
+      "Applied Sociology": [
+        {
+          q: "Most important primary agency of socialization is:",
+          options: ["Family", "Mass media", "Club", "Workplace"],
+          answer: 0,
+          exp: "Family shapes early personality, values, and language."
+        }
+      ],
+      "Psychology": [
+        {
+          q: "Highest priority need in Maslow's hierarchy for a sick patient:",
+          options: ["Esteem", "Physiological", "Love", "Self-actualization"],
+          answer: 1,
+          exp: "Basic physiological needs (air, water, breathing) come first."
+        }
+      ]
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    const creditBadge = document.getElementById("creditBadge");
-    const userBadge = document.getElementById("userBadge");
-    const loginBtn = document.getElementById("loginBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const globalStatus = document.getElementById("globalStatus");
+    const creditPill = document.getElementById("creditPill");
+    const userPill = document.getElementById("userPill");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const googleLogoutBtn = document.getElementById("googleLogoutBtn");
+    const authDebugStatus = document.getElementById("authDebugStatus");
 
-    // Tab navigation
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const tabSections = {
-      notesTab: document.getElementById("notesTab"),
-      mockTab: document.getElementById("mockTab"),
-      aiTab: document.getElementById("aiTab")
+    // Subject & View State
+    let currentSubject = "Anatomy";
+    let currentTopic = NOTES_DATA["Anatomy"][0];
+    let diagramOnlyMode = false;
+
+    const storyItems = document.querySelectorAll(".story-item");
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const views = {
+      notesView: document.getElementById("notesView"),
+      mockView: document.getElementById("mockView"),
+      aiView: document.getElementById("aiView")
     };
 
-    tabBtns.forEach(btn => {
+    const postSubjectTitle = document.getElementById("postSubjectTitle");
+    const postTopicMeta = document.getElementById("postTopicMeta");
+    const topicPillsContainer = document.getElementById("topicPillsContainer");
+    const diagramPre = document.getElementById("diagramPre");
+    const notesContainer = document.getElementById("notesContainer");
+    const notesPre = document.getElementById("notesPre");
+    const activeTopicHeading = document.getElementById("activeTopicHeading");
+    const toggleViewModeBtn = document.getElementById("toggleViewModeBtn");
+    const copyPostBtn = document.getElementById("copyPostBtn");
+
+    function renderNotesView() {
+      const list = NOTES_DATA[currentSubject] || [];
+      if (!list.some(t => t.id === currentTopic?.id)) {
+        currentTopic = list[0] || null;
+      }
+
+      postSubjectTitle.textContent = `${currentSubject} • RUHS 1st Sem`;
+      postTopicMeta.textContent = currentTopic ? `${currentTopic.title} • 0 Credits` : "0 Credits";
+      activeTopicHeading.textContent = currentTopic ? currentTopic.title : "";
+
+      topicPillsContainer.innerHTML = "";
+      list.forEach(item => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `t-pill ${currentTopic && currentTopic.id === item.id ? "active" : ""}`;
+        b.textContent = item.shortLabel;
+        b.addEventListener("click", () => {
+          currentTopic = item;
+          renderNotesView();
+        });
+        topicPillsContainer.appendChild(b);
+      });
+
+      if (currentTopic) {
+        diagramPre.textContent = currentTopic.diagram;
+        notesPre.textContent = currentTopic.notes;
+      }
+
+      notesContainer.classList.toggle("hidden", diagramOnlyMode);
+      toggleViewModeBtn.textContent = diagramOnlyMode ? "Notes + Diagram" : "Diagram Only";
+    }
+
+    storyItems.forEach(item => {
+      item.addEventListener("click", () => {
+        storyItems.forEach(s => s.classList.remove("active"));
+        item.classList.add("active");
+        currentSubject = item.dataset.subject;
+        currentTopic = (NOTES_DATA[currentSubject] || [])[0] || null;
+        renderNotesView();
+        resetAndRenderQuiz();
+      });
+    });
+
+    modeBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        tabBtns.forEach(b => b.classList.remove("active"));
+        modeBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const target = btn.dataset.tab;
-        Object.entries(tabSections).forEach(([id, el]) => {
-          el.classList.toggle("hidden", id !== target);
+        const targetView = btn.dataset.view;
+        Object.entries(views).forEach(([key, el]) => {
+          el.classList.toggle("hidden", key !== targetView);
         });
       });
     });
 
-    // Notes & Diagrams logic
-    const notesSubjectChips = document.querySelectorAll("#notesSubjectChips .chip");
-    const topicGrid = document.getElementById("topicGrid");
-    const viewerTopicTitle = document.getElementById("viewerTopicTitle");
-    const viewerNotesBody = document.getElementById("viewerNotesBody");
-    const viewerDiagramBody = document.getElementById("viewerDiagramBody");
-    const notesSection = document.getElementById("notesSection");
-    const diagramSection = document.getElementById("diagramSection");
-    const showBothBtn = document.getElementById("showBothBtn");
-    const showDiagramOnlyBtn = document.getElementById("showDiagramOnlyBtn");
-    const copyNotesBtn = document.getElementById("copyNotesBtn");
-
-    let activeNotesSubject = "Anatomy";
-    let activeTopicObj = STUDY_BANK["Anatomy"][0];
-
-    function renderTopicCards() {
-      const topics = STUDY_BANK[activeNotesSubject] || [];
-      topicGrid.innerHTML = "";
-      topics.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `topic-card ${activeTopicObj && activeTopicObj.id === item.id ? "selected" : ""}`;
-        btn.innerHTML = `
-          <div class="topic-card-title">${item.title}</div>
-          <div class="topic-card-meta">${item.meta}</div>
-        `;
-        btn.addEventListener("click", () => {
-          activeTopicObj = item;
-          renderTopicCards();
-          renderActiveTopic();
-        });
-        topicGrid.appendChild(btn);
-      });
-    }
-
-    function renderActiveTopic() {
-      if (!activeTopicObj) return;
-      viewerTopicTitle.textContent = `${activeNotesSubject}: ${activeTopicObj.title}`;
-      viewerNotesBody.textContent = activeTopicObj.notes;
-      viewerDiagramBody.textContent = activeTopicObj.diagram;
-    }
-
-    notesSubjectChips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        notesSubjectChips.forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeNotesSubject = chip.dataset.subject;
-        activeTopicObj = (STUDY_BANK[activeNotesSubject] || [])[0] || null;
-        renderTopicCards();
-        renderActiveTopic();
-      });
+    toggleViewModeBtn.addEventListener("click", () => {
+      diagramOnlyMode = !diagramOnlyMode;
+      renderNotesView();
     });
 
-    showBothBtn.addEventListener("click", () => {
-      notesSection.classList.remove("hidden");
-      diagramSection.classList.remove("hidden");
-      showBothBtn.className = "btn-primary btn-small";
-      showDiagramOnlyBtn.className = "btn-ghost btn-small";
-    });
-
-    showDiagramOnlyBtn.addEventListener("click", () => {
-      notesSection.classList.add("hidden");
-      diagramSection.classList.remove("hidden");
-      showDiagramOnlyBtn.className = "btn-primary btn-small";
-      showBothBtn.className = "btn-ghost btn-small";
-    });
-
-    copyNotesBtn.addEventListener("click", async () => {
-      if (!activeTopicObj) return;
-      const fullText = `${activeTopicObj.title}
-
-${activeTopicObj.notes}
-
-Diagram:
-${activeTopicObj.diagram}`;
+    copyPostBtn.addEventListener("click", async () => {
+      if (!currentTopic) return;
       try {
-        await navigator.clipboard.writeText(fullText);
-        copyNotesBtn.textContent = "Copied";
-        setTimeout(() => { copyNotesBtn.textContent = "Copy"; }, 1400);
+        await navigator.clipboard.writeText(`${currentTopic.title}
+
+${currentTopic.notes}
+
+${currentTopic.diagram}`);
+        copyPostBtn.textContent = "Copied";
+        setTimeout(() => { copyPostBtn.textContent = "Copy Notes"; }, 1300);
       } catch {
-        globalStatus.textContent = "Copy blocked by browser.";
+        authDebugStatus.textContent = "Clipboard copy blocked.";
       }
     });
 
-    // Mock Test logic
-    const quizSubjectChips = document.querySelectorAll("#quizSubjectChips .chip");
-    const quizContainer = document.getElementById("quizContainer");
-    const quizScoreBadge = document.getElementById("quizScoreBadge");
-    const submitQuizBtn = document.getElementById("submitQuizBtn");
-    const resetQuizBtn = document.getElementById("resetQuizBtn");
-    const quizStatus = document.getElementById("quizStatus");
+    // Mock Quiz State
+    const mockSubInfo = document.getElementById("mockSubInfo");
+    const mockScorePill = document.getElementById("mockScorePill");
+    const mockQuestionsList = document.getElementById("mockQuestionsList");
+    const checkQuizBtn = document.getElementById("checkQuizBtn");
+    const clearQuizBtn = document.getElementById("clearQuizBtn");
+    const mockStatusMsg = document.getElementById("mockStatusMsg");
 
-    let activeQuizSubject = "All";
-    let selectedAnswers = {};
-    let quizSubmitted = false;
+    let chosenQuiz = {};
+    let submittedQuiz = false;
 
-    function getFilteredQuestions() {
-      if (activeQuizSubject === "All") return MOCK_QUESTIONS;
-      return MOCK_QUESTIONS.filter(q => q.subject === activeQuizSubject);
-    }
+    function renderQuizView() {
+      const qs = QUIZ_BANK[currentSubject] || [];
+      mockSubInfo.textContent = `${currentSubject} • ${qs.length} Questions`;
+      mockScorePill.textContent = `Score: 0/${qs.length}`;
+      mockQuestionsList.innerHTML = "";
 
-    function renderQuiz() {
-      const list = getFilteredQuestions();
-      quizContainer.innerHTML = "";
-      quizScoreBadge.textContent = `Score: 0/${list.length}`;
+      qs.forEach((qObj, idx) => {
+        const block = document.createElement("div");
+        block.className = "quiz-item";
 
-      list.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "quiz-card";
+        const qt = document.createElement("div");
+        qt.className = "q-text";
+        qt.textContent = `${idx + 1}. ${qObj.q}`;
+        block.appendChild(qt);
 
-        const qTitle = document.createElement("div");
-        qTitle.className = "quiz-q";
-        qTitle.textContent = `Q${idx + 1}. [${item.subject}] ${item.q}`;
-        card.appendChild(qTitle);
+        const list = document.createElement("div");
+        list.className = "opt-list";
 
-        const optWrap = document.createElement("div");
-        optWrap.className = "quiz-options";
+        qObj.options.forEach((opt, oIdx) => {
+          const ob = document.createElement("button");
+          ob.type = "button";
+          ob.className = "opt-choice";
+          ob.textContent = `${String.fromCharCode(65 + oIdx)}. ${opt}`;
 
-        item.options.forEach((optText, optIdx) => {
-          const optBtn = document.createElement("button");
-          optBtn.type = "button";
-          optBtn.className = "opt-btn";
-          optBtn.textContent = `${String.fromCharCode(65 + optIdx)}. ${optText}`;
+          if (chosenQuiz[idx] === oIdx) ob.classList.add("selected");
 
-          if (selectedAnswers[idx] === optIdx) {
-            optBtn.classList.add("selected");
-          }
-
-          if (quizSubmitted) {
-            optBtn.disabled = true;
-            if (optIdx === item.answer) {
-              optBtn.classList.add("correct");
-            } else if (selectedAnswers[idx] === optIdx && optIdx !== item.answer) {
-              optBtn.classList.add("wrong");
-            }
+          if (submittedQuiz) {
+            ob.disabled = true;
+            if (oIdx === qObj.answer) ob.classList.add("correct");
+            else if (chosenQuiz[idx] === oIdx) ob.classList.add("wrong");
           } else {
-            optBtn.addEventListener("click", () => {
-              selectedAnswers[idx] = optIdx;
-              renderQuiz();
+            ob.addEventListener("click", () => {
+              chosenQuiz[idx] = oIdx;
+              renderQuizView();
             });
           }
-
-          optWrap.appendChild(optBtn);
+          list.appendChild(ob);
         });
 
-        card.appendChild(optWrap);
+        block.appendChild(list);
 
-        if (quizSubmitted) {
+        if (submittedQuiz) {
           const exp = document.createElement("div");
-          exp.className = "quiz-exp";
-          exp.textContent = `Explanation: ${item.explanation}`;
-          card.appendChild(exp);
+          exp.className = "exp-note";
+          exp.textContent = qObj.exp;
+          block.appendChild(exp);
         }
 
-        quizContainer.appendChild(card);
+        mockQuestionsList.appendChild(block);
       });
 
-      if (quizSubmitted) {
-        let score = 0;
-        list.forEach((item, idx) => {
-          if (selectedAnswers[idx] === item.answer) score++;
+      if (submittedQuiz) {
+        let right = 0;
+        qs.forEach((qObj, idx) => {
+          if (chosenQuiz[idx] === qObj.answer) right++;
         });
-        quizScoreBadge.textContent = `Score: ${score}/${list.length}`;
+        mockScorePill.textContent = `Score: ${right}/${qs.length}`;
       }
     }
 
-    quizSubjectChips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        quizSubjectChips.forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeQuizSubject = chip.dataset.subject;
-        selectedAnswers = {};
-        quizSubmitted = false;
-        quizStatus.textContent = "";
-        renderQuiz();
-      });
-    });
+    function resetAndRenderQuiz() {
+      chosenQuiz = {};
+      submittedQuiz = false;
+      mockStatusMsg.textContent = "";
+      mockStatusMsg.className = "status-line";
+      renderQuizView();
+    }
 
-    submitQuizBtn.addEventListener("click", () => {
-      const list = getFilteredQuestions();
-      if (Object.keys(selectedAnswers).length === 0) {
-        quizStatus.textContent = "Pehle kam se kam ek option select karein.";
-        quizStatus.className = "status err";
+    checkQuizBtn.addEventListener("click", () => {
+      if (Object.keys(chosenQuiz).length === 0) {
+        mockStatusMsg.textContent = "Pehle koi option select karein.";
+        mockStatusMsg.className = "status-line err";
         return;
       }
-      quizSubmitted = true;
-      renderQuiz();
-      quizStatus.textContent = "Mock test submitted! Neeche explanations check karein.";
-      quizStatus.className = "status ok";
+      submittedQuiz = true;
+      renderQuizView();
+      mockStatusMsg.textContent = "Quiz checked!";
+      mockStatusMsg.className = "status-line ok";
     });
 
-    resetQuizBtn.addEventListener("click", () => {
-      selectedAnswers = {};
-      quizSubmitted = false;
-      quizStatus.textContent = "";
-      renderQuiz();
-    });
+    clearQuizBtn.addEventListener("click", resetAndRenderQuiz);
 
-    // Firebase Auth & Shared Cache
-    const refreshCacheBtn = document.getElementById("refreshCacheBtn");
-    const cacheList = document.getElementById("cacheList");
-    const cacheViewer = document.getElementById("cacheViewer");
-    const cacheViewerTitle = document.getElementById("cacheViewerTitle");
-    const cacheViewerBody = document.getElementById("cacheViewerBody");
-
+    // Google Sign-In (Popup with Redirect fallback for mobile/webviews)
     function getISTDateKey() {
       const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Kolkata",
@@ -1128,15 +1073,7 @@ ${activeTopicObj.diagram}`;
       return `${y}-${m}-${d}`;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function syncUserDoc(user) {
+    async function syncUserCredits(user) {
       const todayIST = getISTDateKey();
       const userRef = doc(db, "users", user.uid);
       const snap = await getDoc(userRef);
@@ -1167,90 +1104,77 @@ ${activeTopicObj.diagram}`;
       return typeof data.creditsRemaining === "number" ? data.creditsRemaining : DAILY_CREDIT_LIMIT;
     }
 
-    async function loadRecentSharedCache() {
-      try {
-        const q = query(
-          collection(db, "shared_ai_cache"),
-          orderBy("createdAt", "desc"),
-          limit(10)
-        );
-        const snap = await getDocs(q);
-        cacheList.innerHTML = "";
-
-        if (snap.empty) {
-          cacheList.innerHTML = `<div class="hint">Abhi koi shared topic cache mein nahi hai. Upar Notes & Diagrams aur Mock Test tabs poori tarah active hain.</div>`;
-          return;
-        }
-
-        snap.forEach(docSnap => {
-          const item = docSnap.data();
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "cache-row";
-          btn.innerHTML = `
-            <div>
-              <div><strong>${escapeHtml(item.topic || "Untitled")}</strong></div>
-              <div class="hint">${escapeHtml(item.subject || "")} • ${escapeHtml(item.mode || "")}</div>
-            </div>
-            <span class="pill credits">0 Credits</span>
-          `;
-          btn.addEventListener("click", () => {
-            cacheViewerTitle.textContent = `${item.subject} — ${item.topic}`;
-            cacheViewerBody.textContent = item.content || "";
-            cacheViewer.classList.remove("hidden");
-          });
-          cacheList.appendChild(btn);
-        });
-      } catch {
-        cacheList.innerHTML = `<div class="hint">Sign in with Google to view shared batch cache.</div>`;
-      }
-    }
-
-    refreshCacheBtn.addEventListener("click", loadRecentSharedCache);
-
-    loginBtn.addEventListener("click", async () => {
-      try {
-        globalStatus.textContent = "Signing in with Google...";
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        globalStatus.textContent = `Sign-in error: ${err.message}`;
-        globalStatus.className = "status err";
+    getRedirectResult(auth).catch((err) => {
+      if (err && err.message) {
+        authDebugStatus.textContent = `Login redirect notice: ${err.message}`;
+        authDebugStatus.className = "status-line err";
       }
     });
 
-    logoutBtn.addEventListener("click", async () => {
+    googleLoginBtn.addEventListener("click", async () => {
+      googleLoginBtn.disabled = true;
+      authDebugStatus.textContent = "Opening Google sign-in...";
+      authDebugStatus.className = "status-line";
+
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        const code = err?.code || "";
+        if (
+          code === "auth/popup-blocked" ||
+          code === "auth/popup-closed-by-user" ||
+          code === "auth/cancelled-popup-request" ||
+          code === "auth/operation-not-supported-in-this-environment"
+        ) {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (redirErr) {
+            authDebugStatus.textContent = `Sign-in failed (${redirErr.code || "error"}): ${redirErr.message}`;
+            authDebugStatus.className = "status-line err";
+          }
+        } else {
+          authDebugStatus.textContent = `Sign-in failed (${code || "error"}): ${err.message}`;
+          authDebugStatus.className = "status-line err";
+        }
+      } finally {
+        googleLoginBtn.disabled = false;
+      }
+    });
+
+    googleLogoutBtn.addEventListener("click", async () => {
       await signOut(auth);
+      authDebugStatus.textContent = "Signed out.";
+      authDebugStatus.className = "status-line";
     });
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        loginBtn.classList.add("hidden");
-        logoutBtn.classList.remove("hidden");
-        userBadge.textContent = user.displayName || user.email || "Signed In";
-        userBadge.classList.remove("hidden");
+        googleLoginBtn.classList.add("hidden");
+        googleLogoutBtn.classList.remove("hidden");
+        userPill.textContent = (user.displayName || user.email || "Student").split(" ")[0];
+        userPill.classList.remove("hidden");
+        authDebugStatus.textContent = `Signed in as ${user.displayName || user.email}`;
+        authDebugStatus.className = "status-line ok";
+
         try {
-          const credits = await syncUserDoc(user);
-          creditBadge.textContent = `Credits: ${credits}/${DAILY_CREDIT_LIMIT}`;
-          creditBadge.classList.remove("hidden");
-          await loadRecentSharedCache();
-          globalStatus.textContent = "";
+          const credits = await syncUserCredits(user);
+          creditPill.textContent = `${credits}/${DAILY_CREDIT_LIMIT}`;
+          creditPill.classList.remove("hidden");
         } catch (err) {
-          globalStatus.textContent = `Sync error: ${err.message}`;
-          globalStatus.className = "status err";
+          authDebugStatus.textContent = `Signed in, Firestore sync error: ${err.message}`;
+          authDebugStatus.className = "status-line err";
         }
       } else {
-        loginBtn.classList.remove("hidden");
-        logoutBtn.classList.add("hidden");
-        userBadge.classList.add("hidden");
-        creditBadge.classList.add("hidden");
-        cacheList.innerHTML = `<div class="hint">Sign in with Google to load shared batch cache.</div>`;
-        globalStatus.textContent = "";
+        googleLoginBtn.classList.remove("hidden");
+        googleLogoutBtn.classList.add("hidden");
+        userPill.classList.add("hidden");
+        creditPill.classList.add("hidden");
       }
     });
 
-    renderTopicCards();
-    renderActiveTopic();
-    renderQuiz();
+    renderNotesView();
+    renderQuizView();
   </script>
 </body>
 </html>
