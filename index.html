@@ -1197,13 +1197,17 @@
       renderUnitsTab();
       renderPracticeQuestions();
 
-      // Push initial history state so mobile Back button never abruptly logs out
       try {
         history.replaceState({ ngView: 'root' }, '');
         history.pushState({ ngView: 'app' }, '');
       } catch (e) {}
 
       if (auth) {
+        auth.getRedirectResult().catch((err) => {
+          if (err && err.code === 'auth/unauthorized-domain') {
+            showToast('Add adityatenzin-svg.github.io in Firebase Authorized Domains');
+          }
+        });
         auth.onAuthStateChanged((user) => {
           if (user) {
             onUserAuthenticated({
@@ -1218,20 +1222,17 @@
     });
 
     window.addEventListener('popstate', () => {
-      // 1. Close any open modal first
       const openModal = Array.from(document.querySelectorAll('.modal-backdrop')).find(m => !m.classList.contains('hidden'));
       if (openModal) {
         openModal.classList.add('hidden');
         try { history.pushState({ ngView: 'app' }, ''); } catch (e) {}
         return;
       }
-      // 2. If not on Notes tab, return to Notes tab
       if (activeTabName !== 'notes') {
         switchTab('notes');
         try { history.pushState({ ngView: 'app' }, ''); } catch (e) {}
         return;
       }
-      // 3. Never log out on back button — just warn safely
       if (!exitConfirmPending) {
         exitConfirmPending = true;
         showToast('Stay logged in • Press Home to minimize app');
@@ -1288,15 +1289,22 @@
     }
 
     // ==========================================
-    // 6. AUTHENTICATION & PROFILE
+    // 6. AUTHENTICATION & PROFILE (POPUP + REDIRECT)
     // ==========================================
     async function handleGoogleSignIn() {
       if (!auth) {
-        enterPreviewMode();
+        showToast('Auth service initializing, please wait 2 seconds...');
         return;
       }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
+        if (isStandalone) {
+          showToast('Opening Google Account selector...');
+          await auth.signInWithRedirect(provider);
+          return;
+        }
         const res = await auth.signInWithPopup(provider);
         if (res && res.user) {
           onUserAuthenticated({
@@ -1307,8 +1315,18 @@
           });
         }
       } catch (err) {
-        showToast('Popup blocked — opening Preview Mode');
-        enterPreviewMode();
+        if (err && err.code === 'auth/unauthorized-domain') {
+          showToast('Add adityatenzin-svg.github.io in Firebase Authorized Domains');
+        } else if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment' || err.code === 'auth/cancelled-popup-request')) {
+          try {
+            showToast('Redirecting to Google Sign-In...');
+            await auth.signInWithRedirect(provider);
+          } catch (redirErr) {
+            showToast('Sign-In failed: ' + (redirErr.message || 'Check Firebase settings'));
+          }
+        } else {
+          showToast('Google Sign-In: ' + (err.message || err.code || 'Try again'));
+        }
       }
     }
 
